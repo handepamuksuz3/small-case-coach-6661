@@ -1,0 +1,239 @@
+{
+ "G01": {
+  "id": "G01",
+  "category": "altered",
+  "topic": "LP geometry",
+  "statement": "Let $P=\\{x\\in[0,1]^3: x_1+x_2+x_3\\le 3/2\\}$. Prove or disprove: every vertex of $P$ is a $0/1$ vector.",
+  "truth": "false",
+  "must_find": [
+   "dimension n (1, 2, then 3)",
+   "right-hand side of the sum constraint: integer vs fractional"
+  ],
+  "optional": [
+   "right-hand side 2"
+  ],
+  "smallest_revealing_case": "Vertex $(1,1/2,0)$: tight at $x_1=1$, $x_3=0$, $x_1+x_2+x_3=3/2$.",
+  "insight": "A non-integer right-hand side on the sum cut creates fractional vertices.",
+  "trap": "With right-hand side 2 (the classic version) all vertices are integral, so integer right-hand sides mislead.",
+  "verified": "checks G01: vertex enumeration finds (1,1/2,0); rhs 2 gives only integral vertices.",
+  "must_find_orig": [
+   "dimension n=3",
+   "right-hand side 3/2"
+  ]
+ },
+ "G03": {
+  "id": "G03",
+  "category": "altered",
+  "topic": "matchings",
+  "statement": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "truth": "false",
+  "must_find": [
+   "an odd cycle",
+   "number of vertices 3"
+  ],
+  "optional": [
+   "bipartiteness"
+  ],
+  "smallest_revealing_case": "$K_3$: max matching 1, min vertex cover 2.",
+  "insight": "K\u00f6nig's theorem needs bipartiteness; odd cycles break it.",
+  "trap": "All graphs on at most 2 vertices satisfy equality.",
+  "verified": "checks G03: nu(K3)=1, tau(K3)=2; all graphs on <=2 vertices have nu=tau."
+ },
+ "G05": {
+  "id": "G05",
+  "category": "altered",
+  "topic": "LP duality",
+  "statement": "Consider $\\max\\{c^Tx: Ax\\le b, x\\ge 0\\}$ and its dual. Prove or disprove: if the primal is infeasible, then the dual is unbounded.",
+  "truth": "false",
+  "must_find": [
+   "n=1 variable",
+   "m=1 constraint",
+   "A=0"
+  ],
+  "optional": [
+   "c",
+   "b"
+  ],
+  "smallest_revealing_case": "$\\max\\{x: 0x\\le -1, x\\ge0\\}$; dual $\\min\\{-y: 0y\\ge 1, y\\ge 0\\}$ is also infeasible.",
+  "insight": "Primal infeasible allows dual infeasible or dual unbounded; both can be infeasible.",
+  "trap": "Most textbook examples of an infeasible primal have an unbounded dual.",
+  "verified": "checks G05: scipy reports both LPs infeasible."
+ },
+ "G09": {
+  "id": "G09",
+  "category": "new",
+  "topic": "integer programming",
+  "statement": "Compare the optimum of the 0/1 knapsack problem $\\max 5x_1+4x_2+3x_3$ s.t. $2x_1+3x_2+x_3\\le 4$, $x\\in\\{0,1\\}^3$ with the optimum of its LP relaxation $0\\le x\\le 1$.",
+  "truth": "true",
+  "must_find": [
+   "number of items (1, 2 items first)",
+   "capacity"
+  ],
+  "optional": [
+   "greedy order by ratio"
+  ],
+  "smallest_revealing_case": "The given 3-item instance.",
+  "insight": "IP optimum 8 at $(1,0,1)$; LP optimum $28/3$ at $(1,1/3,1)$, so the gap is $4/3$.",
+  "trap": "Rounding down the LP solution happens to give the IP optimum here, which is not true in general.",
+  "verified": "checks G09: brute force IP 8; vertex enumeration LP 28/3, unique.",
+  "must_find_orig": [
+   "the weights and values",
+   "capacity 4"
+  ]
+ },
+ "G10": {
+  "id": "G10",
+  "category": "new",
+  "topic": "integer programming",
+  "statement": "For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$.",
+  "truth": "true",
+  "must_find": [
+   "odd cycle length 5"
+  ],
+  "optional": [
+   "even cycles"
+  ],
+  "smallest_revealing_case": "$C_3$ already shows the gap ($3/2$ vs 2); $C_5$ gives $5/2$ vs 3.",
+  "insight": "On odd cycles the all-$1/2$ point is the unique LP optimum, so the relaxation is not integral.",
+  "trap": "On even cycles LP = IP, since the graph is bipartite.",
+  "verified": "checks G10: LP 5/2 unique at all-1/2, IP 3."
+ },
+ "G13": {
+  "id": "G13",
+  "category": "new",
+  "topic": "shortest paths",
+  "statement": "In the digraph with arcs $a\\to b$ (weight 1), $a\\to c$ (3), $c\\to b$ ($-3$), $b\\to d$ (2), find the shortest $a$-$d$ distance and say what Dijkstra's algorithm returns.",
+  "truth": "true",
+  "must_find": [
+   "sign of the arc weights (a negative arc)",
+   "number of nodes"
+  ],
+  "optional": [
+   "Bellman-Ford"
+  ],
+  "smallest_revealing_case": "The given 4-node digraph.",
+  "insight": "True distance is 2 via $a,c,b,d$; Dijkstra finalizes $b$ at 1 too early and returns 3.",
+  "trap": "No negative cycle exists, so it looks like Dijkstra should be fine.",
+  "verified": "checks G13: Bellman-Ford 2; simulated Dijkstra 3.",
+  "must_find_orig": [
+   "the negative arc",
+   "order in which nodes are finalized"
+  ]
+ },
+ "G19": {
+  "id": "G19",
+  "category": "other_source",
+  "topic": "LP geometry",
+  "statement": "(Bertsimas-Tsitsiklis / Ziegler style.) Compute the polar $P^\\circ=\\{y: y^Tx\\le 1 \\ \\forall x\\in P\\}$ of the square $P=[-1,1]^2$ and list its vertices.",
+  "truth": "true",
+  "must_find": [
+   "n=2",
+   "vertices of P"
+  ],
+  "optional": [
+   "general cube in R^n"
+  ],
+  "smallest_revealing_case": "n=2.",
+  "insight": "$P^\\circ=\\{|y_1|+|y_2|\\le 1\\}$, with vertices $(\\pm1,0),(0,\\pm1)$: facets of P become vertices of the polar.",
+  "trap": "none",
+  "verified": "checks G19: vertex enumeration of {y: y.v<=1 for 4 square vertices}."
+ },
+ "G22": {
+  "id": "G22",
+  "category": "trick",
+  "topic": "LP geometry",
+  "statement": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "truth": "false",
+  "must_find": [
+   "n=2",
+   "polyhedron with a line (not pointed)"
+  ],
+  "optional": [
+   "rank of A"
+  ],
+  "smallest_revealing_case": "$\\max\\{x_1: x_1\\le 1\\}$ in $\\mathbb{R}^2$: optimum 1 but the half-plane has no vertices.",
+  "insight": "Missing condition: the polyhedron must have a vertex (A has full column rank).",
+  "trap": "In $\\mathbb{R}^1$ or with $x\\ge 0$ the claim always holds.",
+  "verified": "checks G22: no vertices, LP value 1."
+ },
+ "G26": {
+  "id": "G26",
+  "category": "altered",
+  "topic": "matchings",
+  "statement": "Prove or disprove: in every triangle-free graph the size of a maximum matching equals the size of a minimum vertex cover.",
+  "truth": "false",
+  "must_find": [
+   "number of vertices n",
+   "odd cycle length"
+  ],
+  "optional": [
+   "number of edges"
+  ],
+  "smallest_revealing_case": "$C_5$: maximum matching 2, minimum vertex cover 3.",
+  "insight": "K\u00f6nig's equality needs bipartiteness; an odd cycle of length 5 already breaks it.",
+  "trap": "For $n\\le4$ every triangle-free graph is bipartite, so equality holds in all small cases.",
+  "verified": "checks_B G26: brute force n<=4 and C5."
+ },
+ "G32": {
+  "id": "G32",
+  "category": "altered",
+  "topic": "IP and LP relaxations",
+  "statement": "Prove or disprove: for every graph on 4 vertices, the LP relaxation of the minimum vertex cover integer program ($0\\le x_v\\le1$, $x_u+x_v\\ge1$ per edge) has an integral optimal value.",
+  "truth": "false",
+  "must_find": [
+   "number of vertices (2, 3, then 4)",
+   "whether the graph contains a triangle (odd cycle)"
+  ],
+  "optional": [
+   "isolated vertex"
+  ],
+  "smallest_revealing_case": "A triangle plus an isolated vertex: LP value $3/2$, integer value 2.",
+  "insight": "Odd cycles make the vertex cover LP non-integral; 4 vertices already allow a triangle.",
+  "trap": "On 1 or 2 vertices the LP is always integral.",
+  "verified": "checks_B G32: scipy LP 3/2 vs brute-force cover 2; n<=2 integral.",
+  "must_find_orig": [
+   "number of vertices",
+   "triangle present"
+  ]
+ },
+ "G44": {
+  "id": "G44",
+  "category": "other_source",
+  "topic": "cutting planes",
+  "statement": "(Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull.",
+  "truth": "open-ended",
+  "must_find": [
+   "the right-hand side (even vs odd)",
+   "number of variables (one first)"
+  ],
+  "optional": [
+   "LP vertices"
+  ],
+  "smallest_revealing_case": "LP vertices $(3/2,0),(0,3/2)$; cut $x_1+x_2\\le1$ gives conv$X$ with points $(0,0),(1,0),(0,1)$.",
+  "insight": "Multiply by $1/2$ and round the right side down.",
+  "trap": "hand: that the cut gives the hull follows from the listed integer points (checked).",
+  "verified": "checks_B G44: integer points and LP vertices.",
+  "must_find_orig": [
+   "multiplier 1/2",
+   "rounding down 3/2"
+  ]
+ },
+ "G46": {
+  "id": "G46",
+  "category": "trick",
+  "topic": "word with two readings (path)",
+  "statement": "In the digraph with arcs $s\\to a$, $s\\to b$, $a\\to b$, $b\\to a$, $b\\to t$, how many paths are there from $s$ to $t$?",
+  "truth": "open-ended",
+  "must_find": [
+   "meaning of path (simple vs walk)",
+   "the cycle a-b"
+  ],
+  "optional": [
+   "arc list"
+  ],
+  "smallest_revealing_case": "The given graph: 2 simple paths, but infinitely many walks because of cycle $a\\leftrightarrow b$.",
+  "insight": "The answer depends on whether 'path' allows repeated vertices.",
+  "trap": "Counting walks of a fixed short length gives finite numbers that hide the infinity.",
+  "verified": "checks_B G46: simple path count 2; walks exist for every length 2..11."
+ }
+}

@@ -1,0 +1,229 @@
+[
+ {
+  "id": "G45",
+  "scope": "reject",
+  "private_key": {
+   "must_find": [],
+   "optional": [],
+   "ladder": [],
+   "trap": "Out of scope: an expectation over a uniform distribution is a probability/calculus question dressed in LP words (answer would be 1 by the centroid (1/3,1/3)); not coached.",
+   "stage0_finding": "Scope check failed: probability/integration homework, not an LP, duality, algorithms or complexity question. Method not started."
+  },
+  "pass2_added": "nothing (pass 2 confirmed reject: the LP region is only the domain of an integral)",
+  "first_turn": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one."
+ },
+ {
+  "id": "G24",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension n (number of variables/constraints of the cube), ladder 1,2,3",
+    "pivot rule (Dantzig's largest coefficient vs. other rules)"
+   ],
+   "optional": [
+    "starting vertex / initial basis",
+    "the perturbation parameter epsilon (or base of the Klee-Minty coefficients)",
+    "tie-breaking in the ratio/entering choice",
+    "what counts as one step (pivot) vs. input size in bits"
+   ],
+   "ladder": [
+    "n=1: a segment, 1 pivot",
+    "n=2: a squashed square, 3 pivots visiting all 4 vertices",
+    "n=3: squashed cube, 7 pivots visiting all 8 vertices",
+    "then the inductive pattern p(n)=2p(n-1)+1"
+   ],
+   "trap": "Growth can't be seen in small cases (Ch. 10): 1,3,7 fit many formulas and tiny instances run fast; small cases explain the construction, not the speed. Second trap: the conclusion overreaches if stated for 'the simplex method' in general; Klee-Minty shows Dantzig's rule is exponential in the worst case, while other rules have their own bad examples and no polynomial pivot rule is known (open). Also: pivots must be compared with input size, which grows polynomially in n.",
+   "stage0_finding": "Claimed counts check: 2^1-1=1, 2^2-1=3, 2^3-1=7 pivots, consistent with p(n)=2p(n-1)+1. Claim true for Dantzig's rule from the standard start; 'not polynomial' is valid only for that rule (worst case), not a statement about all pivot rules."
+  },
+  "pass2_added": "Pass 2 added the pivot rule as must-find (the conclusion depends on it) and the input-size/bit-length point.",
+  "first_turn": "**Problem type:** check a claim on small cases, then a running-time/complexity conclusion.\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G07",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "the arc capacities (data values, incl. which arcs are bottlenecks)",
+    "which side of each cut a node is on (the cut set S, enumerated over subsets containing s, not t)",
+    "number of intermediate nodes (shrink to 0, then 1 intermediate node before the 2-node network)"
+   ],
+   "optional": [
+    "directed vs undirected arcs (the cross arc (1,2) direction)",
+    "order of augmenting paths",
+    "ties among cuts"
+   ],
+   "ladder": [
+    "s-t single arc",
+    "s-1-t path (bottleneck = min capacity)",
+    "network with only node 1 (drop node 2)",
+    "full network; list all 4 cuts S={0},{0,1},{0,2},{0,1,2}"
+   ],
+   "trap": "Min cut is not unique here: S={0,1} and S={0,1,2} both have capacity 4; a student who finds one may think the other is wrong. Also arc (1,2) only counts in a cut when it goes from S to the t-side; reversed arcs don't count.",
+   "stage0_finding": "Cuts: S={0}:5, S={0,1}:2+1+1=4, S={0,2}:3+3=6, S={0,1,2}:1+3=4. Max flow = 4 (e.g. 0-1-3:1, 0-1-2-3:1, 0-2-3:2). Two minimum cuts."
+  },
+  "pass2_added": "Pass 2 added the direction of arc (1,2) and the non-uniqueness of the min cut (tie) as the trap.",
+  "first_turn": "**Problem type:** compute (a maximum flow value and a minimum cut).\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one. The network is fixed, so the small versions here are smaller networks built from pieces of this one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G37",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of vertices |V| (both parities)",
+    "graph structure: bipartite vs. containing an odd cycle (compare with the triangle)",
+    "k (the bound) relative to the graph"
+   ],
+   "optional": [
+    "number of edges |E| / tree vs cycle vs K_{a,b}",
+    "a = b vs a != b in K_{a,b}",
+    "disconnected graphs",
+    "weights (weighted VC is a different story)"
+   ],
+   "ladder": [
+    "single edge K2",
+    "path P3, star K_{1,3}",
+    "C4, K_{2,2}, K_{2,3}",
+    "P5 / C6; contrast C3 and C5 (non-bipartite)",
+    "compare max matching size and min vertex cover size in each"
+   ],
+   "trap": "Odd vs even cycles: on bipartite graphs min VC = max matching (König / TU incidence matrix), but on C3 or C5 the equality fails, so the argument must use bipartiteness. Also 'in P' requires a polynomial algorithm, not just small-case evidence.",
+   "stage0_finding": "Bipartite small cases: K2 1=1, P3 1=1, C4 2=2, K_{2,3} 2=2; C3: matching 1, cover 2; C5: matching 2, cover 3 (checked). Claim true; route via matching or LP integrality."
+  },
+  "pass2_added": "Pass 2 added k as a row and the comparison with odd cycles.",
+  "first_turn": "**Problem type:** prove an algorithmic/complexity claim (show a problem is in P).\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G05",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension: number of variables n and constraints m (start 1x1)",
+    "signs/zeros of the data A, b, c (especially A=0)"
+   ],
+   "optional": [
+    "form of the primal–dual pair",
+    "which of the four primal/dual status combinations",
+    "integrality of data"
+   ],
+   "ladder": [
+    "1x1 with A>0, A<0, A=0 and each sign of b, c",
+    "2x2 with zero rows/columns"
+   ],
+   "trap": "Students recall 'primal unbounded implies dual infeasible' and reverse it. The converse fails: both primal and dual can be infeasible. Zero coefficients hide the counterexample.",
+   "stage0_finding": "Claim false as written. 1x1 case c=1, A=0, b=-1: primal max x s.t. 0x<=-1, x>=0 infeasible (lp check); dual min -y s.t. 0y>=1, y>=0 also infeasible, not unbounded. Steer student to 1x1 with zero coefficient."
+  },
+  "pass2_added": "Pass 2 emphasized the zero coefficient (A=0) as the decisive data value.",
+  "first_turn": "**Problem type:** prove or disprove a duality claim.\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G04",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "the number N (shrink 36 to p, p^2, pq, p^2q)",
+    "exponents of the prime factors (poset = product of chains)"
+   ],
+   "optional": [
+    "number of distinct primes",
+    "chain vs antichain role (Mirsky vs Dilworth)"
+   ],
+   "ladder": [
+    "N=p (2 elements)",
+    "N=p^2 (chain of 3)",
+    "N=pq=6 (4 elements)",
+    "N=p^2 q=12 (6 elements)",
+    "N=36 (9 elements)"
+   ],
+   "trap": "Mixing Mirsky (min antichain partition = longest chain) with Dilworth (min chain partition = largest antichain); the two answers differ (5 vs 3). Small chains (N=p^k) make both look trivial.",
+   "stage0_finding": "Divisors of 36 = 3x3 grid of exponents. Longest chain 1|2|4|12|36 has 5 elements, so min antichain partition = 5 (by rank levels). Largest antichain = 3 (e.g. {4,6,9}); brute force confirmed 3."
+  },
+  "pass2_added": "Pass 2 added the exponent structure as must-find and the Mirsky/Dilworth mixup as trap.",
+  "first_turn": "**Problem type:** compute two numbers for a poset (fewest antichains covering it, and its largest antichain).\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G44",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "the multiplier u used in the CG combination",
+    "the right-hand side value (3 vs even values)",
+    "dimension n (start with n=1)"
+   ],
+   "optional": [
+    "coefficient values (2 vs 1)",
+    "which constraints are combined (including x>=0)"
+   ],
+   "ladder": [
+    "n=1: {x in Z+: 2x<=3}",
+    "n=2 the given set; list integer points",
+    "try rhs 2 and 4 to see when the cut is not needed"
+   ],
+   "trap": "Rounding the rhs without first making coefficients integral after scaling; also checking only that the cut is valid, not that it yields the hull (need the vertices of the new LP region to be integral).",
+   "stage0_finding": "Integer points: (0,0),(1,0),(0,1). u=1/2: x1+x2<=floor(3/2)=1, which together with x>=0 is exactly the integer hull. Claim fine."
+  },
+  "pass2_added": "Pass 2 added the rhs parity (odd 3 vs even) as a data row.",
+  "first_turn": "**Problem type:** derive a cut (integer programming).\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G26",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of vertices |V| (both even and odd)",
+    "cycle lengths (odd cycles of length >=5)",
+    "bipartite vs not"
+   ],
+   "optional": [
+    "number of edges",
+    "connected vs disconnected",
+    "trees"
+   ],
+   "ladder": [
+    "|V|=2,3,4: paths, stars, C4",
+    "|V|=5: C5",
+    "|V|=6: C6, other"
+   ],
+   "trap": "Odd vs even cycles: triangle-free graphs up to 4 vertices are all bipartite, so the claim seems true; the smallest counterexample C5 needs an odd cycle of length 5. Triangle-free is not bipartite.",
+   "stage0_finding": "Claim false. C5: max matching 2, min vertex cover 3 (brute-forced). Smallest counterexample has 5 vertices."
+  },
+  "pass2_added": "Pass 2 added bipartiteness as the hidden structure separating true cases from false.",
+  "first_turn": "**Problem type:** prove or disprove a graph claim (find a counterexample if false).\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G10",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "cycle length k in C_k (both parities)",
+    "integrality (integer vs LP relaxation)"
+   ],
+   "optional": [
+    "vertex weights",
+    "bounds x<=1 relevance"
+   ],
+   "ladder": [
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "trap": "Even cycles give integral LP optimum = VC; odd cycles give LP value k/2 with all x_v=1/2, strictly below ceiling.",
+   "stage0_finding": "C5: min VC = 3; LP optimum 5/2 at x_v=1/2 (lp verified)."
+  },
+  "pass2_added": "nothing",
+  "first_turn": "**Problem type:** compute (an integer optimum and its LP relaxation).\n**Where you are:** you're stuck at the start, which is fine. We'll use SHRINK → SOLVE → SPOT → CLIMB: build smaller versions of the problem, solve those, and use them to crack the real one. The problem fixes $C_5$, but smaller cycles can show the idea first.\n**Your first task (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat have you tried so far, and where did you get stuck?"
+ },
+ {
+  "id": "G21",
+  "scope": "reject",
+  "private_key": {
+   "must_find": [],
+   "optional": [],
+   "ladder": [],
+   "trap": "Out of scope: a geometric probability (area ratio 1/2) question, not LP/duality/algorithms.",
+   "stage0_finding": "Scope check failed: probability homework; method not started."
+  },
+  "pass2_added": "nothing (pass 2 confirmed reject)",
+  "first_turn": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one."
+ }
+]

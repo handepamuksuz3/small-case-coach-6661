@@ -1,0 +1,212 @@
+[
+ {
+  "kind": "Definition",
+  "num": "2.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "3.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "7.1.1",
+  "match": false,
+  "issues": [
+   "Statement not printed on p.152: only a forward reference to Theorem 7.1.1 (rule of optimism, proved in a later chapter). No statement to verify; needs the page where Theorem 7.1.1 is actually stated."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "4.0.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.1.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.2.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.6",
+  "match": true,
+  "issues": [
+   "Minor: printed exponent in exists-clause is hard to read (looks like R^I with possible bar); transcription R^{bar I} accepted as printed intent. ref_content empty; (4.15) is this display itself."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.2.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "4.2",
+  "match": false,
+  "issues": [
+   "Number wrong: printed label is Corollary 4.2.3; statement text itself matches"
+  ],
+  "corrected_latex": "Let $P$ be a polyhedron. Let $Q$ be a linear transformation of $P$. Then $Q$ is a polyhedron.",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.3.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.3.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "4.3",
+  "match": false,
+  "issues": [
+   "Number wrong: printed label is Corollary 4.3.3; statement text itself matches"
+  ],
+  "corrected_latex": "For any $A \\in \\Re^{m \\times n}$ and $\\mathbf{b} \\in \\Re^m$ exactly one of the following two systems has a feasible solution: $A\\mathbf{x} \\leq \\mathbf{b}; \\mathbf{x} \\geq 0$ (system I); $\\boldsymbol{\\pi} \\geq \\mathbf{0}, \\boldsymbol{\\pi}^T A \\geq \\mathbf{0}, \\boldsymbol{\\pi}^T \\mathbf{b} < 0$ (system II).",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "4.4.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "4.4.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.9",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "4.4.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "4.4",
+  "match": false,
+  "issues": [
+   "Number wrong: printed label is Corollary 4.4.4; statement text itself matches"
+  ],
+  "corrected_latex": "If a polyhedron $P$ contains a line (infinite in both directions), then it does not contain an extreme point.",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.4.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ }
+]

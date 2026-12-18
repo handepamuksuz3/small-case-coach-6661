@@ -1,0 +1,341 @@
+[
+ {
+  "id": "D52",
+  "checklist": {
+   "1": "PASS1: yes: four claims (primal/dual x entering-then-exiting/exiting-then-entering); m, n unspecified, two consecutive iterations || PASS2: yes: four claims; sizes m, n free",
+   "2": "PASS1: yes: tableau size m x (n+m); need at least 2 pivots, so at least m=1 row with 2 nonbasic columns, or m=2 || PASS2: yes: at least two consecutive pivots, so a tableau with >=2 rows and >=2 nonbasic columns",
+   "3": "PASS1: yes: sign of pivot element (positive in primal ratio test, negative in dual), zero reduced costs, zero RHS (degenerate pivots), ties in ratio tests || PASS2: yes: signs of tableau entries, zeros in RHS and reduced costs, ties",
+   "4": "PASS1: yes: primal needs a feasible BFS start; dual needs a dual-feasible start (reduced costs >= 0) with some negative RHS; unbounded/infeasible stops end the run before the second pivot || PASS2: yes: feasibility of start (primal feasible vs dual feasible); problem must not stop after one pivot",
+   "5": "PASS1: yes: standard form min with x>=0; slack form Ax<=b vs Ax>=b changes where dual simplex starts; max vs min flips the sign test || PASS2: yes: min vs max; inequality form with slacks vs equality form",
+   "6": "PASS1: yes: degenerate (theta=0) pivot vs nondegenerate; strict sign of pivot element; does the claim survive degenerate pivots? || PASS2: yes: degenerate vs nondegenerate pivots; strictness of reduced-cost and RHS sign after pivot",
+   "7": "PASS1: yes: 'cannot' means for every LP and every iteration; disproof needs one example, proof needs a general pivot-formula argument; four separate verdicts || PASS2: yes: universal claims; counterexample suffices to disprove; answer is four proofs/counterexamples",
+   "8": "PASS1: no: no graph in the problem, only LPs and tableaux || PASS2: no: not a graph problem, there are no vertices/arcs to classify",
+   "9": "PASS1: yes: entering rule (Dantzig, Bland, any improving column) and ratio-test tie-breaking; dual simplex leaving-row rule; a claim may hold for any rule or only some || PASS2: yes: pivot rule and tie-breaking; whether the claim depends on the rule",
+   "10": "PASS1: yes: dual simplex = book's version on primal tableau (leaving var chosen first, by negative RHS); 'iteration' = one pivot || PASS2: yes: definitions of primal vs dual simplex iteration and of entering/exiting in each",
+   "11": "PASS1: yes: continuous LP; repeated (tied) ratios matter || PASS2: yes: continuous variables; ties among ratios",
+   "12": "PASS1: yes: is m=1 too small for an entering var to leave next time (only one row: the entering var is the only basic var, so it must leave if a pivot happens) - test whether m=1 makes a claim look true/false artificially || PASS2: yes: with m=1 there is only one basic variable, so an entering var trivially is the next exiting var - smallest case may be misleading",
+   "13": "PASS1: yes: 'entering' in dual simplex is chosen second (by ratio test) - which variable is meant; 'next iteration' = immediately following pivot only, not later || PASS2: yes: 'entering/exiting' in dual simplex order; 'next iteration' only the immediate one",
+   "14": "PASS1: yes: start BFS feasible (primal) / dual feasible but primal infeasible (dual); how many pivots before termination (need >=2) || PASS2: yes: initial basis (slack basis); primal feasibility vs dual feasibility of it",
+   "15": "PASS1: yes: ties in ratio test, zero RHS row, reduced cost exactly 0 after pivot, pivot element sign || PASS2: yes: ratio ties, zero entries in pivot row, reduced cost becoming exactly zero",
+   "16": "PASS1: yes: m=1 vs m=2; allowing degenerate pivots; rule choice; each could change a verdict or make an example impossible || PASS2: yes: m, n up/down and degeneracy could change whether examples exist"
+  },
+  "params": [
+   {
+    "name": "algorithm (primal vs dual simplex)",
+    "meaning": "the claims split by algorithm; the pivot-update formulas differ",
+    "smallest": "primal",
+    "hidden": false
+   },
+   {
+    "name": "claim direction",
+    "meaning": "entering-then-exiting vs exiting-then-entering; verdicts may differ by direction",
+    "smallest": "each of 4 claims separately",
+    "hidden": true
+   },
+   {
+    "name": "m (rows)",
+    "meaning": "number of constraints; m=1 has a single basic variable, so the entering var is forced to be the next leaver",
+    "smallest": "1, then 2",
+    "hidden": false
+   },
+   {
+    "name": "n (nonbasic columns)",
+    "meaning": "need >=2 candidates so two consecutive pivots exist",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "pivot element sign / updated reduced cost and RHS sign",
+    "meaning": "after a pivot, leaving var's reduced cost is -cbar_j/a_rj and entering var's value is x_r/a_rj; their signs decide the claims",
+    "smallest": "a_rj=1",
+    "hidden": true
+   },
+   {
+    "name": "degeneracy",
+    "meaning": "zero step (theta=0, or zero reduced cost in dual) pivots; does a claim break when values/reduced costs are 0",
+    "smallest": "nondegenerate, then one zero RHS",
+    "hidden": true
+   },
+   {
+    "name": "pivot/tie-breaking rule",
+    "meaning": "Dantzig, Bland, any improving; a counterexample may need a particular rule",
+    "smallest": "Dantzig with smallest-index ties",
+    "hidden": true
+   },
+   {
+    "name": "start state",
+    "meaning": "primal feasible slack basis (primal) vs dual feasible but primal infeasible basis (dual); run must last >=2 pivots",
+    "smallest": "slack basis",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "m=1, n=2 tableau: see that one-row case forces entering var to leave next if any pivot occurs (primal), and what blocks it",
+   "m=2, n=2 primal, nondegenerate, Dantzig: predict from the update formula before pivoting, then check both primal claims",
+   "m=2 primal with a degenerate (zero RHS) row: re-test both primal claims",
+   "m=2, n=2 dual simplex, Ax>=b with c>=0: predict sign of new entering value and old leaver reduced cost, then pivot twice",
+   "m=2 dual with tied ratios / zero reduced cost",
+   "m=3, n=3 primal and dual random small-integer instances to confirm each prediction a second time"
+  ],
+  "watch_for": [
+   "m=1 gives a trivial/forced answer that does not generalize",
+   "sign of the pivot element (positive in primal, negative in dual) after the pivot",
+   "whether degenerate pivots (theta=0 or zero reduced cost) break a proof that uses strict signs",
+   "the four claims need not share one verdict; primal and dual may be mirror images",
+   "an example must last at least two pivots"
+  ],
+  "checks": [
+   "Random search (4000 instances, m,n in {2,3}, Dantzig + smallest-index ties, small integer data, own tableau code): primal entering-then-exiting occurred 124 times; primal exiting-then-entering 0; dual entering-then-exiting 0; dual exiting-then-entering 127. Consistent with sign arguments from the pivot formulas (kept private)."
+  ],
+  "uncertain": [
+   "Whether the intended dual simplex version selects the leaving row by most negative RHS or any negative RHS; the sign argument should not depend on it but not checked for all rules",
+   "Whether ties/degenerate pivots in the dual can produce a zero (not positive) new value for the entering variable when x_r=0 - excluded since dual leaver has x_r<0"
+  ]
+ },
+ {
+  "id": "D53",
+  "checklist": {
+   "1": "PASS1: yes: parameter theta (scalar), direction bhat; five sequences (a)-(e); m, n free || PASS2: yes: one scalar theta, sequences of length 2 or 3",
+   "2": "PASS1: yes: the theta-path; number of status changes 1 or 2; feasible-theta set is a subset of the line || PASS2: yes: number of distinct theta values compared (2 or 3)",
+   "3": "PASS1: yes: signs of bhat entries, zeros in bhat, zero rows of A (0 = b_i + theta bhat_i), c sign || PASS2: yes: zeros in bhat and in rows of A; sign of c; ties",
+   "4": "PASS1: yes: feasible set in x for each theta: empty, bounded, unbounded; set of feasible theta (interval? single point? empty?) || PASS2: yes: primal feasible region per theta; dual feasible region (independent of theta)",
+   "5": "PASS1: yes: Ax=b, x>=0 vs Ax<=b; free vs nonneg x; min vs max (unbounded direction differs) || PASS2: yes: standard vs inequality form; min vs max",
+   "6": "PASS1: yes: strict status changes at breakpoints; degenerate breakpoints where a basis stays feasible on only one point || PASS2: yes: degenerate solutions at breakpoints",
+   "7": "PASS1: yes: 'can occur' = exists an LP and theta values; disproof needs a general argument; arrows read as theta increasing (or along any monotone theta path) - both readings listed || PASS2: yes: exists-claims; five verdicts; impossibility needs proof for all LPs",
+   "8": "PASS1: no: no graph appears; the object is an LP family in theta || PASS2: no: no graphs involved",
+   "9": "PASS1: no: no algorithm or rule is fixed; statuses are properties of the LP, not of a method || PASS2: no: no pivot rule needed unless solved via parametric simplex; statuses are rule-free",
+   "10": "PASS1: yes: 'unbounded' = objective unbounded (not feasible set unbounded); 'finite optimum' || PASS2: yes: book definitions of infeasible/unbounded/finite optimum",
+   "11": "PASS1: yes: continuous; theta real (not only integers) || PASS2: yes: continuous theta and x",
+   "12": "PASS1: yes: n=1, m=1: are status patterns in 1D the same as in higher dimension? (is the feasible theta set always an interval?) || PASS2: yes: one variable may make the feasible-theta set look like an interval trivially - check with more variables",
+   "13": "PASS1: yes: 'unbounded' feasible set vs unbounded objective; arrows as consecutive theta intervals vs any three theta values theta1<theta2<theta3 || PASS2: yes: 'unbounded' meaning (objective vs region); order of theta values",
+   "14": "PASS1: yes: status at theta=0 (feasible or not) is the starting state || PASS2: yes: feasibility at the start theta",
+   "15": "PASS1: yes: feasible theta set may be a single point (status feasible only at a breakpoint); endpoints of the interval || PASS2: yes: feasible at an isolated theta (zero row 0x=b+theta bhat)",
+   "16": "PASS1: yes: changing c does not touch feasibility; does b change the dual feasibility (boundedness)? test whether unboundedness depends on theta at all || PASS2: yes: dimension 1 vs 2; allowing zero coefficient rows"
+  },
+  "params": [
+   {
+    "name": "n (variables)",
+    "meaning": "dimension of x; 1D may hide nothing but must check",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "m (constraints)",
+    "meaning": "number of RHS entries that move with theta",
+    "smallest": "1, then 2",
+    "hidden": false
+   },
+   {
+    "name": "signs/zeros of bhat and A",
+    "meaning": "which constraints tighten or loosen as theta grows; zero rows give feasibility at a single theta",
+    "smallest": "m=1, bhat=+1 and -1, A entry 0",
+    "hidden": true
+   },
+   {
+    "name": "form and sign restriction",
+    "meaning": "Ax=b, x>=0 vs Ax<=b, free x",
+    "smallest": "Ax<=b with x>=0",
+    "hidden": true
+   },
+   {
+    "name": "structure of set of feasible theta",
+    "meaning": "interval/point/empty; convexity decides (c),(d)",
+    "smallest": "1D example",
+    "hidden": true
+   },
+   {
+    "name": "dual feasibility independent of theta",
+    "meaning": "c and A fixed, so boundedness when feasible may not depend on theta; decides (b),(e)",
+    "smallest": "1x1 with c<0 and c>0",
+    "hidden": true
+   },
+   {
+    "name": "reading of arrows",
+    "meaning": "consecutive status as theta increases vs any three ordered theta values",
+    "smallest": "three theta values 0,1,2",
+    "hidden": true
+   },
+   {
+    "name": "min vs max",
+    "meaning": "which sign of c gives unboundedness",
+    "smallest": "min",
+    "hidden": false
+   }
+  ],
+  "ladder": [
+   "n=1, m=1, Ax<=b+theta bhat, x>=0: all sign combos of a, b, bhat (incl. 0) and c, record status at theta=0,1,2",
+   "n=1, m=2 sign combos: predict before computing whether feasible-infeasible-feasible appears",
+   "n=2, m=2 random small integers: re-test the two predictions (convex feasible-theta set; boundedness fixed by c) a second time",
+   "n=2, m=3 with a zero row and degenerate breakpoint",
+   "n=3, m=3 random to confirm"
+  ],
+  "watch_for": [
+   "status sets in theta: is the feasible set always an interval (convexity)",
+   "whether unboundedness ever switches on/off while staying feasible",
+   "zero rows of A giving feasibility at a single theta",
+   "confusing unbounded region with unbounded objective"
+  ],
+  "checks": [
+   "Random search 3000 LPs (min, Ax<=b+theta bhat, x>=0, n<=2, m<=3, entries in -2..2) at theta=0,1,2: no feasible-infeasible-feasible and no finite->unbounded transition found; consistent with predictions (proof kept private)."
+  ],
+  "uncertain": [
+   "Whether the problem intends theta only increasing; the verdicts appear unchanged under either reading but not proven here"
+  ]
+ },
+ {
+  "id": "D55",
+  "checklist": {
+   "1": "PASS1: yes: one variable; theta values 0,1,2; number of constraints not fixed || PASS2: yes: n=1, three theta points",
+   "2": "PASS1: yes: one variable x, constraints count m >= 1 || PASS2: yes: m constraints on one variable",
+   "3": "PASS1: yes: signs of a, b, bhat; zero coefficient a=0 allowed?; integrality not required || PASS2: yes: sign and zero of coefficients",
+   "4": "PASS1: yes: feasible set per theta is an interval in R (possibly empty, a point, half-line) || PASS2: yes: interval feasible sets",
+   "5": "PASS1: yes: x>=0 assumed or free; inequality vs equality constraints; theta in RHS only (parametric RHS) or also in c/A || PASS2: yes: x>=0 vs free; equality vs inequality",
+   "6": "PASS1: yes: strict vs non-strict inequalities; feasible at exactly one theta (degenerate) acceptable? || PASS2: yes: closed inequalities; isolated feasible theta",
+   "7": "PASS1: yes: 'build' = exists; need exactly the three statuses; answer is an explicit LP with verification || PASS2: yes: existence; a specific LP",
+   "8": "PASS1: no: no graph; a single-variable LP || PASS2: no: no graph is involved",
+   "9": "PASS1: no: no pivot rule or ordering choice is involved in building the example || PASS2: no: no tie-breaking or step choice affects an existence example",
+   "10": "PASS1: yes: 'parametric LP' presumably RHS b+theta bhat (as in D53) vs theta anywhere || PASS2: yes: which part of LP carries theta",
+   "11": "PASS1: yes: continuous x and theta || PASS2: yes: continuous",
+   "12": "PASS1: yes: with m=1 inequality there is at most one break, so status can change only once; does m=1 equality with zero coefficient give a single feasible theta? || PASS2: yes: 1 constraint vs 2; a=0 case",
+   "13": "PASS1: yes: 'parametric' (RHS vs objective vs matrix); 'feasible' with x>=0 or free || PASS2: yes: parametric where; x sign",
+   "14": "PASS1: yes: theta=0 must be infeasible || PASS2: yes: infeasible start at theta=0",
+   "15": "PASS1: yes: feasibility only at isolated theta=1 vs on an interval around 1 || PASS2: yes: feasible region at breakpoint only",
+   "16": "PASS1: yes: number of constraints 1 vs 2; allowing a zero coefficient; allowing x free || PASS2: yes: m=1 vs 2 and zero coefficient"
+  },
+  "params": [
+   {
+    "name": "m (constraints)",
+    "meaning": "one inequality gives only one break in theta; is m=1 enough",
+    "smallest": "1, then 2",
+    "hidden": false
+   },
+   {
+    "name": "sign restriction on x",
+    "meaning": "x>=0 acts as an extra constraint",
+    "smallest": "free, then x>=0",
+    "hidden": true
+   },
+   {
+    "name": "coefficient signs incl. zero",
+    "meaning": "a=0 gives 0 <= / = b+theta bhat, a pure theta condition",
+    "smallest": "a in {-1,0,1}",
+    "hidden": true
+   },
+   {
+    "name": "equality vs inequality",
+    "meaning": "equality with a=0 makes feasibility hold at a single theta",
+    "smallest": "inequality",
+    "hidden": true
+   },
+   {
+    "name": "where theta appears",
+    "meaning": "RHS only (standard parametric) vs objective/matrix",
+    "smallest": "RHS",
+    "hidden": true
+   },
+   {
+    "name": "isolated vs interval feasibility",
+    "meaning": "is feasible only at theta=1 acceptable",
+    "smallest": "interval",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "m=1 inequality, a,b,bhat in {-1,0,1}, x free and x>=0: list statuses at theta=0,1,2 (predict: at most one change unless a=0)",
+   "m=1 equality with a=0",
+   "m=2 inequalities: predict the needed sign pattern of bhat, then verify",
+   "m=2 with x>=0 replacing one constraint: verify the prediction again"
+  ],
+  "watch_for": [
+   "whether a single constraint can change status twice",
+   "zero coefficient rows",
+   "x>=0 counts as a constraint",
+   "feasible set in theta must be an interval (consistent with D53)"
+  ],
+  "checks": [
+   "linprog: 0*x = theta-1, x>=0 is infeasible at theta=0 and 2, feasible at theta=1 (status 2,0,2): a degenerate one-constraint construction exists via a zero coefficient."
+  ],
+  "uncertain": [
+   "Whether a zero coefficient / equality example would be accepted, or the intended answer is an inequality LP with an interval of feasible theta"
+  ]
+ },
+ {
+  "id": "D56",
+  "checklist": {
+   "1": "PASS1: yes: m, n unspecified; primal standard form presumably min c'x, Ax=b, x>=0, dual max p'b, p'A<=c' || PASS2: yes: m x n standard form",
+   "2": "PASS1: yes: one primal BFS and one dual basic solution (same basis?) || PASS2: yes: pair (x,p) basic",
+   "3": "PASS1: yes: zeros: basic variables nonzero (primal nondeg), nonbasic reduced costs nonzero (dual nondeg); ties in c || PASS2: yes: zero basic values, zero reduced costs",
+   "4": "PASS1: yes: feasible sets nonempty; may be unbounded; uniqueness of optimum depends on optimal face being a point || PASS2: yes: optimal face dimension",
+   "5": "PASS1: yes: standard form vs inequality form changes what 'nondegenerate dual' and 'strict CS' mean; min vs max || PASS2: yes: standard form min; dual form",
+   "6": "PASS1: yes: nondegenerate = exactly m nonzero basics (primal) / exactly n-m... nonzero reduced costs (dual); strict CS = x_j + (c_j - p'A_j) > 0 for every j || PASS2: yes: degeneracy of each; strictness of CS",
+   "7": "PASS1: yes: claim has three conclusions (primal unique, dual unique, strict CS); converse claims not asked but must not be used; 'a pair' - are they from the same basis? || PASS2: yes: 'both nondegenerate' => all three; both hypotheses needed? not asked as iff",
+   "8": "PASS1: no: no graph is involved; this is a general LP duality claim || PASS2: no: there is no graph structure in an LP duality statement",
+   "9": "PASS1: no: no pivot rule or tie-breaking choice affects uniqueness or complementary slackness || PASS2: no: uniqueness is a property of the LP, independent of any pivot or tie rule",
+   "10": "PASS1: yes: book definition of degenerate dual basic solution; strict complementary slackness definition || PASS2: yes: definitions (book): dual degenerate, strict CS",
+   "11": "PASS1: yes: continuous || PASS2: yes: continuous",
+   "12": "PASS1: yes: in 1x1 or 2-variable LPs, is uniqueness automatic? the trap: primal nondegenerate alone does not give primal uniqueness || PASS2: yes: small LPs: does one nondegeneracy already force all conclusions?",
+   "13": "PASS1: yes: 'nondegenerate' for the dual (reduced costs vs dual slack count); 'unique' (primal only, dual only, both) || PASS2: yes: unique optimum vs unique optimal basis",
+   "14": "PASS1: no: no process; static pair of solutions || PASS2: no: not a process, so no starting state",
+   "15": "PASS1: yes: optimum on an edge (zero reduced cost) vs at a vertex; zero basic variable || PASS2: yes: c parallel to a face",
+   "16": "PASS1: yes: drop one nondegeneracy: which conclusion fails? test each hypothesis separately || PASS2: yes: relaxing either hypothesis"
+  },
+  "params": [
+   {
+    "name": "m, n",
+    "meaning": "size of standard-form LP",
+    "smallest": "m=1, n=2",
+    "hidden": false
+   },
+   {
+    "name": "primal degeneracy",
+    "meaning": "some basic x_i = 0",
+    "smallest": "nondegenerate",
+    "hidden": true
+   },
+   {
+    "name": "dual degeneracy",
+    "meaning": "some nonbasic reduced cost = 0 (c parallel to a face)",
+    "smallest": "nondegenerate",
+    "hidden": true
+   },
+   {
+    "name": "same basis or not",
+    "meaning": "whether x and p come from one basis B",
+    "smallest": "same basis",
+    "hidden": true
+   },
+   {
+    "name": "form of the pair",
+    "meaning": "standard form vs inequality form; definition of dual nondegeneracy changes",
+    "smallest": "standard form",
+    "hidden": true
+   },
+   {
+    "name": "which conclusion",
+    "meaning": "primal uniqueness, dual uniqueness, strict CS separately",
+    "smallest": "each one",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "m=1, n=2: min c'x, a'x=b, x>=0 with c ties (zero reduced cost) and b=0 (degenerate), check each conclusion",
+   "m=1, n=3 with one zero reduced cost: predict primal non-unique, verify",
+   "m=2, n=4: predict that dropping primal nondegeneracy kills dual uniqueness, verify; then both nondegenerate, verify uniqueness and strict CS",
+   "m=3, n=5/6 random: confirm predictions a second time"
+  ],
+  "watch_for": [
+   "which hypothesis gives which conclusion (dual nondeg -> primal unique; primal nondeg -> dual unique)",
+   "dual degeneracy definition (zero reduced cost of a nonbasic)",
+   "unique optimum vs unique basis",
+   "converse is not claimed; do not use it"
+  ],
+  "checks": [
+   "m=1,n=3: min x1+2x2+3x3, x1+x2+x3=1: both nondegenerate, linprog gives unique x=(1,0,0), p=1, strict CS holds (x1>0, reduced costs 1,2 >0 elsewhere)",
+   "b=0 (primal degenerate): every p<=1 is dual optimal (obj 0), so dual uniqueness fails",
+   "c=(1,1,3) (zero reduced cost, dual degenerate): x=(t,1-t,0) optimal for all t in [0,1], so primal uniqueness fails"
+  ],
+  "uncertain": [
+   "Book's definition of a degenerate dual basic solution (count of zero reduced costs) assumed; not verified against the text"
+  ]
+ }
+]

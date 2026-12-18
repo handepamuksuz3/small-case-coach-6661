@@ -1,0 +1,286 @@
+[
+ {
+  "kind": "Definition",
+  "num": "4.10",
+  "title": "Pointed Polyhedron",
+  "page": 180,
+  "statement_latex": "A polyhedron that contains at least one extreme point is called a pointed polyhedron. By Corollary 4.4.4 and Theorem 4.4.5, a polyhedron is pointed iff it is nonempty and contains no line.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.4.7",
+  "title": "",
+  "page": 181,
+  "statement_latex": "Algorithm 4.4.6 terminates correctly in at most $n$ iterations.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Algorithm 4.4.6 (Crashing) is on p.180: input polyhedron $P=\\{x|Ax\\le b\\}\\subset\\Re^n$, a point $x\\in P$, objective min; output a BFS as good or better than x, or a ray of unboundedness, or a line in P."
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.4.8",
+  "title": "",
+  "page": 181,
+  "statement_latex": "Let $P\\subset\\Re^n$ be a pointed nonempty polyhedron, and let $\\mathbf{c}\\in\\Re^n$. Then the linear program $\\min\\ \\mathbf{c}\\cdot\\mathbf{x}$ subject to $\\mathbf{x}\\in P$ either:\n- Has unbounded optimum.\n- Has an optimal solution that is basic, and hence is an extreme point of $P$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Introduced in text as the fundamental theorem of linear programming."
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.5.1",
+  "title": "Representation of Polyhedra",
+  "page": 183,
+  "statement_latex": "Let $N\\ge 1$ be an integer and let $M\\ge 0$ be an integer. Let $\\mathbf{y}^1\\ldots\\mathbf{y}^N$ and $\\mathbf{d}^1\\ldots\\mathbf{d}^M$ be elements of $\\Re^n$. Let $P$ be the set of all of sums of a convex combination of the $\\mathbf{y}^i$ and a nonnegative linear combination of the $\\mathbf{d}^j$. That is, let $$P=\\left\\{\\sum_{i=1}^{N}\\lambda_i\\mathbf{y}^i+\\sum_{j=1}^{M}\\mu_j d^j \\,\\middle|\\, \\lambda_i\\ge 0\\,\\forall i;\\ \\sum_{i=1}^{N}\\lambda_i=1;\\ \\mu_j\\ge 0\\,\\forall j\\right\\}.$$ Then $P$ is a polyhedron. That is, there exists a matrix $A$ and vector $\\mathbf{b}$ such that $P=\\{\\mathbf{x}|A\\mathbf{x}\\le\\mathbf{b}\\}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "In the displayed set, $d^j$ appears non-bold as printed."
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.5.2",
+  "title": "Converse Representation of Polytopes",
+  "page": 184,
+  "statement_latex": "Let $P$ be a nonempty polytope in $\\Re^n$. Then there exist integer $N\\ge 1$ and vectors $\\mathbf{y}^1\\ldots\\mathbf{y}^N$ such that $$P=\\left\\{\\sum_{i=1}^{N}\\lambda_i y^i \\,\\middle|\\, \\lambda_i\\ge 0\\,\\forall i;\\ \\sum_{i=1}^{N}\\lambda_i=1\\right\\}.$$ Moreover, $\\mathbf{y}^1\\ldots\\mathbf{y}^N$ may be taken to be the extreme points of $P$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "$y^i$ in display printed non-bold."
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.5.3",
+  "title": "Converse Representation of Pointed Polyhedra",
+  "page": 184,
+  "statement_latex": "Let $P$ be a polyhedron in $\\Re^n$ containing at least one extreme point. Then there exist integers $N\\ge 1$ and $M\\ge 0$ and vectors $\\mathbf{y}^1\\ldots\\mathbf{y}^N$ and $\\mathbf{d}^1\\ldots\\mathbf{d}^M$ in $\\Re^n$ such that $$P=\\left\\{\\sum_{i=1}^{N}\\lambda_i y^i+\\sum_{j=1}^{M}\\mu_i d^i \\,\\middle|\\, \\lambda_i\\ge 0\\,\\forall i;\\ \\sum_{i=1}^{N}\\lambda_i=1;\\ \\mu_j\\ge 0\\,\\forall j\\right\\}.$$",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Display printed with index mismatch $\\sum_{j=1}^{M}\\mu_i d^i$ (likely typo for $\\mu_j d^j$); transcribed as printed. $y^i,d^i$ non-bold in display."
+ },
+ {
+  "kind": "Definition",
+  "num": "4.11",
+  "title": "Extreme Direction",
+  "page": 185,
+  "statement_latex": "Let $D$ be the set of directions of a polyhedron. A direction $\\mathbf{d}\\in D$ is extreme if $v\\mathbf{d}\\ne\\mathbf{0}$ and $\\mathbf{d}=\\sum_j\\mu_j\\mathbf{d}^j;\\ \\mu_j>0\\,\\forall j;\\ \\mathbf{d}^j\\in D\\,\\forall j$ implies $\\mathbf{d}^j=\\alpha_j\\mathbf{d}\\,\\forall j$ where the $\\alpha_j$ are scalars. That is, $\\mathbf{d}$ cannot be expressed as a positive linear combination of other directions unless those directions are scalar multiples of $\\mathbf{d}$ itself.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "medium",
+  "notes": "Printed 'if vd ≠ 0' (verified on zoom); the 'v' is almost certainly a typesetting artifact and the intended condition is $\\mathbf{d}\\ne\\mathbf{0}$. Transcribed as printed."
+ },
+ {
+  "kind": "Corollary",
+  "num": "4.5.4",
+  "title": "",
+  "page": 185,
+  "statement_latex": "In Theorem 4.5.3 the vectors $\\mathbf{y}^1\\ldots\\mathbf{y}^N$ may be taken to be the extreme points of $P$, and the vectors $\\mathbf{d}^1\\ldots\\mathbf{d}^M$ may be taken to be the extreme directions of $P$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.12",
+  "title": "Cone, Recession Cone, Finitely Generated Cone",
+  "page": 185,
+  "statement_latex": "A set $C\\subset\\Re^n$ is a cone if it is closed under multiplication by nonnegative scalars. That is, $C$ is a cone if $\\mathbf{x}\\in C$ and $\\mu\\ge 0$ imply $\\mu\\mathbf{x}\\in C$. The set of directions of a polyhedron is a cone; it is often called the recession cone of the polyhedron. A cone $C$ is finitely generated if there exists a finite set $\\mathbf{d}^1\\ldots\\mathbf{d}^K$ of points in $\\Re^n$ whose nonnegative linear combinations equal $C$, that is, $C=\\left\\{\\sum_{j=1}^{K}\\mu_j\\mathbf{d}^j:\\ \\mu_j\\ge 0\\,\\forall j\\right\\}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Continues onto p.186."
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.1.1",
+  "title": "",
+  "page": 204,
+  "statement_latex": "If the simplex algorithm terminates at a basic feasible solution $\\mathbf{x}$ for which no reduced costs $\\boldsymbol{\\pi}$ are good, i.e., for which $\\boldsymbol{\\pi}\\ge 0$ if minimizing, then $\\mathbf{x}$ is optimal in the primal, $\\boldsymbol{\\pi}$ is optimal in the dual, and the objective values of these solutions are equal.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Printed as is: 'no reduced costs π are good, i.e., for which π ≥ 0 if minimizing' (book uses π here for reduced costs; surrounding text defines $\\boldsymbol{\\pi}^T=\\mathbf{c}_{\\mathbb{B}}^TB^{-1}$)."
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.1.2",
+  "title": "",
+  "page": 206,
+  "statement_latex": "If all basic feasible solutions of a pointed polyhedron are not degenerate, then the simplex method will terminate in a finite number of steps at either an optimal basic feasible solution or a ray of unboundedness, regardless of the starting basic feasible solution.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.2.1",
+  "title": "",
+  "page": 55,
+  "statement_latex": "For any matrix $M$, the dimension of the space spanned by the rows of $M$ equals the dimension of the space spanned by the columns of $M$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Input num '1.2' but the only theorem on p.55 is printed 'Theorem 1.2.1' (row rank = column rank); used printed number. WARNING: input section says 5.1; text on pp.206/210 cites 'Theorem 1.2' in the sense of simplex finite termination (apparently a stale reference to Theorem 5.1.2), so this p.55 item is likely a mislinked target."
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.2.1",
+  "title": "",
+  "page": 210,
+  "statement_latex": "If the perturbation method is used to select the exiting basic variable, the simplex algorithm will terminate in a finite number of steps at either an optimal basic feasible solution or a ray of unboundedness.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Continues onto p.211."
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.2.2",
+  "title": "",
+  "page": 211,
+  "statement_latex": "If both primal and dual LPs (2.1) and (2.2) are feasible, they both have optimal basic feasible solutions, and those solutions have the same objective function value.",
+  "refs": [
+   "(2.1)",
+   "(2.2)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "(2.1),(2.2) not visible on opened pages."
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.2.3",
+  "title": "",
+  "page": 212,
+  "statement_latex": "If Bland's rule is used when the current basic feasible solution is degenerate, the simplex method will terminate in a finite number of steps at either an optimal basic feasible solution or a ray of unboundedness.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "7.4.1",
+  "title": "",
+  "page": 304,
+  "statement_latex": "Let $z(\\theta)$ (respectively $Z(\\theta)$) denote the optimal objective function value of problem (7.2) (respectively (7.4)). Then $z(\\theta)$ (respectively $Z(\\theta)$) is either:\n1. $+\\infty\\ \\forall\\theta$ meaning that the problem is infeasible (respectively has unbounded optimum) $\\forall\\theta$;\n2. $-\\infty\\ \\forall\\theta$, meaning that the problem has unbounded optimum (respectively is infeasible) $\\forall\\theta$;\n3. a piecewise linear concave function of $\\theta$ on a closed interval, and $-\\infty$ for other values of $\\theta$.\n\nIf (7.2) were a maximization problem (respectively (7.4) were a minimization problem), the three cases would instead be (i) $-\\infty\\ \\forall\\theta$; (ii) $\\infty\\ \\forall\\theta$; (iii) a piecewise linear convex function of $\\theta$ on a closed interval, and $\\infty$ for other values of $\\theta$.",
+  "refs": [
+   "(7.2)",
+   "(7.4)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "(7.2),(7.4) not on opened page. Note proof says empty feasible set gives $z=\\infty$, consistent with item 1; case 3 says '-∞ for other values' as printed."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.1",
+  "title": "",
+  "page": 322,
+  "statement_latex": "The following systems are alternative pairs. For any data $A,\\mathbf{b}$ exactly one of the pair is feasible.\n1. $A\\mathbf{x}\\le\\mathbf{b}$ (system I); $\\pi\\ge 0,\\ \\pi^TA=0,\\ \\pi^T\\mathbf{b}<0$ (system II).\n2. $A\\mathbf{x}=\\mathbf{b},\\ \\mathbf{x}\\ge 0$ (system I); $\\pi^T\\mathbf{b}<0,\\ \\pi^TA\\ge 0$ (system II).\n3. $A\\mathbf{x}>0$ (system I); $\\pi^TA=0,\\ \\pi\\ge 0,\\ \\pi\\ne 0$ (system II).\n4. $A\\mathbf{x}\\le\\mathbf{b},\\ \\mathbf{x}\\ge 0$ (system I); $\\pi\\ge 0;\\ A^T\\pi\\ge 0;\\ \\pi\\cdot\\mathbf{b}<0$ (system II).",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "List continues on p.323. Bold rendering of x, b, π in this chapter is faint/upright; bold applied to x, b; π left plain."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.2",
+  "title": "",
+  "page": 323,
+  "statement_latex": "For each of the following primal/dual pairs of LPs,\n(1) $\\min\\ \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge 0$ (primal)\n$\\max\\ \\mathbf{b}\\cdot\\pi$ subject to $\\pi^TA\\le\\mathbf{c}^T,\\ \\pi^T\\ge\\pi^T ge0^T$ (dual).\n(2) $\\min\\ \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}=\\mathbf{b};\\ \\mathbf{x}\\ge 0$ (primal)\n$\\max\\ \\mathbf{b}\\cdot\\pi$ subject to $\\pi^TA\\le\\mathbf{c}^T$ (dual).\n(3) $\\max\\ \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}=\\mathbf{b},\\ \\mathbf{x}\\ge 0$ (primal)\n$\\min\\ \\mathbf{b}\\cdot\\pi$ subject to $\\pi^TA\\ge\\mathbf{c}^T$ (dual).\nExactly one of the following is true:\n1. Both are infeasible.\n2. One has an unbounded optimum and the other is infeasible.\n3. Both are feasible.\nMoreover, in case 3, both primal and dual have optimal solutions, $\\mathbf{x}^*$ and $\\pi^*$ respectively, that:\n1. are basic feasible solutions,\n2. have equal objective function value $\\mathbf{c}\\cdot\\mathbf{x}^*=\\mathbf{b}\\cdot\\pi^*$, and\n3. satisfy complementary slackness.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "medium",
+  "notes": "Dual of pair (1) printed garbled: '$\\pi^T \\ge \\pi^T ge0^T$' (LaTeX typo in book; intended is almost certainly $\\pi^T\\ge 0^T$). Transcribed as printed. Continues onto p.324."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.3",
+  "title": "",
+  "page": 327,
+  "statement_latex": "If both primal (P) and dual (D)\n$$\\min\\ \\mathbf{c}\\cdot\\mathbf{x}\\ \\max\\ \\mathbf{b}\\cdot\\pi\\ (\\mathbf{P})\\ A\\mathbf{x}\\ge\\mathbf{b}\\ A^T\\pi\\le\\mathbf{c}\\ (\\mathrm{D})\\ \\mathbf{x}\\ge 0\\ \\pi\\ge 0$$\\nare feasible, there exist optimal solutions, $\\mathbf{x}^*$ and $\\pi^*$, respectively, that are mutually strictly complementary slack:\n$$\\text{For all } i\\text{, exactly one of } \\mathbf{x}^*_i,\\ \\left(\\mathbf{c}_i-(A^T)_{i,:}\\pi^*\\right)\\text{ equals zero;}\\quad(8.5)$$\n$$\\text{For all } j\\text{, exactly one of } \\pi^*_j,\\ \\left(A_{j,:}\\mathbf{x}^*-b_j\\right)\\text{ equals zero.}\\quad(8.6)$$",
+  "refs": [
+   "(8.5)",
+   "(8.6)"
+  ],
+  "ref_content": "(8.5) and (8.6) are the two displayed conditions in the statement itself.",
+  "confidence": "medium",
+  "notes": "Book's display is a collapsed two-column layout; read as (P): min c·x s.t. Ax ≥ b, x ≥ 0; (D): max b·π s.t. A^Tπ ≤ c, π ≥ 0. Kept printed order. (8.5)/(8.6) print run-together words 'Foralli,exactlyoneof...equalszero'; spaces restored. Not boxed; statement spans footnote break on p.327."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.4",
+  "title": "",
+  "page": 330,
+  "statement_latex": "For $A\\in\\Re^{m\\times n}$ and $\\mathbf{b}\\in\\Re^m$, suppose $\\nexists\\mathbf{x}:A\\mathbf{x}\\le\\mathbf{b}$. Then there exists a subset $\\mathbb{N}\\subset\\{1\\ldots m\\}$ of the row indices with $|\\mathbb{N}|\\le n+1$ such that $\\nexists\\mathbf{x}:A_{\\mathbb{N},:}\\mathbf{x}\\le\\mathbf{b}_{\\mathbb{N}}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Helly theorem for half-spaces."
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.1.5",
+  "title": "",
+  "page": 330,
+  "statement_latex": "Let $\\mathrm{H}$ be a finite set of closed halfspaces in $\\Re^n$ such that for every subset $S\\subset\\mathrm{H}$ of $n+1$ halfspaces, $|S|=n+1$, the intersection is not empty, $\\bigcap_{H\\in S}H\\ne\\phi$. Then $\\bigcap_{H\\in\\mathrm{H}}H\\ne\\phi$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.6",
+  "title": "",
+  "page": 331,
+  "statement_latex": "Let $\\{P_1,P_2,\\ldots P_N\\}=\\mathrm{P}$ be a finite set of polyhedra in $\\Re^n$ such that for every subset $S\\subset\\mathrm{P}$ of $n+1$ polyhedra, $|S|=n+1$, the intersection is not empty, $\\bigcap_{P\\in S}P\\ne\\phi$. Then $\\bigcap_{P\\in\\mathrm{P}}P\\ne\\phi$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.1.7",
+  "title": "Helly's Theorem",
+  "page": 331,
+  "statement_latex": "Let $\\mathrm{Q}$ be a finite set of convex sets in $\\Re^n$ such that for every subset $S\\subset\\mathrm{Q}$ of $n+1$ convex sets, $|S|=n+1$, the intersection is not empty, $\\bigcap_{Q\\in S}Q\\ne\\phi$. Then $\\bigcap_{Q\\in\\mathrm{Q}}Q\\ne\\phi$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Title 'Helly's Theorem:' printed in italics inside statement."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.8",
+  "title": "",
+  "page": 332,
+  "statement_latex": "Let $P\\subset\\Re^n$ be a polytope. Let $\\mathbf{x}\\in P$. Then there exists a set of at most $n+1$ extreme points of $P$ whose convex hull contains $\\mathbf{x}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Carathéodory-type theorem."
+ },
+ {
+  "kind": "Proposition",
+  "num": "8.1.9",
+  "title": "",
+  "page": 332,
+  "statement_latex": "Let $P$ be a polyhedron and let $\\mathbf{w}\\notin P$. Then there exist $\\pi,\\pi_0$ defining a hyperplane $\\{\\mathbf{x}:\\pi\\cdot\\mathbf{x}=\\pi_0\\}$ that strictly separates $P$ from $\\mathbf{w}$ in the sense that $\\pi\\cdot\\mathbf{w}>\\pi_0$ and $\\forall\\mathbf{x}\\in P,\\ \\pi\\cdot\\mathbf{x}<\\pi_0$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ }
+]

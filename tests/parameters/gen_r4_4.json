@@ -1,0 +1,495 @@
+[
+ {
+  "id": "D25",
+  "checklist": {
+   "1": "yes: 3 binary variables, one knapsack row, fixed coefficients 9,16,5 and rhs 20",
+   "2": "yes: the replacement may be one constraint or several; size of the description (number of inequalities) is the tested object",
+   "3": "yes: all coefficients positive integers; 16 alone nearly fills capacity; 9+16>20 and 16+5>20 but 9+5<=20; ties none",
+   "4": "yes: feasible binary set has 5 points {0,e1,e2,e3,e1+e3}; its convex hull is a full-dimensional bounded polytope",
+   "5": "yes: inequality form, x binary (so 0<=x<=1 implicit); 'better' means tighter LP relaxation over [0,1]^3",
+   "6": "no",
+   "7": "yes: 'valid' = holds for every feasible binary point; 'better' = relaxation strictly contained; 'best possible' = cannot be tightened further (optimality proof needed)",
+   "8": "no",
+   "9": "no",
+   "10": "yes: definition of 'better/stronger' (dominance vs containment of LP relaxation) and of 'best' (strongest single inequality vs convex hull)",
+   "11": "yes: integer (binary) vs continuous relaxation",
+   "12": "question: with only 3 variables, is the hull described by just cover/pair inequalities x1+x2<=1, x2+x3<=1 plus bounds? does that persist with more items?",
+   "13": "yes: 'a best possible replacement (constraint or constraints)': reading A = single strongest valid inequality; reading B = full convex-hull description",
+   "14": "no",
+   "15": "yes: x1+x3 point (14<=20) is interior-slack; e2 (16) tight-ish; check points of [0,1]^3 cut off by new constraint",
+   "16": "yes: rhs 20 (at 25 or 21 more pairs feasible; at 15 x1+x3 infeasible) and coefficients change the hull"
+  },
+  "params": [
+   {
+    "name": "subset of variables",
+    "meaning": "which variables are fixed/kept when looking at sub-knapsacks (1, 2, then 3 variables)",
+    "smallest": "1 variable",
+    "hidden": false
+   },
+   {
+    "name": "feasible 0/1 points",
+    "meaning": "which of the 8 binary vectors satisfy the knapsack",
+    "smallest": "enumerate all 8",
+    "hidden": true
+   },
+   {
+    "name": "meaning of 'better'",
+    "meaning": "dominance pointwise vs strict containment of LP relaxation",
+    "smallest": "compare on [0,1]^3",
+    "hidden": true
+   },
+   {
+    "name": "meaning of 'best possible'",
+    "meaning": "single strongest inequality vs convex hull (several inequalities)",
+    "smallest": "both readings",
+    "hidden": true
+   },
+   {
+    "name": "relaxation vs integer",
+    "meaning": "LP relaxation region vs binary set",
+    "smallest": "x in [0,1]^3",
+    "hidden": true
+   },
+   {
+    "name": "rhs / coefficient changes",
+    "meaning": "would rhs 21 or 25 change which pairs are covers",
+    "smallest": "rhs 20 fixed; test 25",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "1 variable: x2 alone (16<=20) feasible, so bound x2<=1 is all",
+   "2 variables (x1,x2): 25>20 -> cover x1+x2<=1; (x1,x3): 14 feasible; (x2,x3): 21 -> cover",
+   "3 variables: list 8 points, 5 feasible; find all facets of hull",
+   "compare 10x1+16x2+5x3<=18 and original on fractional points of [0,1]^3",
+   "perturb rhs (21, 25) to see covers change"
+  ],
+  "watch_for": [
+   "a constraint that cuts off the feasible point x1=x3=1",
+   "a 'better' constraint that is only scaled, not tighter",
+   "claiming a single inequality is the hull when two are needed",
+   "forgetting that bounds x<=1 may or may not be facets",
+   "proof of optimality: need dim many affinely independent tight feasible points per facet"
+  ],
+  "checks": [
+   "scipy ConvexHull of feasible points: facets x1+x2<=1, x2+x3<=1, x1>=0, x2>=0, x3>=0 (x<=1 implied, not facets)"
+  ],
+  "uncertain": [
+   "which reading of 'best possible' the grader expects (single inequality vs set)"
+  ]
+ },
+ {
+  "id": "D26",
+  "checklist": {
+   "1": "yes: 4 binary variables",
+   "2": "yes: number of constraints in formulation",
+   "3": "yes: binary; all-zero and all-one are the only excluded points",
+   "4": "yes: feasible set = 14 of 16 cube vertices; hull nonempty, bounded",
+   "5": "yes: inequality constraints; no auxiliary variables needed (could be allowed)",
+   "6": "no",
+   "7": "yes: 'not all equal' = exists i,j with x_i != x_j; formulation must exclude exactly 0000 and 1111 and keep all other 14",
+   "8": "no",
+   "9": "no",
+   "10": "yes: whether a 'formulation' must be ideal (hull) or merely correct for integers",
+   "11": "yes: binary",
+   "12": "question: at n=2 'not all equal' = x1 != x2 (single equation x1+x2=1); does that equality form survive n>=3?",
+   "13": "yes: 'not all equal' vs 'all different' (impossible for binary n>=3) vs 'not all zero'",
+   "14": "no",
+   "15": "yes: points with sum 1 or 3 lie on boundary of the new constraints",
+   "16": "yes: n=4 fixed; n=2 behaves differently (equality), general n same pattern"
+  },
+  "params": [
+   {
+    "name": "number of variables n",
+    "meaning": "how many binaries",
+    "smallest": "n=2",
+    "hidden": false
+   },
+   {
+    "name": "excluded points",
+    "meaning": "which 0/1 vectors must be cut off",
+    "smallest": "all 2^n listed",
+    "hidden": true
+   },
+   {
+    "name": "reading of 'not all equal'",
+    "meaning": "not all equal vs pairwise different",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "ideal vs correct",
+    "meaning": "whether LP relaxation should be hull",
+    "smallest": "check both",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2: enumerate 4 points",
+   "n=3: 8 points, test candidate constraints",
+   "n=4: 16 points, verify exactly 0000 and 1111 removed",
+   "n=5 to confirm pattern"
+  ],
+  "watch_for": [
+   "constraints that also cut off a valid point (e.g. sum=2 only)",
+   "forgetting to exclude 1111",
+   "reading as 'all distinct'",
+   "n=2 special equality form not generalizing"
+  ],
+  "checks": [],
+  "uncertain": [
+   "whether hull-strength is required"
+  ]
+ },
+ {
+  "id": "D27",
+  "checklist": {
+   "1": "yes: binaries x_1..x_n (n from #15, not restated), plus y",
+   "2": "yes: number of constraints; dimension n+1 of polytope for facet check",
+   "3": "yes: binary",
+   "4": "yes: feasible set = 2^n points (x, y(x)); hull full-dimensional?",
+   "5": "yes: inequalities; y binary",
+   "6": "no",
+   "7": "yes: iff: (y=1 => some x_i=0 and some x_i=1) AND (mixed x => y=1); facet = every constraint must be a facet of conv",
+   "8": "no",
+   "9": "no",
+   "10": "yes: definition of facet (dimension dim-1 face) and of 'formulation using only facets'; what #15's original constraints were",
+   "11": "yes: binary",
+   "12": "question: at n=2 y = XOR(x1,x2), hull has only 4 facets; does the facet list change in kind at n=3?",
+   "13": "yes: 'facet' of convex hull of integer points vs of LP relaxation; #15 constraints unknown exactly",
+   "14": "yes: depends on student's formulation from #15",
+   "15": "yes: points with all x equal (y=0) vs mixed; bound constraints y>=0, x_i<=1 may or may not be facets",
+   "16": "yes: n; n=2 vs n>=3 differ (bounds on x become facets at n=3)"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "number of x variables",
+    "smallest": "n=2",
+    "hidden": false
+   },
+   {
+    "name": "constraint set from #15",
+    "meaning": "which inequalities the student wrote",
+    "smallest": "their list",
+    "hidden": true
+   },
+   {
+    "name": "both directions of iff",
+    "meaning": "forcing y=1 and forcing y=0",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "which bounds are facets",
+    "meaning": "x_i>=0, x_i<=1, y>=0, y<=1 facet or not",
+    "smallest": "n=2 and n=3",
+    "hidden": true
+   },
+   {
+    "name": "facet definition",
+    "meaning": "dimension of tight face",
+    "smallest": "n+1 dim polytope",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2 (y=XOR): list 4 points, get hull",
+   "n=3: 8 points, hull facets",
+   "n=4: confirm facet families (y<=sum x, y<=n-sum x, y>=x_i-x_j, bounds)",
+   "check each #15 constraint by counting affinely independent tight points"
+  ],
+  "watch_for": [
+   "big-M style y>= (sum - ...)/n constraints that are valid but not facets",
+   "x_i bounds facet at n=3 but not at n=2",
+   "forgetting one direction of iff",
+   "n=2 generalized"
+  ],
+  "checks": [
+   "ConvexHull n=2: facets y>=x1-x2, y>=x2-x1, y<=x1+x2, y<=2-x1-x2",
+   "n=3: facets y<=sum x, y<=3-sum x, y>=x_i-x_j (6), 0<=x_i<=1 (x_i bounds), no y bound facets"
+  ],
+  "uncertain": [
+   "exact constraints of #15 not given"
+  ]
+ },
+ {
+  "id": "D28",
+  "checklist": {
+   "1": "yes: K_n, n vertices, n(n-1)/2 edges; odd set size |S|",
+   "2": "yes: dimension n(n-1)/2 of matching polytope; size of odd set",
+   "3": "yes: 0/1 data; rhs 1 and (|S|-1)/2",
+   "4": "yes: matching polytope bounded, full-dimensional, contains 0",
+   "5": "yes: inequalities, 0<=x<=1",
+   "6": "yes: strict containment in (b)",
+   "7": "yes: (a) both inclusions of integer sets; (b) containment + strict; facet claims need dimension proof",
+   "8": "yes: undirected complete graph; parity of n and |S|; triangles odd cycles",
+   "9": "no",
+   "10": "yes: facet definition; Chvatal-Gomory rounding; 'degree-constraint relaxation'",
+   "11": "yes: integer vs LP",
+   "12": "question: at n=3 pair constraints are fewer; is triangle constraint the only odd set constraint? does (f) n>=3 hold at n=3?",
+   "13": "yes: 'strictly contains' direction (which is larger); 'pair constraints' only on triangles vs all adjacent pairs",
+   "14": "no",
+   "15": "yes: x=1/2 on triangle edges; points on faces",
+   "16": "yes: n>=3 condition; n=3 vs 4 vs 5; |S|=3 vs 5"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "vertices of K_n",
+    "smallest": "n=3",
+    "hidden": false
+   },
+   {
+    "name": "parity of n",
+    "meaning": "even vs odd",
+    "smallest": "3 and 4",
+    "hidden": true
+   },
+   {
+    "name": "odd set size |S|",
+    "meaning": "for (d),(h)",
+    "smallest": "|S|=3 then 5",
+    "hidden": false
+   },
+   {
+    "name": "fractional points",
+    "meaning": "e.g. 1/2 on triangle",
+    "smallest": "triangle 1/2",
+    "hidden": true
+   },
+   {
+    "name": "integer vs LP",
+    "meaning": "relaxation vs hull",
+    "smallest": "",
+    "hidden": true
+   },
+   {
+    "name": "containment direction",
+    "meaning": "which relaxation is larger in (b)",
+    "smallest": "n=3",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=3: list matchings (4), check pair vs triangle",
+   "n=4: 10 matchings, dim 6, facet rank checks",
+   "n=5: odd set S=V, |S|=5",
+   "n=6 for strict containment with odd sets inside"
+  ],
+  "watch_for": [
+   "pair constraint not a facet at n=3,4,5",
+   "triangle facet only by dimension count",
+   "sign of strict containment",
+   "n=2 trivial"
+  ],
+  "checks": [
+   "n=3,4,5: affine rank of points tight at x12+x13<=1 is below dimension (not facet); triangle tight points full rank (facet)"
+  ],
+  "uncertain": [
+   "n=3 edge case for (b) strictness"
+  ]
+ },
+ {
+  "id": "D29",
+  "checklist": {
+   "1": "yes: 3 binaries",
+   "2": "yes: number of inequalities",
+   "3": "yes: binary",
+   "4": "yes: 4 feasible points, tetrahedron",
+   "5": "yes: inequalities",
+   "6": "no",
+   "7": "yes: z=1 iff x!=y, both directions",
+   "8": "no",
+   "9": "no",
+   "10": "yes: xor definition",
+   "11": "yes: binary",
+   "12": "question: are 4 inequalities enough and all facets?",
+   "13": "no",
+   "14": "no",
+   "15": "yes: all 4 points vertices",
+   "16": "yes: two inputs; more inputs (parity) different"
+  },
+  "params": [
+   {
+    "name": "inputs",
+    "meaning": "x,y combos",
+    "smallest": "4 points",
+    "hidden": false
+   },
+   {
+    "name": "both directions",
+    "meaning": "z=1 when differ, z=0 when equal",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "ideal vs correct",
+    "meaning": "hull",
+    "smallest": "",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "enumerate 4 (x,y)",
+   "8 (x,y,z) check each inequality",
+   "3-input parity for contrast"
+  ],
+  "watch_for": [
+   "forgetting z<=2-x-y",
+   "nonlinear xor"
+  ],
+  "checks": [
+   "hull facets: z>=x-y, z>=y-x, z<=x+y, z<=2-x-y"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D30",
+  "checklist": {
+   "1": "yes: x,y continuous, z binary",
+   "2": "no",
+   "3": "yes: need bounds on x,y; big M",
+   "4": "yes: unbounded x,y makes big-M impossible",
+   "5": "yes: inequalities",
+   "6": "yes: strict x>y can't be modeled exactly; tolerance eps",
+   "7": "yes: both implications; x=y unconstrained",
+   "8": "no",
+   "9": "no",
+   "10": "yes: big-M and epsilon conventions",
+   "11": "yes: mixed",
+   "12": "no",
+   "13": "yes: x=y allowed either z",
+   "14": "no",
+   "15": "yes: x=y boundary",
+   "16": "yes: bounds"
+  },
+  "params": [
+   {
+    "name": "bounds on x-y",
+    "meaning": "M",
+    "smallest": "",
+    "hidden": true
+   },
+   {
+    "name": "epsilon",
+    "meaning": "strictness tolerance",
+    "smallest": "",
+    "hidden": true
+   },
+   {
+    "name": "tie x=y",
+    "meaning": "which z allowed",
+    "smallest": "",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "fixed x,y values: x>y, x<y, x=y",
+   "boundary x-y=\u00b1M"
+  ],
+  "watch_for": [
+   "using strict inequality",
+   "x=y case forbidden accidentally"
+  ],
+  "checks": [],
+  "uncertain": [
+   "whether bounds assumed"
+  ]
+ },
+ {
+  "id": "D31",
+  "checklist": {
+   "1": "yes: dimension n",
+   "2": "no",
+   "3": "no",
+   "4": "yes: open set",
+   "5": "no",
+   "6": "yes: strict convexity vs PD Hessian",
+   "7": "yes: exists one function",
+   "8": "no",
+   "9": "no",
+   "10": "yes: strict convexity definition",
+   "11": "no",
+   "12": "question: does n=1 already give example?",
+   "13": "yes: 'not PD everywhere' = fails at at least one point",
+   "14": "no",
+   "15": "yes: point where Hessian singular",
+   "16": "no"
+  },
+  "params": [
+   {
+    "name": "dimension n",
+    "meaning": "domain",
+    "smallest": "n=1",
+    "hidden": false
+   },
+   {
+    "name": "point of singular Hessian",
+    "meaning": "",
+    "smallest": "x=0",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1 polynomials",
+   "n=2"
+  ],
+  "watch_for": [
+   "confusing PSD with PD",
+   "x^2 is PD"
+  ],
+  "checks": [],
+  "uncertain": []
+ },
+ {
+  "id": "D32",
+  "checklist": {
+   "1": "yes: m,n",
+   "2": "no",
+   "3": "yes: zero coefficients",
+   "4": "yes: both empty",
+   "5": "yes: primal-dual form, signs",
+   "6": "no",
+   "7": "yes: both infeasible",
+   "8": "no",
+   "9": "no",
+   "10": "yes: dual pair convention",
+   "11": "no",
+   "12": "question: can 1x1 work?",
+   "13": "no",
+   "14": "no",
+   "15": "no",
+   "16": "yes: sizes"
+  },
+  "params": [
+   {
+    "name": "m x n",
+    "meaning": "size",
+    "smallest": "1x1",
+    "hidden": false
+   },
+   {
+    "name": "zero entries",
+    "meaning": "",
+    "smallest": "0",
+    "hidden": true
+   },
+   {
+    "name": "form",
+    "meaning": "free vs sign",
+    "smallest": "",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "1x1 with zero",
+   "2x2"
+  ],
+  "watch_for": [
+   "calling 1x1 impossible without zero"
+  ],
+  "checks": [],
+  "uncertain": []
+ }
+]

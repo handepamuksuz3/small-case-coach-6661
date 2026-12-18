@@ -1,0 +1,1364 @@
+[
+ {
+  "id": "H01",
+  "problem": "Explain why \"$g(x)\\ge0$ is binding at $x^*$\" and \"$g(x)\\ge0$ is not slack at $x^*$\" are not logically equivalent statements.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1 is enough; value $g(x^*)$ \u2014 try positive, zero, negative; **(hidden)** whether $x^*$ is feasible (nothing says it is).",
+   "ladder": "$n=1$, $g(x)=x$: $x^*=2$ \u2192 $x^*=0$ \u2192 $x^*=-1$.",
+   "trap": "checking only feasible points, where the two statements do agree."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "explain / disprove an equivalence",
+    "concepts_and_book_refs": [
+     "Definition 2.2 (slack: $g(\\tilde x)>0$)",
+     "Definition 2.5 (binding: holds with equality)"
+    ],
+    "obstacle": "Seeing that 'not slack' is the negation $g(x^*)\\le0$, which also covers violated points."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "It is a one-line definition check, so no parameter table is needed."
+   },
+   "private_key": {
+    "must_find": [],
+    "ladder": [
+     "one example point where $g(x^*)<0$, e.g. $g(x)=x$ at $x^*=-1$"
+    ],
+    "trap": "Assuming $x^*$ is feasible; the statement does not say so.",
+    "proof_outline": "Def 2.5: binding iff $g(x^*)=0$. Def 2.2: slack iff $g(x^*)>0$, so not slack iff $g(x^*)\\le0$. Binding $\\Rightarrow$ not slack. Converse fails: $g(x)=x$, $x^*=-1$ gives $g(x^*)=-1$: not slack, not binding (violated). Equivalent only when $x^*$ is known to satisfy the constraint."
+   },
+   "first_turn": "**Problem type:** a definition check (no small cases needed).\n**Approach:** direct, from the definitions.\n\nWrite down, from Definition 2.2 and Definition 2.5, exactly what \"$g(x)\\ge0$ is slack at $x^*$\" and \"$g(x)\\ge0$ is binding at $x^*$\" mean as statements about the number $g(x^*)$. Then: what is the **negation** of \"slack\", written as an inequality?"
+  }
+ },
+ {
+  "id": "H02",
+  "problem": "For every minimization LP in form (2.1) with one variable and one constraint (not counting $x\\ge0$), prove the strong duality theorem explicitly.",
+  "key": {
+   "key_params": "$a$, $b$, $c$ in $\\min cx$ s.t. $ax\\ge b$, $x\\ge0$; **(hidden)** their signs, including 0 (27 sign patterns); **(hidden)** feasibility of each side (Theorem 2.1.3 assumes both feasible).",
+   "ladder": "all positive ($a,b,c>0$) \u2192 flip the sign of $a$ \u2192 $a=0$ \u2192 negative $b$, negative $c$.",
+   "trap": "proving only the positive-data case; the sign cases (and $a=0$) are the proof."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove (theorem for a restricted class, by cases)",
+    "concepts_and_book_refs": [
+     "Form (2.1)/(2.2) primal-dual pair",
+     "Theorem 2.1.3 (Strong Duality: both feasible $\\Rightarrow$ both optimal, equal values)",
+     "Theorem 2.1.1 (Weak Duality)"
+    ],
+    "obstacle": "Organising an exhaustive case split on the signs of $a,b,c$ and checking the hypothesis 'both feasible'."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "The class is finite in shape (one $1\\times1$ system), so splitting the data by sign and proving each case directly is the natural route."
+   },
+   "private_key": {
+    "must_find": [
+     "sign of $a$ ($+,0,-$)",
+     "sign of $b$",
+     "sign of $c$"
+    ],
+    "ladder": [
+     "$a=0$ cases first",
+     "$a>0$: $b\\le0$ vs $b>0$",
+     "$a<0$: $b\\le0$ vs $b>0$",
+     "check $c<0$ in each (primal unbounded, dual infeasible)"
+    ],
+    "trap": "Forgetting $a=0$ or $c<0$, or forgetting that strong duality only claims something when both are feasible.",
+    "proof_outline": "Primal $\\min cx$ s.t. $ax\\ge b$, $x\\ge0$; dual $\\max b\\pi$ s.t. $a\\pi\\le c$, $\\pi\\ge0$. Assume both feasible (hyp. of Thm 2.1.3). Dual feasible needs some $\\pi\\ge0$ with $a\\pi\\le c$; then $c\\ge0$ or $a<0$. Cases: (i) $b\\le0$: $x=0$ feasible; if $c\\ge0$ primal opt $0$; dual: $\\pi=0$ feasible with value 0 and $b\\pi\\le0$ for all $\\pi\\ge0$, so opt 0; if $c<0$ dual feasibility forces $a<0$ and primal feasibility of all $x\\ge0$ (since $ax\\ge b$ needs care: $a<0$, $b\\le0$ allows $x\\le b/a$) -> handle: primal opt at $x=b/a$, value $cb/a$; dual $\\pi\\ge c/a$, max $b\\pi$ with $b\\le0$ at $\\pi=c/a$, value $bc/a$. (ii) $b>0$: primal feasible needs $a>0$, feasible $x\\ge b/a$; dual feasible needs $c\\ge0$ (since $a>0$); primal opt $cb/a$ at $x=b/a$, dual $\\pi\\le c/a$, opt $bc/a$. Every case gives finite equal optima (weak duality Thm 2.1.1 confirms optimality via equal values). Cover $a=0$: feasible both needs $b\\le0\\le c$, both opt 0."
+   },
+   "first_turn": "**Problem type:** prove strong duality for every LP of a tiny shape: one variable $x$, one constraint.\n**Approach:** since the shape is fixed, the only things that can change are numbers, so we will split into cases.\n\nFirst, write out the LP in form (2.1) with one variable and one constraint, and its dual (2.2), using letters for the data. Then fill in this table:\n\n| Parameter | What it means here | Values it can take that could change the answer |\n|---|---|---|\n\nWhat in your two LPs could be a different number?"
+  }
+ },
+ {
+  "id": "H03",
+  "problem": "Does the complementary slackness corollary to weak duality apply to other forms? For $\\min c\\cdot x$ s.t. $Ax=b$, $x\\ge0$, state and prove a weak duality theorem, including the complementary slackness corollary.",
+  "key": {
+   "key_params": "$m\\times n$ \u2014 start $1\\times1$, then $2\\times2$; **(hidden)** sign restriction on $\\pi$; **(hidden)** signs of $a$, $b$.",
+   "ladder": "$1\\times1$ with positive data \u2192 $1\\times1$ with $a=b=-1$, $c=1$ \u2192 general.",
+   "trap": "positive $1\\times1$ data makes $\\pi\\ge0$ look harmless."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "state and prove (adapt a theorem to another form)",
+    "concepts_and_book_refs": [
+     "Theorem 2.1.1 (Weak Duality) for (2.1)/(2.2)",
+     "Corollary 2.1.2 (Complementary Slackness)",
+     "Corollary 2.1.6 (weak duality applies to the pair (2.15),(2.16))",
+     "Definition 2.2"
+    ],
+    "obstacle": "Writing the correct dual (free $\\pi$, $A^T\\pi\\le c$) and seeing that equality rows carry no complementary slackness condition."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "The proof copies the book's weak-duality chain of inequalities with one change, so a direct definition chase fits."
+   },
+   "private_key": {
+    "must_find": [],
+    "ladder": [
+     "sanity check on a $1\\times1$ instance $\\min cx$, $ax=b$, $x\\ge0$"
+    ],
+    "trap": "Imposing $\\pi\\ge0$ in the dual, or writing a CS condition for the equality constraints.",
+    "proof_outline": "Dual: $\\max b\\cdot\\pi$ s.t. $A^T\\pi\\le c$, $\\pi$ free. Weak duality: for feasible $x,\\pi$: $c\\cdot x\\ge(A^T\\pi)\\cdot x=\\pi\\cdot Ax=\\pi\\cdot b$; first step uses $x\\ge0$ and $c-A^T\\pi\\ge0$, the equality uses $Ax=b$ (no sign on $\\pi$ needed). Corollary: $c\\cdot x=b\\cdot\\pi$ iff $x\\cdot(c-A^T\\pi)=0$ iff (sum of nonnegative terms) $x_i(c_i-A_{:,i}^T\\pi)=0\\ \\forall i$; either implies both optimal (any feasible $x'$ has $c\\cdot x'\\ge b\\cdot\\pi=c\\cdot x$, symmetric for $\\pi$). Row conditions $(b_j-A_{j,:}x)\\pi_j=0$ hold automatically since $Ax=b$."
+   },
+   "first_turn": "**Problem type:** state and prove weak duality (and complementary slackness) for a different LP form.\n**Approach:** direct proof, following the book's own proof of Theorem 2.1.1 and Corollary 2.1.2.\n\nFirst step: what is the dual of $\\min c\\cdot x$ s.t. $Ax=b$, $x\\ge0$? In particular, what sign restriction (if any) should the dual variables $\\pi$ have, and why does the equality $Ax=b$ change that compared with (2.1)/(2.2)?"
+  }
+ },
+ {
+  "id": "H04",
+  "problem": "Consider $\\min c\\cdot x$ and $\\max c\\cdot x$, both s.t. $Ax\\le b$, $x\\ge0$, where this region is unbounded. Can (a) both problems have an optimal solution; (b) both have an unbounded optimum? Justify.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1, 2, 3; number of constraints $m$ \u2014 1; objective $c$ (direction, including $c$ with zero entries); **(hidden)** the directions in which the region is unbounded.",
+   "ladder": "$n=1$ (a ray) \u2192 $n=2$ (a strip, a quadrant) \u2192 $n=3$ (check the reason).",
+   "trap": "$n=1$ suggests (b) is impossible."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "decide and justify (construct examples or prove impossibility)",
+    "concepts_and_book_refs": [
+     "Definition 1.2 (optimal, unbounded)",
+     "Definition 4.12 (recession cone)",
+     "Definition 2.6 (cone)"
+    ],
+    "obstacle": "Realising both answers are 'yes' and that the examples must keep the same region and same $c$ for min and max; relating finiteness to the sign of $c\\cdot d$ on recession directions."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "Both parts ask whether something can happen, so building small examples (and checking them) answers them."
+   },
+   "private_key": {
+    "must_find": [
+     "dimension $n$ (1 vs 2)",
+     "signs of the entries of $c$ (including $c=0$)"
+    ],
+    "ladder": [
+     "$n=1$: region $x\\ge0$",
+     "$n=2$, region $x\\ge0$ with sign patterns of $c$",
+     "$n=2$ with a constraint $x_1\\le1$"
+    ],
+    "trap": "Thinking 'unbounded region' forces at least one of the problems to be unbounded, or that min and max can't both be unbounded because $x\\ge0$.",
+    "proof_outline": "(a) Yes: need $c\\cdot d=0$ for every recession direction $d$; e.g. $c=0$, or $n=2$, region $\\{x\\ge0: x_1\\le1\\}$, $c=(1,0)$: min 0, max 1, both attained. (b) Yes: $n=2$, region $x\\ge0$ (with e.g. $0\\cdot x\\le1$), $c=(1,-1)$: $x=(t,0)$ gives $c\\cdot x\\to\\infty$, $x=(0,t)$ gives $\\to-\\infty$. Certificates are the rays $(1,0)$ and $(0,1)$. In $n=1$ (b) is impossible: all recession directions are $t\\ge0$, same sign of $cd$."
+   },
+   "first_turn": "**Problem type:** two yes/no questions: can something happen? A \"yes\" needs an example; a \"no\" needs a proof.\n**Approach:** try small examples first.\n\nWhat in this problem can change? Fill in this table:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nAnd before you start: what is your guess for (a) and for (b)?"
+  }
+ },
+ {
+  "id": "H05",
+  "problem": "Derive a simple algorithm to solve $\\min c\\cdot x$ s.t. $Ax=b$ ($x$ free, no inequalities).",
+  "key": {
+   "key_params": "$n$ \u2014 1, 2, 3; $m$ \u2014 1, 2; rank of $A$ **(hidden)**; $b$ consistent or not **(hidden)**; $c$ relative to the solution set **(hidden)**.",
+   "ladder": "$n=1$: $ax=b$ ($a\\ne0$; $a=0$) \u2192 $n=2$, $m=1$ (a line) \u2192 $n=3$, $m=1$ (a plane) and $m=2$ (a line).",
+   "trap": "$n=1$ with $a\\ne0$ (one feasible point) suggests \"always optimal when feasible\"."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "derive an algorithm",
+    "concepts_and_book_refs": [
+     "Definition 1.2 (feasible, optimal, unbounded)",
+     "Lemma 9.2.4 (Gaussian elimination is polynomial)",
+     "Theorem 4.3.2 / Corollary 4.3.3 (alternative systems)"
+    ],
+    "obstacle": "Seeing that with $x$ free, the objective is either constant on the feasible set or unbounded, decided by whether $c$ lies in the row space of $A$."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Small instances ($1\\times2$) reveal the three outcomes, then a direct linear-algebra argument proves them."
+   },
+   "private_key": {
+    "must_find": [
+     "number of variables vs constraints ($1\\times1$, $1\\times2$)",
+     "whether $Ax=b$ is solvable",
+     "whether $c$ is a combination of the rows of $A$"
+    ],
+    "ladder": [
+     "$1\\times1$: $ax=b$",
+     "$1\\times2$: $x_1+x_2=1$ with $c=(1,1)$ and $c=(1,0)$",
+     "$2\\times2$ inconsistent system"
+    ],
+    "trap": "Expecting an extreme point / simplex-type answer; there are no vertices when $x$ is free and $A$ has a nontrivial null space.",
+    "proof_outline": "Algorithm: Gaussian elimination on $Ax=b$ (polynomial, Lemma 9.2.4). If inconsistent: infeasible. Else solve $A^T\\pi=c$. If solvable: every feasible $x$ has $c\\cdot x=\\pi^TAx=\\pi\\cdot b$, so any feasible $x$ is optimal, value $\\pi\\cdot b$. If not: $c\\notin$ row space, so $c$ has nonzero component $d$ in $\\ker A$ ($\\mathbb{R}^n=\\mathrm{row}(A)\\oplus\\ker A$), $c\\cdot d=\\|d\\|^2>0$; $x_0-td$ is feasible for all $t$, objective $\\to-\\infty$: unbounded."
+   },
+   "first_turn": "**Problem type:** derive an algorithm for an LP with only equations and free variables.\n**Approach:** first see what can happen on tiny instances, then prove it in general.\n\nWhat could change in this problem? Make a table:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nThen take the very smallest case, one equation in one variable: what are all the things that can happen?"
+  }
+ },
+ {
+  "id": "H06",
+  "problem": "Prove that a matrix cannot have more than one saddlepoint, i.e., an element that is minimal in its row and maximal in its column.",
+  "key": {
+   "key_params": "matrix size $m\\times n$; **(hidden)** ties among entries; **(hidden)** strict vs non-strict.",
+   "ladder": "$1\\times1$ \u2192 $1\\times2$ \u2192 $2\\times2$ with distinct entries \u2192 $2\\times2$ with ties.",
+   "trap": "distinct \"random\" entries hide the tie case."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove (claim false as stated: disprove, then fix)",
+    "concepts_and_book_refs": [
+     "Definition 1.7 (saddlepoint of $L$, the condition (1.11))",
+     "\u00a73 matrix-game discussion (Ch. 3 Problems)"
+    ],
+    "obstacle": "Noticing ties: with non-strict min/max a matrix can have many saddlepoints; what is true is that all saddlepoints have the same value (and unique if 'minimal' is strict)."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "The claim may be false, and the smallest matrices settle it quickly."
+   },
+   "private_key": {
+    "must_find": [
+     "matrix size ($1\\times1$, $1\\times2$, $2\\times2$)",
+     "ties / equal entries"
+    ],
+    "ladder": [
+     "$1\\times1$",
+     "$1\\times2$ with distinct entries, then equal entries",
+     "$2\\times2$ with and without ties"
+    ],
+    "trap": "Proving uniqueness and silently assuming all entries are distinct; the all-zero $1\\times2$ matrix has two saddlepoints.",
+    "proof_outline": "Counterexample: $\\begin{pmatrix}0&0\\end{pmatrix}$: each entry is minimal in its row (tie) and maximal in its column. Correct statement: if $a_{ij}$, $a_{kl}$ are saddlepoints then $a_{ij}\\le a_{il}\\le a_{kl}\\le a_{kj}\\le a_{ij}$ (row-min, col-max, row-min, col-max), so equal values. With strict inequalities ('strictly smallest in its row, strictly largest in its column') and $(i,j)\\ne(k,l)$: if $i\\ne k$ or $j\\ne l$ some step is strict, contradiction; so unique."
+   },
+   "first_turn": "**Problem type:** a \"prove\" claim about all matrices. Before proving, it is worth testing it on small matrices.\n**Approach:** small cases first.\n\nWhat in this problem could be a different size or number? Fill in:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nAnd a prediction: in the smallest matrices you can think of, do you expect the claim to hold?"
+  }
+ },
+ {
+  "id": "H07",
+  "problem": "For $P=\\{x: Ax=0, x\\ge0\\}\\subset\\mathbb{R}^n$, formulate an LP to find $x\\in P$ with as many strictly positive components as possible.",
+  "key": {
+   "key_params": "$n$ \u2014 1, 2, 3, 4; $m$ \u2014 1, then 2; **(hidden)** signs of $A$'s entries; **(hidden)** $P$ is a cone ($x\\in P\\Rightarrow tx\\in P$).",
+   "ladder": "$A=(1)$ \u2192 $(1,1)$, $(1,-1)$ \u2192 $(1,1,-1)$ \u2192 $(1,1,-1,-1)$ \u2192 $m=2$: $[[1,-1,0],[0,1,1]]$.",
+   "trap": "maximizing $\\sum x_i$ (unbounded); expecting an extreme point/ray to be the answer."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "formulate an LP",
+    "concepts_and_book_refs": [
+     "Definition 2.6 (cone: closed under nonnegative scaling)",
+     "Ch. 3 formulation guidelines (keep the model general; test on small instances)"
+    ],
+    "obstacle": "Counting positive components is not linear; the trick is a bounded auxiliary variable per component plus scaling, which works because $P$ is a cone closed under addition."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "It asks for a formulation; we keep the model general and test it on a tiny instance."
+   },
+   "private_key": {
+    "must_find": [
+     "instance size $n$ (and $A$ as a single row)"
+    ],
+    "ladder": [
+     "$n=2$, $A=(1,-1)$",
+     "$n=3$, $A=(1,1,-1)$",
+     "an instance where $P=\\{0\\}$"
+    ],
+    "trap": "Using $\\max\\sum x_i$ (unbounded since $P$ is a cone) or a model that only works for the test data.",
+    "proof_outline": "LP: $\\max\\sum_i y_i$ s.t. $Ax=0$, $0\\le y_i\\le1$, $y_i\\le x_i$, $x\\ge0$. Optimal: let $S$ = union of supports of points of $P$; summing one point per index gives $\\bar x\\in P$ with support $S$ (cone + convexity); scale so $\\min_{i\\in S}\\bar x_i\\ge1$; then $y=\\mathbf 1_S$ feasible, value $|S|$. Any feasible $(x,y)$ has $y_i>0\\Rightarrow x_i>0\\Rightarrow i\\in S$, so value $\\le|S|$. The optimal $x$ has $y_i=1\\Rightarrow x_i\\ge1>0$ for all $i\\in S$: maximum support."
+   },
+   "first_turn": "**Problem type:** formulate an LP (build a model).\n**Approach:** construction. We keep the model general and only shrink the *instance* to test it.\n\nWhat have you tried so far? And one question to start: the number of strictly positive components is not a linear function of $x$. What property of $P=\\{x:Ax=0,x\\ge0\\}$ (what happens if you multiply a point of $P$ by $2$, or add two points) might help you get around that?"
+  }
+ },
+ {
+  "id": "H08",
+  "problem": "$P$, $Q$ are polyhedra and every extreme point of $P$ is an extreme point of $Q$. Give an example showing $P$ need not be contained in $Q$.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; **(hidden)** whether $P$ is bounded; **(hidden)** $P$ may have no extreme points at all.",
+   "ladder": "$n=1$ intervals \u2192 $n=1$ ray \u2192 $n=1$ line \u2192 ($n=2$ if they want a picture).",
+   "trap": "trying only polytopes, where #8 makes it true."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "construct a counterexample",
+    "concepts_and_book_refs": [
+     "Definition 4.1 (polyhedron)",
+     "Definition 4.7 (extreme point)",
+     "Definition 4.10 (pointed polyhedron)",
+     "Theorem 4.5.2 vs 4.5.3 (polytopes vs pointed polyhedra need rays)"
+    ],
+    "obstacle": "Seeing that a polytope is determined by its extreme points, so $P$ must be unbounded (or have no extreme points at all)."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "A smallest example exists in dimension 1, so searching small dimensions and shapes finds it."
+   },
+   "private_key": {
+    "must_find": [
+     "dimension $n$",
+     "bounded vs unbounded $P$"
+    ],
+    "ladder": [
+     "$n=1$: segments, half-lines, the line",
+     "$n=2$ if wanted"
+    ],
+    "trap": "Searching only among bounded polyhedra, where it is impossible (Theorem 4.5.2 forces $P\\subseteq Q$).",
+    "proof_outline": "Example: $n=1$, $P=\\{x\\ge0\\}$ (extreme point 0), $Q=[0,1]$ (extreme points 0,1): $P\\not\\subseteq Q$. (Or $P=\\mathbb{R}$, no extreme points, vacuous.) Why bounded fails: polytope $P$ = conv of its extreme points (Thm 4.5.2) $\\subseteq Q$ by convexity of $Q$."
+   },
+   "first_turn": "**Problem type:** find an example (a counterexample to \"$P\\subseteq Q$\").\n**Approach:** search small cases in order.\n\nFill in the table of what can vary:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nOne extra question: if $P$ were bounded (a polytope), could such an example exist? Which book theorem would you use to decide?"
+  }
+ },
+ {
+  "id": "H09",
+  "problem": "Disprove by counterexample: (a) if $y$ is the unique minimizer of $c\\cdot x$ over polyhedron $P$, then $y'$ is the unique minimizer of $c'\\cdot x'$ over $P'$ (primes = projections); (b) if $y'$ is the unique minimizer of $c'\\cdot x'$ over $P'$, then some $y\\in P$ and $c$ project to $y'$, $c'$ with $y$ the unique minimizer of $c\\cdot x$ over $P$.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 2; kept index set \u2014 $\\{1\\}$; objective $c$, **(hidden)** including $c'=0$; **(hidden)** shape of $P$: bounded, pointed, or containing a line.",
+   "ladder": "(a) a triangle \u2192 a cone; (b) a triangle \u2192 a pointed unbounded $P$ \u2192 a half-plane.",
+   "trap": "(b) searching only among polygons."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "disprove by counterexample (two parts)",
+    "concepts_and_book_refs": [
+     "Definition 4.6 (projection; intended reading: exponent $|\\bar I|$)",
+     "Theorem 4.2.2 (projection of a polyhedron is a polyhedron)"
+    ],
+    "obstacle": "Finding a direction in which uniqueness is lost (a), and a fibre on which no lifted $c$ has a unique minimiser (b)."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "Counterexamples live in $\\mathbb{R}^2$ projected to $\\mathbb{R}^1$, so small shapes find them."
+   },
+   "private_key": {
+    "must_find": [
+     "dimension ($n=2$ projected to 1)",
+     "shape of $P$ (segment, line, unbounded)",
+     "sign / zero of $c$ components"
+    ],
+    "ladder": [
+     "(a) segments in $\\mathbb{R}^2$ with various $c$, including a zero component",
+     "(b) bounded fibres, then unbounded fibres (a vertical line)"
+    ],
+    "trap": "For (b) trying only bounded $P$: there the lift usually exists.",
+    "proof_outline": "(a) $P$ = segment $[(0,0),(1,1)]$, $c=(0,1)$: unique minimiser $(0,0)$; $c'=0$, all of $P'=[0,1]$ minimises. (b) $P=\\{(0,t):t\\in\\mathbb{R}\\}$, $P'=\\{0\\}$, $c'=1$: $y'=0$ unique. Any $c=(1,c_2)$: if $c_2\\ne0$ unbounded, if $c_2=0$ every point minimises: no unique minimiser. Note: Def 4.6 prints exponent $\\bar I$, intended $|\\bar I|$."
+   },
+   "first_turn": "**Problem type:** two \"disprove by counterexample\" parts about projections.\n**Approach:** small cases: the smallest setting is a polyhedron in $\\mathbb{R}^2$ projected onto one coordinate.\n\nFill in:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nThen, for (a): what has to go wrong for $y'$ *not* to be the unique minimiser of $c'\\cdot x'$?"
+  }
+ },
+ {
+  "id": "H10",
+  "problem": "$A$ is $m\\times n$, $m>n$. If every $n+1$ of the inequalities $Ax\\le b$ have a common solution, then all $m$ do.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; $m$ \u2014 $n+1$, $n+2$; subset size $k$ \u2014 $n$ vs $n+1$.",
+   "ladder": "$n=1$ half-lines \u2192 $n=2$ half-planes \u2192 $n=3$.",
+   "trap": "\"pairs suffice\" from 1D; in 2D you need triples."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove (apply a theorem)",
+    "concepts_and_book_refs": [
+     "Theorem 8.1.4 (infeasible $Ax\\le b$ has an infeasible subsystem of at most $n+1$ rows)",
+     "Corollary 8.1.7 (Helly's Theorem)"
+    ],
+    "obstacle": "Recognising Theorem 8.1.4 and using the contrapositive; handling the case of fewer than $n+1$ rows in the bad subsystem."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "It is the contrapositive of Theorem 8.1.4, so a direct proof is shortest."
+   },
+   "private_key": {
+    "must_find": [],
+    "ladder": [
+     "sanity check $n=1$, $m=3$: intervals"
+    ],
+    "trap": "Forgetting that the infeasible subsystem may have fewer than $n+1$ rows (extend it, using $m>n$).",
+    "proof_outline": "Suppose $Ax\\le b$ infeasible. Thm 8.1.4: some $N$, $|N|\\le n+1$, with $A_{N,:}x\\le b_N$ infeasible. Since $m\\ge n+1$, add rows to get $N'\\supseteq N$, $|N'|=n+1$; a superset of an infeasible system is infeasible. Contradicts hypothesis. Hence feasible."
+   },
+   "first_turn": "**Problem type:** prove; this one follows from a theorem in the book.\n**Approach:** direct proof.\n\nWhich result in \u00a78.1.4 talks about systems $Ax\\le b$ that have no solution? Look it up, write down exactly what it says, and tell me which form of it (direct or contrapositive) matches this problem."
+  }
+ },
+ {
+  "id": "H11",
+  "problem": "(a) Every point of a polytope $P\\subset\\mathbb{R}^n$ is a convex combination of at most $n+1$ extreme points. (b) State and prove a version for pointed polyhedra.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; **(hidden)** which point (symmetric vs generic); (b) **(hidden)** extreme directions.",
+   "ladder": "segment \u2192 square \u2192 cube \u2192 (b) quadrant.",
+   "trap": "symmetric points need fewer than $n+1$."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove; state and prove a generalisation",
+    "concepts_and_book_refs": [
+     "Theorem 8.1.8 (point of a polytope in conv of $\\le n+1$ extreme points)",
+     "Theorem 4.5.2, Theorem 4.5.3 (representation; intended reading uses $\\mu_j d^j$)",
+     "Definition 4.10 (pointed)"
+    ],
+    "obstacle": "For (b), choosing the right statement (extreme points plus directions, total $\\le n+1$, at least one point) and the linear-dependence reduction."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "(a) is Theorem 8.1.8; (b) needs a direct proof, and small cases ($n=1,2$) help find the right statement."
+   },
+   "private_key": {
+    "must_find": [
+     "dimension $n$",
+     "bounded vs unbounded (pointed) $P$"
+    ],
+    "ladder": [
+     "$n=1$: segment, half-line",
+     "$n=2$: triangle, square, a quadrant"
+    ],
+    "trap": "Claiming $n+1$ extreme points suffice for pointed polyhedra (false for a half-line: needs one point plus one ray).",
+    "proof_outline": "(a) Thm 8.1.8. (b) Statement: $P$ pointed $\\Rightarrow$ each $x\\in P$ is $\\sum_{i\\in I}\\lambda_iy^i+\\sum_{j\\in J}\\mu_jd^j$, $\\lambda,\\mu\\ge0$, $\\sum\\lambda_i=1$, $|I|+|J|\\le n+1$, $y^i$ extreme points, $d^j$ from Thm 4.5.3. Proof: start from Thm 4.5.3 (intended reading) with minimal number of positive coefficients. If $|I|+|J|>n+1$, the $|I|+|J|$ vectors $(y^i,1),(d^j,0)\\in\\mathbb{R}^{n+1}$ are dependent: $\\sum\\alpha_i(y^i,1)+\\sum\\beta_j(d^j,0)=0$, not all zero; $\\sum\\alpha_i=0$. If all $\\alpha=0$ some $\\beta\\ne0$; WLOG some coefficient positive. Subtract $t(\\alpha,\\beta)$ with $t$ = min ratio over positive entries: still a valid representation, one coefficient becomes 0, contradiction. $\\sum\\lambda=1$ kept since $\\sum\\alpha=0$; $I\\ne\\emptyset$ automatically since $\\sum\\lambda=1$."
+   },
+   "first_turn": "**Problem type:** (a) prove a known kind of result; (b) find the right statement, then prove it.\n**Approach:** for (a), look in \u00a78.1.4 for a theorem that says exactly this. For (b), small cases first, to find the right statement.\n\nStart with (b) in the smallest case: take $P=\\{x\\in\\mathbb{R}:x\\ge0\\}$. Is every point a convex combination of at most $2$ extreme points? If not, what else do you need, and how many pieces in total?"
+  }
+ },
+ {
+  "id": "H12",
+  "problem": "(1) If $b$ has i.i.d. Gaussian entries, then for any $A$, $\\{x:Ax\\le b\\}$ is degenerate with probability 0. (2) If $m\\ge5$ points $y^1,\\dots,y^m\\in\\mathbb{R}^3$ are i.i.d. Gaussian, their convex hull is degenerate with probability $>0$.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 2, then 3; number of points $m$ \u2014 4, 5, 6; **(hidden)** which data is random ($b$ vs vertices).",
+   "ladder": "random polygons \u2192 4 points in $\\mathbb{R}^3$ \u2192 5 points \u2192 6 points.",
+   "trap": "2D intuition \"random means nondegenerate\"; part (1) suggests the same."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove two probability statements",
+    "concepts_and_book_refs": [
+     "Definition 4.8 (basic solution) and degeneracy (more than $n$ binding constraints)",
+     "Theorem 5.1.2 (role of nondegeneracy)",
+     "\u00a72.2 Figs 2.14-2.15 (degenerate apex of a pyramid)",
+     "Measure-zero facts about proper subspaces: outside the book"
+    ],
+    "obstacle": "(1): $n+1$ binding rows force $b_N$ into the column space of $A_N$, a proper subspace. (2): degeneracy can be stable: a vertex of a simplicial 3-polytope with 4+ neighbours lies on 4+ facets; this happens on an open set of configurations."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "(1) is a direct measure argument; (2) needs a small construction ($m=5$) checked to survive small perturbations."
+   },
+   "private_key": {
+    "must_find": [
+     "number of points $m$ (4 vs 5)",
+     "dimension (2 vs 3)"
+    ],
+    "ladder": [
+     "(2) $m=4$ in $\\mathbb{R}^3$ (tetrahedron: never degenerate)",
+     "$m=5$ in $\\mathbb{R}^3$ (bipyramid vs square pyramid)",
+     "2D comparison: polygons are never degenerate"
+    ],
+    "trap": "Thinking 'random data is never degenerate' carries over to (2); in 2D it does (polygon vertices lie on exactly 2 edges), in 3D it does not.",
+    "proof_outline": "(1) Degenerate: some $x$ with $A_Nx=b_N$, $|N|=n+1$ (Def. of degeneracy). For fixed $N$, $\\{b_N: \\exists x, A_Nx=b_N\\}$ = column space of $A_N$, dim $\\le n<n+1$, Lebesgue-null in $\\mathbb{R}^{n+1}$ [outside book]; Gaussian $b_N$ has a density, so prob 0; finite union over $N$. Holds for every $A$. (2) Configuration: triangular bipyramid (3 equatorial points, one above, one below the triangle, axis through it): convex hull has 6 triangular facets, each equatorial vertex lies on 4 facets $>3$: degenerate. The conditions (each apex on opposite side of equator plane, segment between apexes crossing the triangle interior, 5 points in convex position) are strict inequalities, so they hold on an open set of $(\\mathbb{R}^3)^5$, which has positive Gaussian probability; extra points $m>5$ placed near the centroid (open condition) keep this hull."
+   },
+   "first_turn": "**Problem type:** two probability claims about degeneracy: one says it (almost) never happens, the other says it happens with positive probability.\n**Approach:** (1) directly from the definition; (2) with a small construction.\n\nStart with (1). Write down, in terms of $A$, $b$ and a point $x$, exactly what it means for $\\{x:Ax\\le b\\}$ to be degenerate. Then: for one fixed set $N$ of $n+1$ rows, what condition on $b_N$ does that give?"
+  }
+ },
+ {
+  "id": "H13",
+  "problem": "The simplex method starts at a BFS and detects an unbounded optimum after 20 iterations. Explain why the full tableau method could have detected unboundedness readily after 6 iterations.",
+  "key": {
+   "key_params": "number of variables $n$ \u2014 2; number of bounded improving variables $k$ \u2014 1; **(hidden)** entering rule (largest reduced cost); **(hidden)** which method computes which columns.",
+   "ladder": "$n=2$: $\\max 2x_1+x_2$, $x_1\\le1$ \u2192 $n=3$: $\\max 3x_1+2x_2+x_3$, $x_1\\le1$, $x_2\\le1$ \u2192 general $k$.",
+   "trap": "None specific."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "explain (algorithm analysis)",
+    "concepts_and_book_refs": [
+     "\u00a75.3 full tableau method",
+     "Prop. 4.4.3 (a ray at the final BFS is a direction of $P$, so a ray exists from the start; per the companion Ch. 5 problem)",
+     "Theorem 5.1.2 (terminates at optimum or ray of unboundedness)"
+    ],
+    "obstacle": "Seeing what the full tableau shows that the plain method does not (every column, not just the entering one), and what fixes the number 6; the pasted statement gives no size, so the 6 probably comes from data (e.g. $m=6$) missing from the paste."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "It asks to explain a property of an algorithm, so reasoning about what each method computes fits better than a parameter search."
+   },
+   "private_key": {
+    "must_find": [
+     "the number of rows $m$ (if the original gives it)"
+    ],
+    "ladder": [
+     "a 2-variable LP where unboundedness is visible in a column the entering rule did not pick"
+    ],
+    "trap": "Assuming the entering column is the only place unboundedness can show; also inventing where the 6 comes from without the full statement.",
+    "proof_outline": "Uncertain: the 6 likely equals $m$ or a number in the original data. Core argument: the final ray is a nonbasic column $j$ with $\\bar c_j<0$ and nonpositive tableau column w.r.t. the final basis $B$. The full tableau stores all columns w.r.t. the current basis, so at any iteration one can check every column with negative reduced cost for a nonpositive column, not only the entering one. With the whole tableau one can also pivot directly toward basis $B$, which differs from the start in at most $m$ columns: at most $m$ pivots. If feasibility is preserved along these pivots (to be checked with the student), unboundedness is seen within $m$ iterations. Confirm the original statement before committing."
+   },
+   "first_turn": "**Problem type:** explain why one version of the simplex method could spot unboundedness much sooner.\n**Approach:** reason about what each method actually computes at every step.\n\nBefore we start: does your copy of the problem give any sizes, such as the number of constraints $m$ or variables? The number 6 must come from somewhere. And while you check: in the full tableau method (\u00a75.3), what information do you see at each iteration that the plain simplex method does not compute?"
+  }
+ },
+ {
+  "id": "H14",
+  "problem": "Find a 3-dimensional polyhedron in which every 3 facets have a common point, but all facets together have none.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; number of facets \u2014 at least $n+1$; **(hidden)** shape of the polyhedron (simplex vs box-like).",
+   "ladder": "$n=1$ (every single facet nonempty) \u2192 $n=2$ (every 2 edges) \u2192 $n=3$.",
+   "trap": "reaching for the cube first (opposite facets are disjoint); with $\\le3$ facets the condition can't hold."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "construct an example",
+    "concepts_and_book_refs": [
+     "Definition 8.3 (face, facet)",
+     "Theorem 8.1.4, Corollary 8.1.7 (Helly: $n+1$)",
+     "Ch. 4 Problem 53 / \u00a78.4 (3D polyhedra vs 2D intuition)"
+    ],
+    "obstacle": "Reading 'facets have a common point' as the facets themselves (faces), not the halfspaces; and realising Helly's number $n+1=4$ means 3-wise is not enough."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "A smallest example is found by trying familiar small 3D polyhedra after the 2D analogue."
+   },
+   "private_key": {
+    "must_find": [
+     "dimension (2D analogue first)",
+     "number of facets (4, 5, 6)"
+    ],
+    "ladder": [
+     "2D: polygon where every 2 edges meet but not all",
+     "3D: shapes with 4, 5, 6 facets"
+    ],
+    "trap": "Confusing facets (the faces) with the halfspaces; a cube fails because opposite facets are disjoint.",
+    "proof_outline": "Tetrahedron: 4 facets; any 3 meet at the vertex opposite the fourth; no point lies on all 4 (it would be in 4 planes with independent... any 3 normals independent so the common point of 3 is a unique vertex, not on the 4th). Verify: standard simplex $\\mathrm{conv}\\{0,e_1,e_2,e_3\\}$."
+   },
+   "first_turn": "**Problem type:** find an example (a 3D polyhedron).\n**Approach:** small cases: first the 2D version, then small 3D shapes.\n\nWhat can vary here? Fill in:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nAlso, to be sure we read it the same way: by Definition 8.3, is a facet a halfspace or a face of the polyhedron?"
+  }
+ },
+ {
+  "id": "H15",
+  "problem": "Construct 3 convex sets in $\\mathbb{R}^2$ whose pairwise intersections each have positive area, but whose 3-way intersection is empty.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; number of sets \u2014 3; **(hidden)** bounded or unbounded sets; **(hidden)** \"positive area\" rules out the book's triangle-sides example.",
+   "ladder": "$n=1$ intervals \u2192 $n=2$: the three sides of a triangle (meet, but zero area) \u2192 thicken them \u2192 ($n=3$: four sets, every 3 meeting).",
+   "trap": "using the triangle's sides (zero area) or searching in 1D."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "construct an example",
+    "concepts_and_book_refs": [
+     "Corollary 8.1.7 (Helly's Theorem, $n+1=3$ in $\\mathbb{R}^2$)",
+     "Theorem 4.3.1 (Farkas) if halfspaces are used"
+    ],
+    "obstacle": "Seeing that Helly needs 3-wise intersections in $\\mathbb{R}^2$, so 2-wise positive-area intersections do not force a common point; building three sets with this property."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "It asks to construct an example; properties guide the construction."
+   },
+   "private_key": {
+    "must_find": [
+     "the shape of the sets (bounded vs halfplanes)"
+    ],
+    "ladder": [
+     "1D analogue (pairwise-meeting intervals always meet: why?)",
+     "bounded convex sets in 2D",
+     "halfplanes"
+    ],
+    "trap": "Trying it in 1D or with sets that all contain one point; also positive area means overlaps cannot be single points or segments.",
+    "proof_outline": "Example (check with student's): halfplanes outside the three sides of a triangle $T$: $H_i=\\{x: a^i\\cdot x\\ge b_i\\}$ where $T=\\{a^i\\cdot x\\le b_i\\}$ ... pairwise intersections are unbounded corner regions with positive area; triple empty since the outward normals have a positive combination $\\sum y_ia^i=0$ with $\\sum y_ib_i>0$... Verify on $T=\\{x\\ge0,y\\ge0,x+y\\le1\\}$: $H_1=\\{x\\le0\\}$, $H_2=\\{y\\le0\\}$, $H_3=\\{x+y\\ge1\\}$; $H_1\\cap H_2\\cap H_3$ needs $x+y\\le0<1$: empty. Pairwise: $x\\le0,y\\ge1-x$ positive area, etc."
+   },
+   "first_turn": "**Problem type:** construct an example.\n**Approach:** construction, guided by the properties the sets must have.\n\nFirst a warm-up: in $\\mathbb{R}^1$, convex sets are intervals. If three intervals meet pairwise, must all three meet? Why, or why not? And what does Helly's Theorem (Corollary 8.1.7) say about what changes in $\\mathbb{R}^2$?"
+  }
+ },
+ {
+  "id": "H16",
+  "problem": "For a nonempty polyhedron $P=\\{x:Ax\\le b\\}$, prove or disprove: $\\pi\\cdot x\\le\\pi_0$ is valid for $P$ iff there is $y\\ge0$ with $y^TA=\\pi^T$ and $y\\cdot b\\le\\pi_0$.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; constraints $m$ \u2014 1, 2; **(hidden)** $P$ empty or not; **(hidden)** whether $\\pi$ is in the row space of $A$; **(hidden)** $P$ bounded or not.",
+   "ladder": "$n=1$, $P=(-\\infty,1]$ \u2192 $n=1$ interval \u2192 $n=2$ empty $P$ (drop the hypothesis) \u2192 $n=3$ (random check).",
+   "trap": "None specific beyond the empty case."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove or disprove (iff)",
+    "concepts_and_book_refs": [
+     "Theorem 4.3.1 / 4.3.2 / Corollary 4.3.3 (Farkas variants)",
+     "Theorem 2.1.1, Theorem 2.1.3 (weak/strong duality)"
+    ],
+    "obstacle": "The 'only if' direction: needs strong duality (or Farkas) and uses nonemptiness essentially."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "The claim is true, so a direct duality proof fits; a $1\\times1$ case shows why nonemptiness matters."
+   },
+   "private_key": {
+    "must_find": [
+     "nonempty vs empty $P$",
+     "$1\\times1$ data signs"
+    ],
+    "ladder": [
+     "$n=m=1$: $x\\le1$, $\\pi=1,\\pi_0=2$",
+     "$P$ empty: $0x\\le-1$"
+    ],
+    "trap": "Proving only the easy direction; or forgetting that with $P$ empty every inequality is valid but $y$ may not exist.",
+    "proof_outline": "True. If: $y\\ge0$, $y^TA=\\pi^T$: for $x\\in P$, $\\pi\\cdot x=y^TAx\\le y\\cdot b\\le\\pi_0$. Only if: valid means $\\max\\{\\pi\\cdot x: Ax\\le b\\}$ is feasible ($P\\ne\\emptyset$) and bounded by $\\pi_0$; dual $\\min\\{y\\cdot b: y^TA=\\pi^T, y\\ge0\\}$; strong duality (Thm 2.1.3 applied via the form conversion; check the dual is feasible: bounded primal + feasible gives optimal, hence dual optimal) gives $y$ with $y\\cdot b=\\max\\le\\pi_0$. Empty $P$ fails: $0x\\le-1$, $\\pi=1$: no $y$ with $0y=1$."
+   },
+   "first_turn": "**Problem type:** prove or disprove an \"if and only if\", so two claims.\n**Approach:** first a guess, then the easy direction, then the hard one.\n\nWhat's your guess: true or false? Then do the easy half first: if such a $y\\ge0$ exists, why is $\\pi\\cdot x\\le\\pi_0$ valid for $P$?"
+  }
+ },
+ {
+  "id": "H17",
+  "problem": "(a) Draw the polar of a square. (b) Determine the polar of the unit cube in $\\mathbb{R}^3$. (c) For a finitely generated cone $F=\\{\\sum_i\\theta_iw^i:\\theta\\ge0\\}$, show $F^\\perp=\\{\\pi:\\pi^Tw^i\\le0\\ \\forall i\\}$. (d) Show $(F^\\perp)^\\perp=F$. (e) Show a finitely generated pointed cone is a polyhedron.",
+  "key": {
+   "key_params": "dimension $n$ \u2014 1; number of generators \u2014 1, 2, 4; **(hidden)** where the origin is; **(hidden)** for cones, scaling $\\theta\\to\\infty$ turns \"$\\le1$\" into \"$\\le0$\".",
+   "ladder": "$n=1$: $[-1,1]$, ray $[0,\\infty)$ \u2192 $n=2$: square, cone on $(1,0),(1,1)$ \u2192 $n=3$: cube, cone on $(\\pm1,\\pm1,1)$.",
+   "trap": "stopping at $n=2$ (polar of a square looks like a square)."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "draw, compute, prove (polarity, cones)",
+    "concepts_and_book_refs": [
+     "Definition 8.5 (polar of a polytope with $0$ in the interior)",
+     "Theorem 8.4.1",
+     "Definition 4.12 (finitely generated cone)",
+     "Theorem 4.3.1 (Farkas)",
+     "Theorem 4.2.2 (projection of a polyhedron is a polyhedron)",
+     "Ch. 4 Problem 53 / trap: polar of the cube"
+    ],
+    "obstacle": "(b) seeing vertices and facets swap in 3D; (d) the hard inclusion needs Farkas; (e) via projection (Theorem 4.2.2)."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "(a),(b) are small computations with the 2D-to-3D trap; (c)-(e) are direct proofs from definitions and theorems."
+   },
+   "private_key": {
+    "must_find": [
+     "dimension (2 vs 3)",
+     "position of the origin (the cube must be centred for Def 8.5)"
+    ],
+    "ladder": [
+     "square $[-1,1]^2$",
+     "$[-1,1]^3$",
+     "unit cube $[0,1]^3$: origin not interior"
+    ],
+    "trap": "The unit cube $[0,1]^3$ does not contain $0$ in its interior, so Def 8.5 does not apply as printed; and the square-diamond picture hides the vertex-facet swap.",
+    "proof_outline": "(a) $[-1,1]^2$: polar $\\{|\\pi_1|+|\\pi_2|\\le1\\}$, a diamond. (b) Def 8.5 needs 0 interior: for $[-1,1]^3$ polar is the octahedron $\\|\\pi\\|_1\\le1$ (8 facets, 6 vertices). For $[0,1]^3$: the set $\\{\\pi:\\pi\\cdot x\\le1\\ \\forall x\\}$ equals $\\{\\sum_{i}\\max(\\pi_i,0)\\le1\\}$, unbounded, not a polytope. (c) $\\supseteq$: $\\pi^Tw^i\\le0\\Rightarrow\\pi^T\\sum\\theta_iw^i\\le0$. $\\subseteq$: $w^i\\in F$. (d) $F\\subseteq(F^\\perp)^\\perp$ by definition. Converse: $z\\notin F$ means $W\\theta=z,\\theta\\ge0$ infeasible; Farkas (Thm 4.3.1) gives $\\pi$ with $\\pi^TW\\le0$, $\\pi\\cdot z>0$; so $\\pi\\in F^\\perp$ and $z\\notin(F^\\perp)^\\perp$. (e) $F$ = projection onto $x$ of polyhedron $\\{(x,\\theta): x=W\\theta,\\theta\\ge0\\}$; Thm 4.2.2 gives a polyhedron (pointedness not even needed)."
+   },
+   "first_turn": "**Problem type:** five parts: two pictures/computations about polars, then three short proofs about cones.\n**Approach:** small cases for (a)-(b), then direct proofs for (c)-(e).\n\nStart with (a). Definition 8.5 has one hypothesis about where the origin is. Place your square so that it holds, then: for a vertex $v$ of the square, what does the condition $\\pi\\cdot v\\le1$ look like in the $\\pi$-plane? What do the four such conditions together give?"
+  }
+ },
+ {
+  "id": "H18",
+  "problem": "$P=\\{x\\in\\mathbb{R}^{n\\times n}:x\\ge0,\\ \\sum_jx_{ij}=1\\ \\forall i,\\ \\sum_ix_{ij}=1\\ \\forall j\\}$. (a) Prove the assignments are the extreme points of $P$. (b) For a set $F$ of cells forced to zero, prove or disprove: the feasible assignments are the extreme points of $P\\cap\\{x:x_f=0\\ \\forall f\\in F\\}$. (c) Give a polynomial algorithm for $\\max\\sum c_{ij}x_{ij}$ over assignments avoiding $F$. (d) For $c\\ge0$, give a polynomial algorithm minimizing $\\max_{i,j}c_{ij}x_{ij}$ over assignments avoiding $F$.",
+  "key": {
+   "key_params": "$n$ \u2014 1; $F$ \u2014 empty, one cell, a whole row (infeasible); **(hidden)** $P\\cap\\{x_F=0\\}$ may be empty; **(hidden)** in (d) the objective is a max, not linear.",
+   "ladder": "$n=1$ \u2192 $n=2$ ($P$ is a segment) \u2192 $n=3$ (all 512 choices of $F$; $P$ is 4-dimensional) \u2192 $n=4$ spot checks.",
+   "trap": "for (d), writing the min-max as one LP and trusting integrality."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove; prove or disprove; design algorithms",
+    "concepts_and_book_refs": [
+     "Definition 11.2 (TU)",
+     "Proposition 11.2.1 ($A^T$, $[A|I]$ TU)",
+     "Theorem 11.2.2 (arc-node incidence matrix TU)",
+     "Definition 4.7, Proposition 4.4.1 (extreme points)",
+     "Definition 8.3 (face)",
+     "Lemma 9.2.4 (polynomial linear algebra)"
+    ],
+    "obstacle": "(a) linking the bipartite constraint matrix to an arc-node incidence matrix and checking integrality hypotheses; (b) seeing $x_F=0$ defines a face, so extreme points carry over; (d) threshold/binary search reduction to (c)."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Mostly direct proofs from book theorems, with small $n=2,3$ cases to test (b) and the algorithms."
+   },
+   "private_key": {
+    "must_find": [
+     "$n$ (2, 3)",
+     "set $F$ (empty, one cell, a whole row: infeasible)",
+     "ties in $c$ for (d)"
+    ],
+    "ladder": [
+     "$n=2$ with $F=\\emptyset$, $F$ one cell",
+     "$n=3$ with $F$ a diagonal",
+     "$F$ that makes the face empty"
+    ],
+    "trap": "In (a), using TU without checking the right-hand side is integral and that assignments really are extreme; in (b), forgetting the empty case; in (d), trying to minimise a max with a sum objective.",
+    "proof_outline": "(a) Constraint matrix: rows $i$ (row sums) and $j$ (column sums); negating the column-sum rows gives an arc-node incidence matrix (arc $i\\to j$), TU by Thm 11.2.2; negating rows keeps TU. RHS integer, so basic solutions integer (Cramer, Def 11.2); integer points of $P$ are 0/1 with one 1 per row/column = assignments. Assignments are extreme: if $X=\\tfrac12(U+V)$, $U,V\\in P$, zeros of $X$ force zeros of $U,V$, leaving one cell per row: $U=V=X$. (b) True: $x\\ge0$ so $\\{x_f=0\\}$ gives a face $G$ (supporting hyperplane $\\sum_{f}x_f=0$); extreme points of a face are extreme points of $P$ that lie in it (if $x\\in G$ is a combination of points of $P$ they all lie in $G$). So they are the assignments avoiding $F$; possibly none. (c) Solve the LP $\\max c\\cdot x$ over $G$ with a vertex-returning polynomial LP method (or Hungarian algorithm with $c_f=-\\infty$); by (b) the vertex optimum is an assignment; infeasible means none. (d) Sort the distinct values of $c$; for threshold $t$ test feasibility of assignments avoiding $F\\cup\\{c_{ij}>t\\}$ via (c)/(b); binary search over $\\le n^2$ values; smallest feasible $t$ is optimal. Polynomial."
+   },
+   "first_turn": "**Problem type:** four parts: a proof about extreme points, a prove-or-disprove, and two algorithms that build on them.\n**Approach:** mostly direct proofs from Chapter 11 results, tested on small $n$.\n\nStart with (a). Write the constraints of $P$ for $n=2$ as a matrix times a vector of the 4 variables. Which result in \u00a711.2 could tell you something about the extreme points of a system with this kind of matrix, and what are its hypotheses?"
+  }
+ },
+ {
+  "id": "H19",
+  "problem": "Prove equivalent: (1) $A$ is TU; (2) $[A|I]$ is TU; (3) $A^T$ is TU; (4) for all integer $b$, every extreme point of $\\{x\\ge0:Ax=b\\}$ is integer.",
+  "key": {
+   "key_params": "shape $m\\times n$ \u2014 $1\\times1$; entries \u2014 integers, then $\\{0,\\pm1\\}$; **(hidden)** $Ax=b$ vs $Ax\\le b$; **(hidden)** which column sets are bases (if $A$ is square and nonsingular there is only one).",
+   "ladder": "$1\\times1$ ($A=[2]$ fails (4), consistent) \u2192 $2\\times2$ square nonsingular with one entry 2 \u2192 $\\{0,\\pm1\\}$: $2\\times n$ (no counterexample) \u2192 $3\\times3$.",
+   "trap": "testing only matrices with $0,\\pm1$ entries and $\\le2$ rows, where (4)\u21d2(1) looks true."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove equivalence (one link false as stated)",
+    "concepts_and_book_refs": [
+     "Definition 11.2 (TU)",
+     "Proposition 11.2.1 ($A^T$ and $[A|I]$, $[A|-I]$ TU; inverse integral)",
+     "Definition 4.8 (basic feasible solution)"
+    ],
+    "obstacle": "(4) in equality form only controls the maximal (basis) minors of $A$; it does not imply TU. The correct (4) uses $Ax\\le b$, i.e. $[A|I]$."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Most implications follow from Proposition 11.2.1, but (4)$\\Rightarrow$(1) is false as written, and a small matrix shows it."
+   },
+   "private_key": {
+    "must_find": [
+     "matrix size ($1\\times1$, $1\\times2$, $2\\times2$)",
+     "entries outside $\\{-1,0,1\\}$"
+    ],
+    "ladder": [
+     "$1\\times1$ and $1\\times2$",
+     "$2\\times2$ with one entry $2$ and determinant $\\pm1$"
+    ],
+    "trap": "Assuming the equality-form integrality property is equivalent to TU; it is equivalent to 'every basis has determinant $\\pm1$' only.",
+    "proof_outline": "(1)$\\Rightarrow$(2),(3): Prop 11.2.1. (2)$\\Rightarrow$(1): $A$ is a submatrix of $[A|I]$. (3)$\\Rightarrow$(1): apply (1)$\\Rightarrow$(3) to $A^T$. (1)$\\Rightarrow$(4): extreme point = BFS (Def 4.8) $x_B=B^{-1}b$, $B$ nonsingular square submatrix, $\\det B=\\pm1$, Cramer gives integral. (4)$\\Rightarrow$(1) false: $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ (checked: not TU, $1\\times1$ minor 2; $\\det A=1$): unique feasible candidate $x=A^{-1}b$ with $A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$ integral, so (4) holds. Correct (4'): for all integer $b$, every extreme point of $\\{x\\ge0:Ax\\le b\\}$ integral; (4')$\\Rightarrow$(1): for a $k\\times k$ nonsingular submatrix $B$ of $A$, use the standard Veinott-Dantzig argument with $[A|I]$ (basis containing $B$ plus identity columns; choose $b=$ integer shift times columns of $B^{-1}$ to get $B^{-1}$ integral, so $\\det B=\\pm1$) [standard result, not in the book]."
+   },
+   "first_turn": "**Problem type:** prove four statements equivalent. Before proving every link, it is worth testing the links on small matrices.\n**Approach:** Proposition 11.2.1 handles some links; small matrices test the rest.\n\nWhich implications does Proposition 11.2.1 give you right away? List them. Then fill in a table of what you could vary to test the remaining links:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|"
+  }
+ },
+ {
+  "id": "H20",
+  "problem": "With no negative cycles, (i) prove that for any optimal dual $\\pi^*$ of the shortest $s$\u2013$t$ path LP there is an $s$\u2013$t$ path $P$ with $\\pi^*_i$ = shortest $i$\u2013$t$ length for every $i$ on $P$; (ii) prove some optimal $\\pi^*$ has $\\pi^*_i$ = shortest $i$\u2013$t$ length for every $i\\in V$.",
+  "key": {
+   "key_params": "$|V|$ \u2014 2, then 3; arcs \u2014 2, 3; **(hidden)** arc signs (negative arcs allowed); **(hidden)** basic vs non-basic duals; **(hidden)** nodes that cannot reach $t$.",
+   "ladder": "$s\\to t$ \u2192 3 nodes $s\\to t$ (1), $s\\to a$ (5), $a\\to t$ (1) \u2192 add a negative arc (4 nodes).",
+   "trap": "None specific beyond assuming every optimal $\\pi^*$ is the distance vector."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove (two parts: 'for any optimal dual' / 'some optimal dual')",
+    "concepts_and_book_refs": [
+     "shortest s-t path LP and its dual: max $\\pi_s-\\pi_t$, $\\pi_i-\\pi_j\\le c_{ij}$ (Ch. 12)",
+     "Corollary 2.1.2 (complementary slackness)",
+     "Theorem 2.1.3 / Cor. 2.1.4 (strong duality)",
+     "Definition 12.1 (principle of optimality)"
+    ],
+    "obstacle": "Seeing that tight arcs of an optimal path pin $\\pi^*$ along $P$, while dual feasibility only gives $\\pi^*_i-\\pi^*_t\\le d(i)$ off the path; and the normalization $\\pi^*_t=0$."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "Follows from complementary slackness and weak/strong duality; a 4-node example is only a sanity check."
+   },
+   "private_key": {
+    "must_find": [
+     "quantifier: 'any optimal $\\pi^*$' (i) vs 'some' (ii)",
+     "nodes off every shortest path / unable to reach $t$",
+     "normalization of $\\pi_t$ (dual determined up to a constant)"
+    ],
+    "ladder": [
+     "4-node graph with an extra node off the shortest path: find two optimal duals differing at that node",
+     "node that cannot reach $t$"
+    ],
+    "trap": "Thinking every optimal dual equals distances everywhere: off $P$ an optimal $\\pi^*_i$ can be strictly below $d(i)$; also $d(i)=\\infty$ for nodes not reaching $t$ makes (ii) need finite distances (or a large bound).",
+    "proof_outline": "Normalize $\\pi^*_t=0$. (i) No negative cycles, so an optimal primal is an $s$\u2013$t$ path $P$ (integral flow). By Cor. 2.1.2, $x_{ij}>0\\Rightarrow\\pi^*_i-\\pi^*_j=c_{ij}$; summing along $P$ from $i$ gives $\\pi^*_i=c(P[i,t])$. Dual feasibility summed along a shortest $i$\u2013$t$ path gives $\\pi^*_i\\le d(i)$. $P$ is shortest, so by Def. 12.1 $P[i,t]$ is a shortest $i$\u2013$t$ path: $\\pi^*_i=d(i)$. (ii) Set $\\pi_i=d(i)$ (all finite, assumed or capped). Feasible: $d(i)\\le c_{ij}+d(j)$ (triangle inequality). Objective $d(s)$ equals primal optimum, so optimal by weak duality."
+   },
+   "first_turn": "**Problem type:** a proof about the dual of the shortest-path LP. Part (i) is about *every* optimal dual, part (ii) only needs *one*.\n**Where you are:** what have you tried, and where did you get stuck?\n**Your first task:** write the dual of the shortest $s$\u2013$t$ path LP (one variable $\\pi_i$ per node, one constraint per arc). Then, for an optimal path $P$, which dual constraints does complementary slackness (Corollary 2.1.2) force to be tight?"
+  }
+ },
+ {
+  "id": "H21",
+  "problem": "(a) Let $\\alpha_i$ be the label made permanent in iteration $i$ of Dijkstra's algorithm; prove $\\alpha_i\\ge\\alpha_{i+1}$. (b) If all costs are integers in $[0,W]$, find shortest paths from $s$ in $O(|E|+|V|W)$ time without complicated data structures.",
+  "key": {
+   "key_params": "$|V|$ \u2014 2, 3; weights \u2014 0, positive, negative; $W$ \u2014 1, 2; **(hidden)** ties (zero arcs).",
+   "ladder": "star on 3 nodes \u2192 path with zero arcs \u2192 add a negative arc (4 nodes) \u2192 $W=1,2$ for (b).",
+   "trap": "proving the printed direction from a 2-node case (only $\\alpha_1$)."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "(a) prove a monotonicity claim (as printed, false); (b) design an algorithm with running time",
+    "concepts_and_book_refs": [
+     "Algorithm 12.6.1, Theorem 12.6.2 (Dijkstra, nonnegative costs)",
+     "Theorem 12.6.3 (heap running time)"
+    ],
+    "obstacle": "The printed inequality points the wrong way: permanent labels are nondecreasing, $\\alpha_i\\le\\alpha_{i+1}$. Part (b) needs (a) to justify a one-pass bucket scan."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Small cases expose the reversed inequality; then a direct induction and a bucket construction."
+   },
+   "private_key": {
+    "must_find": [
+     "direction of the inequality (test on smallest graph)",
+     "zero-cost arcs (ties)",
+     "integrality and bound $W$; largest label $(|V|-1)W$"
+    ],
+    "ladder": [
+     "path $s\\to a\\to b$ with costs 1,1: labels 0,1,2",
+     "star with ties / zero-cost arcs",
+     "general: induction"
+    ],
+    "trap": "As printed ($\\alpha_i\\ge\\alpha_{i+1}$) the claim is false: path $s\\to a$ cost 1 gives $\\alpha_1=0<\\alpha_2=1$. Steer the student's own small case to reveal it; teach the intended $\\alpha_i\\le\\alpha_{i+1}$. Outside the book: Dial's bucket implementation.",
+    "proof_outline": "(a) Intended: $\\alpha_i\\le\\alpha_{i+1}$. When $v_i$ becomes permanent, temporary labels are $\\ge\\alpha_i$ (it was a minimum). Updates in iteration $i$ set labels to $\\alpha_i+c_{v_iw}\\ge\\alpha_i$ since $c\\ge0$. So all temporary labels stay $\\ge\\alpha_i$, and $\\alpha_{i+1}$ is one of them. (b) Labels are integers in $[0,(|V|-1)W]$ (Theorem 12.6.2: they are path lengths). Keep buckets $0..(|V|-1)W$; by (a) the scan pointer never moves back. Each arc scanned once with $O(1)$ bucket move: $O(|E|+|V|W)$ total."
+   },
+   "first_turn": "**Problem type:** (a) a claim about Dijkstra's labels to prove; (b) an algorithm to design, with a running time.\n**Where you are:** what have you tried so far?\n**Your first task:** before proving (a), test it. Take the smallest graph on which Dijkstra makes at least two labels permanent, run it by hand, and write down $\\alpha_1,\\alpha_2$. Before you run it: what do you predict?"
+  }
+ },
+ {
+  "id": "H22",
+  "problem": "Conjecture and prove a generalization of Problems 13 and 19 (largest antichain of subsets of $\\{1,2,3,4\\}$ and of $\\{1,\\dots,5\\}$, proved largest by a chain partition) to $\\{1,\\dots,n\\}$.",
+  "key": {
+   "key_params": "$n$; level $k$; **(hidden)** parity of $n$.",
+   "ladder": "$n=1,2,3,4$ \u2192 predict and check $n=5$ \u2192 predict $n=6$.",
+   "trap": "1, 2, 3 suggests \"$n$\"; only odd or only even $n$ hides the parity."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "conjecture and prove (for all $n$)",
+    "concepts_and_book_refs": [
+     "Theorem 13.4.6 (Dilworth)",
+     "Ch. 13 Problems 13 and 19 (n=4, n=5)",
+     "outside the book: Sperner's theorem, symmetric chain decomposition"
+    ],
+    "obstacle": "Building a partition of the subset lattice into exactly $\\binom{n}{\\lfloor n/2\\rfloor}$ chains for every $n$ (induction)."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "The answer is a pattern in $n$ that must be discovered, then proved by induction on $n$."
+   },
+   "private_key": {
+    "must_find": [
+     "ground-set size $n$ (both parities)"
+    ],
+    "ladder": [
+     "$n=1,2,3,4,5$ (sizes 1,2,3,6,10)",
+     "predict $n=6$ before checking"
+    ],
+    "trap": "Parity: for even $n$ the largest antichain is unique (middle level); for odd $n$ there are two (levels $\\lfloor n/2\\rfloor$, $\\lceil n/2\\rceil$). Also 1,2,3 fits several formulas; require $n=4,5$.",
+    "proof_outline": "Claim: largest antichain has size $\\binom{n}{\\lfloor n/2\\rfloor}$. Lower bound: the middle level is an antichain. Upper bound: a partition into $\\binom{n}{\\lfloor n/2\\rfloor}$ chains (any antichain meets each chain at most once). Build symmetric chains by induction: from a symmetric chain $A_1\\subset\\dots\\subset A_k$ of $2^{[n-1]}$ form $A_1\\subset\\dots\\subset A_k\\subset A_k\\cup\\{n\\}$ and $A_1\\cup\\{n\\}\\subset\\dots\\subset A_{k-1}\\cup\\{n\\}$ (drop if empty). Each chain is symmetric about the middle, so each meets the middle level exactly once; count = middle level size. Equality is Theorem 13.4.6 instance."
+   },
+   "first_turn": "**Problem type:** find a pattern in $n$ (the size of the largest antichain of subsets of $\\{1,\\dots,n\\}$), then prove it for all $n$.\n**Where you are:** you have Problems 13 and 19 for $n=4,5$. What did you find there?\n**Your first task:** fill in this table with everything that could change:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "id": "H23",
+  "problem": "Use Dilworth's Theorem to prove every sequence of $\\alpha\\beta$ numbers has a nondecreasing subsequence of length $\\alpha+1$ or a nonincreasing one of length $\\beta+1$. Hint: order the pairs $(i,x_i)$.",
+  "key": {
+   "key_params": "$\\alpha$, $\\beta$; length $L$ ($\\alpha\\beta$ vs $\\alpha\\beta+1$); **(hidden)** ties.",
+   "ladder": "$\\alpha=\\beta=1$, $L=1$ then $L=2$ \u2192 $\\alpha=\\beta=2$, $L=4$ then $L=5$ \u2192 $\\alpha=2,\\beta=3$.",
+   "trap": "trying only $\\alpha=\\beta=2$ with 5 numbers hides the typo; ties count in both directions."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove using a given theorem (statement as printed is false: needs $\\alpha\\beta+1$ terms)",
+    "concepts_and_book_refs": [
+     "Theorem 13.4.6 (Dilworth)",
+     "poset on pairs $(i,x_i)$"
+    ],
+    "obstacle": "Choosing the order so chains = nondecreasing subsequences, antichains = decreasing ones; and noticing the count must be $\\alpha\\beta+1$."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Small case $\\alpha=\\beta=1$ reveals the off-by-one; then a direct Dilworth argument."
+   },
+   "private_key": {
+    "must_find": [
+     "$\\alpha,\\beta$ (start at 1)",
+     "length of the sequence (exactly $\\alpha\\beta$ vs $\\alpha\\beta+1$)",
+     "ties (equal $x_i$)"
+    ],
+    "ladder": [
+     "$\\alpha=\\beta=1$, one number",
+     "$\\alpha=\\beta=2$: try 4 numbers, e.g. a decreasing pair of increasing pairs",
+     "then general"
+    ],
+    "trap": "As printed (exactly $\\alpha\\beta$ numbers) false: $\\alpha=\\beta=1$, one number has no subsequence of length 2; $\\alpha=\\beta=2$: $3,4,1,2$. Correct version needs $\\alpha\\beta+1$ numbers. Steer the student's small case to find this.",
+    "proof_outline": "Order $(i,x_i)\\preceq(j,x_j)$ iff $i\\le j$ and $x_i\\le x_j$ (a poset). Chains = nondecreasing subsequences; antichains = pairs with $i<j\\Rightarrow x_i>x_j$, i.e. strictly decreasing subsequences. With $\\alpha\\beta+1$ elements: if no antichain has $\\beta+1$ elements, Theorem 13.4.6 gives a partition into $\\le\\beta$ chains, so some chain has $\\ge\\lceil(\\alpha\\beta+1)/\\beta\\rceil=\\alpha+1$ elements. Else a decreasing (hence nonincreasing) subsequence of length $\\beta+1$."
+   },
+   "first_turn": "**Problem type:** a proof using Dilworth's Theorem (Theorem 13.4.6).\n**Where you are:** what have you tried with the hint?\n**Your first task:** before the general proof, check the claim on its smallest case, $\\alpha=\\beta=1$. What does it say there, and does it hold? Predict first, then check."
+  }
+ },
+ {
+  "id": "H24",
+  "problem": "Classify each: (a) $\\max x^2$, $x+10\\ge0$; (b) $\\min x^2$, $x^2-5\\ge0$, $8-x^2\\ge0$, $x$ integer; (c) $\\min\\sin x$, $x\\ge0$ integer; (d) $\\min|\\sin x|$, $x\\ge0$ integer; (e) $\\min|\\sin x|$, $x-1\\ge0$, $x$ integer; (f) $\\max x^4$, $|x|-2\\ge0$; (g) $\\min x^3$, $|x|-1\\ge0$.",
+  "key": {
+   "key_params": "the feasible values $x=0,1,2,\\dots$ (and negatives); **(hidden)** whether $\\inf$ is attained.",
+   "ladder": "(b) $x=\\pm1,\\pm2,\\pm3$; (c)\u2013(e) $x=0,1,\\dots,25$, then larger (11, 22, 355); (f),(g) test the sign of $x$.",
+   "trap": "small lists suggest (c) and (e) have a \"best\" value; also forgetting negative $x$ in (g)."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "classify (compute)",
+    "concepts_and_book_refs": [
+     "Definition 1.1, Definition 1.2 (optimization terminology: feasible, infeasible, unbounded, optimal)"
+    ],
+    "obstacle": "Separating 'bounded but optimum not attained' (c),(e) from 'optimal' and 'unbounded'; using irrationality of $\\pi$."
+   },
+   "method": {
+    "chosen": "computational",
+    "reason": "Each item is a direct check of the definitions, no parameters to vary."
+   },
+   "private_key": {
+    "must_find": [
+     "integrality vs continuous",
+     "attained vs not attained infimum"
+    ],
+    "ladder": [
+     "none: one-line checks per item"
+    ],
+    "trap": "Calling (c) or (e) 'optimal': $\\inf=-1$ resp. $0$ but never attained, since $\\pi$ is irrational; (d) is optimal only because $x=0$ is allowed; (b) is infeasible (no integer has $5\\le x^2\\le8$).",
+    "proof_outline": "(a) unbounded ($x\\to\\infty$). (b) infeasible: $x^2\\in\\{4,9,\\dots\\}$ misses $[5,8]$. (c) feasible, bounded below by $-1$, inf $-1$ not attained ($\\sin n=-1$ needs $n=3\\pi/2+2\\pi k$, impossible as $\\pi$ irrational; density of $n\\bmod 2\\pi$ gives inf, outside the book). (d) optimal at $x=0$, value 0. (e) inf 0 not attained ($\\sin n=0\\Rightarrow n=k\\pi$). (f) unbounded. (g) unbounded ($x\\to-\\infty$)."
+   },
+   "first_turn": "**Problem type:** classify seven small problems using the book's terms (Definition 1.2).\n**Where you are:** which ones are giving you trouble?\n**Your first task:** list the categories a problem can fall into under Definition 1.2. Then try (a) and (b): is each feasible, and if so, is the objective bounded?"
+  }
+ },
+ {
+  "id": "H25",
+  "problem": "Construct a small dual simplex tableau that shows primal infeasibility, and show the ray of unboundedness in the dual explicitly.",
+  "key": {
+   "key_params": "$m,n$ \u2014 1; **(hidden)** pivot row: RHS $<0$, all entries $\\ge0$.",
+   "ladder": "$m=n=1$ \u2192 $m=n=2$ (needs one pivot first).",
+   "trap": "None specific."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "construct an example",
+    "concepts_and_book_refs": [
+     "Ch. 6 dual simplex method",
+     "Theorem 5.1.1 (optimality, reduced costs)",
+     "Farkas / theorem of the alternative"
+    ],
+    "obstacle": "Knowing what a dual-simplex tableau row looks like when primal is infeasible (negative RHS, no negative entry to pivot on) and reading off the dual ray from that row."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "A small example is asked for; give properties, the student builds it."
+   },
+   "private_key": {
+    "must_find": [
+     "number of variables/constraints (start 1 or 2)",
+     "signs in the pivot row"
+    ],
+    "ladder": [
+     "1 variable, 1 constraint",
+     "2 variables, 2 constraints with one bad row"
+    ],
+    "trap": "Building a tableau that is not dual feasible (wrong-sign reduced costs), so it is not a dual simplex tableau; or giving a dual ray that does not keep dual feasibility.",
+    "proof_outline": "Dual-feasible tableau with a row $r$: basic var $=\\bar b_r<0$ and all nonbasic entries in row $r$ $\\ge0$. Row says nonneg combination $=\\bar b_r<0$: primal infeasible. Dual ray: increase the dual variable of row $r$ (direction $=$ row $r$ of $B^{-1}$ in $\\pi$-space); stays feasible for all $t\\ge0$ since entries $\\ge0$, objective improves by $|\\bar b_r|t$: dual unbounded."
+   },
+   "first_turn": "**Problem type:** construct an example (a dual simplex tableau that proves primal infeasibility, plus the dual ray).\n**Where you are:** what have you tried?\n**Your first task:** in a dual simplex tableau, the method looks for a row to pivot on. What property must a row have so that the method *cannot* pivot and must stop? Describe it in words before writing any numbers."
+  }
+ },
+ {
+  "id": "H26",
+  "problem": "With $b\\not\\ge0$, can you find $x\\ge0$ with $Ax\\le b$ by the dual simplex method, starting at $x=0$, instead of artificial variables?",
+  "key": {
+   "key_params": "$m,n$ \u2014 1, 2; **(hidden)** the objective $c$ (you choose it); **(hidden)** feasible vs infeasible.",
+   "ladder": "$-x\\le-1$ \u2192 $x\\le-1$ \u2192 $x_1-x_2\\le-1$, $-x_1-x_2\\le-3$.",
+   "trap": "with $c=0$ every ratio is 0, so every pivot is dual degenerate. Termination needs an anticycling rule (or $c>0$)."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "yes/no question with justification (algorithm design)",
+    "concepts_and_book_refs": [
+     "Ch. 6 dual simplex method",
+     "Theorem 5.1.1"
+    ],
+    "obstacle": "Realizing $x=0$ (slack basis) is primal infeasible but dual feasible exactly when the reduced costs have the right sign, and that a pure feasibility question can use objective $0$."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "Answer follows from what the dual simplex needs at its start: a dual-feasible basis."
+   },
+   "private_key": {
+    "must_find": [
+     "sign of the objective coefficients $c$",
+     "is there an objective at all (feasibility only)"
+    ],
+    "ladder": [
+     "$1\\times1$: $x\\le -1$; $x\\le b$ with $b<0$",
+     "$c$ good vs bad sign"
+    ],
+    "trap": "Saying 'always yes': with the original objective, the slack basis is dual feasible only if $c$ has the right sign; otherwise use $c=0$ (any feasible point) then switch to primal simplex.",
+    "proof_outline": "Add slacks $s=b-Ax$; slack basis $B=I$ gives $x=0$, $s=b\\not\\ge0$: primal infeasible. Dual simplex needs reduced costs optimal-signed. With objective $0$ (feasibility) they are all $0$: dual feasible. Dual simplex then ends with a primal feasible basis (found $x$) or a row proving infeasibility. If the real objective has right-sign $c$, it even gives the optimum; else follow with primal simplex from the found feasible basis."
+   },
+   "first_turn": "**Problem type:** a yes/no question about an algorithm; you need a justified answer.\n**Where you are:** what have you tried?\n**Your first task:** what does the dual simplex method need from its starting basis? Then check: does the slack basis at $x=0$ have that property?"
+  }
+ },
+ {
+  "id": "H27",
+  "problem": "The dual simplex method has reached an optimum with $(B^{-1}b)_j=0$. (a) Show by example that the dual optimum may still be unique. (b) Give simple conditions for a non-unique dual optimum. (c) Give conditions for an infinite ray of dual optima.",
+  "key": {
+   "key_params": "$n$ \u2014 1; $m$ \u2014 2; **(hidden)** signs in row $j$; **(hidden)** zero reduced costs.",
+   "ladder": "$\\min x$: $x\\ge1,\\ 2x\\ge2$ \u2192 $3x\\ge3,\\ x\\le1$ \u2192 $n=2$: $\\min x_1+2x_2$, $x_1+2x_2\\ge1$, $-x_1+2x_2\\ge-1$.",
+   "trap": "\"degenerate primal \u21d2 multiple dual optima\", which the $n=1$ rungs suggest."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "(a) construct example; (b),(c) derive conditions",
+    "concepts_and_book_refs": [
+     "Ch. 6 dual simplex method",
+     "Corollary 2.1.2 (complementary slackness)",
+     "Ch. 8 problem: both nondegenerate $\\Rightarrow$ unique optima"
+    ],
+    "obstacle": "Seeing that a degenerate primal row lets the dual move along that row's direction at no cost, and that whether it can move depends on the signs and reduced costs in that row."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Small example for (a), then derivation from the degenerate row's ratio test for (b),(c)."
+   },
+   "private_key": {
+    "must_find": [
+     "signs of entries in the degenerate row $j$",
+     "reduced costs (zero or positive) of nonbasics with suitable-sign entries in row $j$",
+     "number of rows (2 is smallest)"
+    ],
+    "ladder": [
+     "2 rows, 3 variables",
+     "vary signs in row $j$: none negative / some with positive reduced cost / some with zero reduced cost"
+    ],
+    "trap": "Believing primal degeneracy always gives multiple dual optima. Checked example: $\\min x_1+x_2+x_3$, $x_1+x_2+x_3=1$, $x_1-x_2=0$, $x\\ge0$; basis $\\{x_3,x_1\\}$ has $x_1=0$, dual optimum $\\pi=(1,0)$ unique (lp-checked).",
+    "proof_outline": "Degenerate row $j$ of the optimal tableau: $(B^{-1}b)_j=0$. Moving $\\pi$ by $t$ times row $j$ of $B^{-1}$ changes objective by $t(B^{-1}b)_j=0$ and reduced cost of nonbasic $k$ by $t\\,\\bar a_{jk}$. (a) Unique when every direction is blocked at $t=0$ (each sign direction has a nonbasic with zero reduced cost and suitable-sign $\\bar a_{jk}$), e.g. example above. (b) Non-unique if for one sign of $t$ the min ratio $\\bar c_k/|\\bar a_{jk}|$ over relevant $k$ is $>0$. (c) Infinite ray if additionally no $\\bar a_{jk}$ has the blocking sign (and $\\pi_j$ sign constraint allows): $t\\to\\infty$ stays feasible and optimal."
+   },
+   "first_turn": "**Problem type:** (a) build an example; (b),(c) find conditions.\n**Where you are:** what have you tried?\n**Your first task:** at the final tableau, suppose you push the dual solution a little in the direction tied to the degenerate row $j$. What happens to the dual objective, and why does $(B^{-1}b)_j=0$ matter?"
+  }
+ },
+ {
+  "id": "H28",
+  "problem": "Construct an LP with a constraint whose shadow price stays strictly positive however much the constraint is relaxed; interpret in the dual.",
+  "key": {
+   "key_params": "`n` \u2014 variables \u2014 1; `b` \u2014 RHS being relaxed \u2014 try 1, 10, 1000; `bounded without the constraint?` **(hidden)** \u2014 no.",
+   "ladder": "$n=1$: $\\max x$, $x\\le b$, $x\\ge0$ at $b=1,10,1000$ \u2192 ask what happens with the constraint removed \u2192 read the dual.",
+   "trap": "thinking prices always fall to 0 once another constraint binds; that needs some other constraint to take over."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "construct an example and interpret",
+    "concepts_and_book_refs": [
+     "Theorem 7.1.1 (shadow prices; intended reading: the second inequality is about $z^{\\ominus}$, the book prints $z^{\\oplus}$)",
+     "Theorem 7.4.1 (parametric RHS: piecewise linear concave)",
+     "Theorem 2.1.3 (strong duality)"
+    ],
+    "obstacle": "Seeing that the shadow price stays the same if the dual optimal vertex stays optimal as $b$ grows, i.e. the relaxed constraint is the only thing ever limiting the primal."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "An example is asked for; small LPs with 1\u20132 variables suffice."
+   },
+   "private_key": {
+    "must_find": [
+     "number of variables and constraints",
+     "is the feasible region bounded without this constraint"
+    ],
+    "ladder": [
+     "1 variable, 1 constraint",
+     "2 variables, show another constraint never binds"
+    ],
+    "trap": "Making the feasible region bounded without the constraint: then the constraint eventually becomes nonbinding and the shadow price drops to 0.",
+    "proof_outline": "Need: without constraint $j$ the primal is unbounded in a direction that only constraint $j$ blocks. Then $z(b_j)$ is linear with positive slope for all larger $b_j$ (Theorem 7.4.1: concave piecewise linear, never flattening). Dual: the dual feasible region does not depend on $b$; one dual vertex with $\\pi_j>0$ stays optimal for every $b_j$, so the shadow price is that constant $\\pi_j$."
+   },
+   "first_turn": "**Problem type:** construct an LP with a certain property, then explain it with the dual.\n**Where you are:** what have you tried?\n**Your first task:** when you relax a constraint more and more, why does its shadow price usually drop to $0$ eventually? Answer in one sentence; that tells you what your example must avoid."
+  }
+ },
+ {
+  "id": "H29",
+  "problem": "Show the optimum of $\\max c\\cdot x$, $Ax=b+\\theta b'$, $x\\ge0$ cannot be 10, 20, 41 at $\\theta=0,5,10$: once with Theorem 4.1, once by elementary algebra.",
+  "key": {
+   "key_params": "`\u03b8` \u2014 three points 0, 5, 10; `shape of Z` **(hidden)** \u2014 concave piecewise linear.",
+   "ladder": "plot $Z(\\theta)$ for a one-variable LP \u2192 compare $Z(5)$ with the average of $Z(0)$ and $Z(10)$ \u2192 general midpoint argument.",
+   "trap": "checking only that values increase (they do), missing the shape."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove (impossibility), two ways",
+    "concepts_and_book_refs": [
+     "Theorem 7.4.1 (optimal value is concave piecewise linear in $\\theta$); 'Theorem 4.1' in the statement is likely this result under older numbering (not certain; Theorem 4.1.1 in the book is separation)",
+     "convexity of the feasible set"
+    ],
+    "obstacle": "Seeing that the three values violate concavity: $z(5)=20<\\tfrac12(10+41)=25.5$."
+   },
+   "method": {
+    "chosen": "direct proof",
+    "reason": "Concavity of $z(\\theta)$ settles it in one line; the elementary proof averages optimal solutions."
+   },
+   "private_key": {
+    "must_find": [
+     "which theorem 'Theorem 4.1' means",
+     "max vs min (concave vs convex)"
+    ],
+    "ladder": [
+     "check the midpoint: $\\theta=5$ is the average of 0 and 10"
+    ],
+    "trap": "Using convexity instead of concavity (max problem with RHS parameter gives concave $z$); or citing Theorem 4.1.1 (separation) without connecting it.",
+    "proof_outline": "Theorem route: for max with RHS $b+\\theta b'$, $z(\\theta)$ is concave on its domain (Theorem 7.4.1); $5=\\tfrac12\\cdot0+\\tfrac12\\cdot10$ so $z(5)\\ge\\tfrac12(10+41)=25.5>20$. Elementary: let $x^0,x^{10}$ be optimal at $\\theta=0,10$. $y=\\tfrac12(x^0+x^{10})\\ge0$ and $Ay=b+5b'$, so feasible at $\\theta=5$ with $c\\cdot y=25.5>20$, contradicting optimum 20."
+   },
+   "first_turn": "**Problem type:** prove three values are impossible, once with a theorem and once by hand.\n**Where you are:** what have you tried?\n**Your first task:** notice $\\theta=5$ sits exactly halfway between $0$ and $10$. If you had optimal solutions $x^0$ and $x^{10}$, what natural point could you build for $\\theta=5$, and is it feasible?"
+  }
+ },
+ {
+  "id": "H30",
+  "problem": "How many different heaps on 2, 3, 4, 5 distinct elements (counting only one of min/max)?",
+  "key": {
+   "key_params": "`n` \u2014 2 \u2192 5; `fixed heap shape` **(hidden)** \u2014 the shape is forced by $n$.",
+   "ladder": "$n=2,3,4,5$ by listing; then by \"root is the best; choose which elements go left.\"",
+   "trap": "counting different tree shapes (gives Catalan numbers 2, 5, 14, 42)."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "compute (count)",
+    "concepts_and_book_refs": [
+     "Definition 9.8 (binary heap: shape + heap property)",
+     "Definition 9.7 (binary tree)"
+    ],
+    "obstacle": "Counting labelings of the fixed heap shape: the minimum must be at the root, then choose which elements go to each subtree."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "A count over $n$; small cases computed by hand, with a recursive pattern."
+   },
+   "private_key": {
+    "must_find": [
+     "$n$ (given 2\u20135)",
+     "shape is forced by Def. 9.8"
+    ],
+    "ladder": [
+     "$n=2,3,4,5$; predict each before counting"
+    ],
+    "trap": "Counting shapes or all binary trees, not labelings of the forced shape; counting min- and max-heaps both. Answers (brute-force checked): 1, 2, 3, 8.",
+    "proof_outline": "Shape is fixed by Def. 9.8. Root is the minimum. If left subtree has $\\ell$ nodes, $H(n)=\\binom{n-1}{\\ell}H(\\ell)H(n-1-\\ell)$. $n=2$: 1. $n=3$: $\\binom21=2$. $n=4$: $\\ell=2$: $\\binom32\\cdot1\\cdot1=3$. $n=5$: $\\ell=3$: $\\binom43\\cdot2\\cdot1=8$."
+   },
+   "first_turn": "**Problem type:** count heaps for small $n$.\n**Where you are:** what have you tried?\n**Your first task:** by Definition 9.8, is the *shape* of a 4-element heap a choice or forced? Draw it. Then: where must the smallest element go?"
+  }
+ },
+ {
+  "id": "H31",
+  "problem": "Cars and trucks, 2 regions, 2 weeks: per-unit delivery costs, sales limits per (type, region, week), order costs per (type, week), storage of up to 9 vehicles total between weeks, sale prices per (type, region). (i) Maximize net income, model separate from data. (ii) Generalize to many regions, types, periods; should prices be assumed equal across periods?",
+  "key": {
+   "key_params": "`T` \u2014 weeks \u2014 1, 2, 3; `types, regions` \u2014 1, 2; `storage cap shared across types?` **(hidden)** \u2014 yes, one cap of 9; `end-of-horizon stock` **(hidden)**.",
+   "ladder": "$T=1$, one type, one region \u2192 $T=1$ full data \u2192 $T=2$ with balance $o_{v1}=\\sum_r d_{vr1}+s_v$, $o_{v2}+s_v=\\sum_r d_{vr2}$, $\\sum_v s_v\\le9$ \u2192 $T=3$ to see the repeating pattern.",
+   "trap": "dropping week-2 order variables because they are 0 for this data; rule: never simplify the model with the data."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "formulate (and generalize)",
+    "concepts_and_book_refs": [
+     "Ch. 3 formulation guidelines (model separate from data; don't simplify with data)",
+     "\u00a73.5 debug on small cases"
+    ],
+    "obstacle": "Defining variables per (type, week) for orders, per (type, region, week) for sales, and inventory linking weeks with a total storage cap of 9."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "A formulation; shrink the instance (1 type, 1 region) to test, keep model general."
+   },
+   "private_key": {
+    "must_find": [
+     "number of types, regions, weeks ($T=1$ static, $T=2$ linking)",
+     "timing of storage/order vs sale"
+    ],
+    "ladder": [
+     "1 type, 1 region, 1 week",
+     "then 2 weeks (inventory)",
+     "then full"
+    ],
+    "trap": "Hard-coding numbers into the model; forgetting that storage cap is on total vehicles (sum over types); assuming prices equal across periods without saying so.",
+    "proof_outline": "Sets $K$ types, $R$ regions, $T$ weeks. Vars $o_{kt}\\ge0$ order, $s_{krt}\\ge0$ sold, $I_{kt}\\ge0$ stored. Max $\\sum p_{kr}s_{krt}-\\sum d_{kr}s_{krt}-\\sum q_{kt}o_{kt}$. Balance $I_{k,t-1}+o_{kt}=\\sum_r s_{krt}+I_{kt}$; $s_{krt}\\le u_{krt}$; $\\sum_k I_{kt}\\le 9$; $I_{k0}=0$. Generalization: index everything; prices $p_{krt}$ in general, equal across periods only if data says so."
+   },
+   "first_turn": "**Problem type:** write an LP model, with the model separate from the data.\n**Where you are:** what have you tried?\n**Your first task:** shrink the *instance*, not the model: write the model for 1 type, 1 region, 1 week. What are your decision variables, in words?"
+  }
+ },
+ {
+  "id": "H32",
+  "problem": "5 years (2020\u201324): capacity, unit cost, overtime up to 200/yr at 1.5\u00d7 cost, prices and max sales per year; storage $0.50$/unit/yr; goblins remove 25% of stock at each year's end; in 2025 stored units are melted for $2 each. Maximize profit; separate model from data.",
+  "key": {
+   "key_params": "`T` \u2014 1, 2, 3; `loss rate` \u2014 25%; `terminal value` **(hidden)** \u2014 melt revenue; `overtime as a separate variable` **(hidden)**.",
+   "ladder": "$T=1$ (with melt) \u2192 $T=2$ (balance $0.75I_{t-1}+p_t+q_t=s_t+I_t$) \u2192 $T=5$.",
+   "trap": "writing $I_t=I_{t-1}+\\dots$ (forgetting the 0.75), or applying the loss twice."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "formulate",
+    "concepts_and_book_refs": [
+     "Ch. 3 formulation guidelines (model separate from data)",
+     "\u00a73.5 debug on small cases"
+    ],
+    "obstacle": "Inventory balance with the 25% loss at year end, overtime as a separate bounded variable, and the 2025 salvage term."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "A formulation; test with $T=1,2$ instances."
+   },
+   "private_key": {
+    "must_find": [
+     "number of years $T$ ($T=1$, 2, 3)",
+     "timing: storage cost charged before or after goblins"
+    ],
+    "ladder": [
+     "$T=1$ (no storage)",
+     "$T=2$ (one link)",
+     "$T=5$ full"
+    ],
+    "trap": "Applying the 25% loss to production instead of to end stock, or charging storage on the pre-loss amount without stating it; forgetting salvage at $2$ for what is left after 2024's loss.",
+    "proof_outline": "Years $t=1..T$. Vars $x_t$ regular ($\\le$ cap$_t$), $y_t$ overtime ($\\le200$), $s_t$ sales ($\\le u_t$), $I_t$ end stock after loss. $I_t=0.75(I_{t-1}+x_t+y_t-s_t)$, $I_0=0$. Max $\\sum_t[p_ts_t-c_tx_t-1.5c_ty_t-0.5\\,h_t]+2I_T$, with $h_t$ the stored amount (state the timing choice). All $\\ge0$."
+   },
+   "first_turn": "**Problem type:** write an LP model, separate from the data.\n**Where you are:** what have you tried?\n**Your first task:** start with the smallest instance, one year only (no storage, no goblins). What are the variables and constraints? Then we add a second year."
+  }
+ },
+ {
+  "id": "H33",
+  "problem": "For $U=\\{u\\ge0: \\exists t\\in T,\\ u\\le t\\}$ (TSP polytope $T$ on $K_n$), prove $u_{12}+u_{13}+u_{23}\\le2$ is facet-defining.",
+  "key": {
+   "key_params": "`n` (\u22654); dimension of $U$ = number of edges **(hidden)**; tight points = edge sets inside a tour using exactly 2 triangle edges.",
+   "ladder": "$n=3$ \u2192 $n=4$ \u2192 $n=5$.",
+   "trap": "Smallest case $n=3$ breaks the claim; start at $n=4$."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "prove facet-defining",
+    "concepts_and_book_refs": [
+     "Definition 8.3 (face, facet: dimension one less)",
+     "subtour argument (Ch. 15 TSP)"
+    ],
+    "obstacle": "Showing (1) validity: a tour has no triangle, so at most 2 of its edges; (2) dimension: $U$ full-dimensional and $\\binom n2$ affinely independent points of $U$ on the face."
+   },
+   "method": {
+    "chosen": "combination",
+    "reason": "Smallest $n$ exposes when the inequality is even valid; then a direct dimension count."
+   },
+   "private_key": {
+    "must_find": [
+     "$n$ (start at 3!)"
+    ],
+    "ladder": [
+     "$n=3$: is it valid?",
+     "$n=4$",
+     "$n=5$ (edges disjoint from the triangle)"
+    ],
+    "trap": "For $n=3$ the only tour is the triangle, sum 3: the inequality is not valid. Need $n\\ge4$ (and $n\\ge5$ for edges disjoint from $\\{1,2,3\\}$ to appear).",
+    "proof_outline": "Valid ($n\\ge4$): a tour containing all three triangle edges would be a 3-cycle, not Hamiltonian; $u\\le t$ gives sum $\\le2$. $U$ full-dimensional: $0$ and each $e_f$ in $U$. Points on face: $e_{12}+e_{13}$, $e_{12}+e_{23}$, $e_{13}+e_{23}$; for each other edge $f$ add $f$ to two triangle edges forming a path with it (e.g. $f=1k$: $e_{12}+e_{23}+e_{1k}$, path $k$-1-2-3; $f$ disjoint: $e_{12}+e_{13}+e_f$), each below a tour. $\\binom n2$ points, linearly independent (triangular structure), on hyperplane not through 0, so affinely independent: face has dim $\\binom n2-1$."
+   },
+   "first_turn": "**Problem type:** prove an inequality defines a facet (Definition 8.3).\n**Where you are:** what have you tried?\n**Your first task:** a facet proof has two parts. What are they? And before either: try the smallest $n$ the problem allows. Is the inequality valid there?"
+  }
+ },
+ {
+  "id": "H34",
+  "problem": "Can a matrix with a non-real entry be positive definite? Positive semidefinite?",
+  "key": {
+   "key_params": "`n`; definition used: Def. 16.2 with real $x$ and $x^T$ (book) vs Hermitian $\\bar z^TMz$ **(hidden)**; antisymmetric imaginary part **(hidden)**.",
+   "ladder": "$1\\times1$ \u2192 $2\\times2$ with $\\pm i$ off-diagonal \u2192 $3\\times3$ (same idea).",
+   "trap": "The $1\\times1$ case suggests \"never\"; also the answer depends on the definition."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "yes/no with justification",
+    "concepts_and_book_refs": [
+     "Definition 16.2 (pd / psd via $x^TMx$ for real $x$)",
+     "Proposition 16.1.1, Theorem 16.1.2"
+    ],
+    "obstacle": "Which definition: with real $x$ (Def. 16.2), $x^TMx$ must be real for all real $x$, so the imaginary part must be skew-symmetric; under the Hermitian convention (outside the book) answer is also yes."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "A $1\\times1$ then $2\\times2$ check decides it."
+   },
+   "private_key": {
+    "must_find": [
+     "matrix size",
+     "where the non-real entry sits (diagonal vs off-diagonal)",
+     "which convention for $x$"
+    ],
+    "ladder": [
+     "$1\\times1$",
+     "$2\\times2$ with non-real off-diagonal entries"
+    ],
+    "trap": "Stopping at $1\\times1$ (a non-real entry there makes $x^TMx$ non-real, so 'no') and concluding 'never'.",
+    "proof_outline": "Diagonal: $e_i^TMe_i=M_{ii}$ must be real ($>0$ / $\\ge0$). Off-diagonal: $x^TMx=\\sum M_{ii}x_i^2+\\sum_{i<j}(M_{ij}+M_{ji})x_ix_j$, so only $M_{ij}+M_{ji}$ matters; take $M=\\begin{bmatrix}2&i\\\\-i&2\\end{bmatrix}$: $x^TMx=2x_1^2+2x_2^2>0$. Yes for pd, hence psd. (Hermitian reading, outside the book: same matrix has eigenvalues 1, 3: pd.)"
+   },
+   "first_turn": "**Problem type:** a yes/no question; the answer depends on the definition, so start there.\n**Where you are:** what have you tried?\n**Your first task:** write Definition 16.2. Then try the smallest case, a $1\\times1$ matrix with a non-real entry. What happens? Predict before you check."
+  }
+ },
+ {
+  "id": "H35",
+  "problem": "How many Cholesky factorizations do the all-zeros matrix, the all-ones matrix, and $\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$ have?",
+  "key": {
+   "key_params": "`n`; convention $L^TL$ vs $LL^T$ **(hidden)**; sign condition on the diagonal **(hidden)**.",
+   "ladder": "$1\\times1$ \u2192 $2\\times2$ (solve for $L=\\begin{bmatrix}a&0\\\\b&c\\end{bmatrix}$) \u2192 $3\\times3$ all-ones.",
+   "trap": "Using the standard $LL^T$ convention silently changes the third answer."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "compute (count)",
+    "concepts_and_book_refs": [
+     "Definition 16.3 and Theorem 16.1.2 (Cholesky as $L^TL$, $L$ lower triangular, nonneg diagonal; unique if pd)",
+     "note: book form $L^TL$ differs from standard $LL^T$"
+    ],
+    "obstacle": "Using the book's convention $L^TL$ and solving entrywise; uniqueness fails only for psd-not-pd matrices, and which ones depends on the convention."
+   },
+   "method": {
+    "chosen": "computational",
+    "reason": "Entrywise solving for $2\\times2$ gives the counts."
+   },
+   "private_key": {
+    "must_find": [
+     "matrix size $n$",
+     "convention $L^TL$ (book) vs $LL^T$"
+    ],
+    "ladder": [
+     "$1\\times1$",
+     "$2\\times2$",
+     "$3\\times3$ for the all-ones/zeros"
+    ],
+    "trap": "Assuming 'psd $\\Rightarrow$ infinitely many'. With the book's $L^TL$: zeros 1, all-ones 1, $\\mathrm{diag}(1,0)$ infinitely many; with $LL^T$ the last would be unique.",
+    "proof_outline": "$L=\\begin{bmatrix}a&0\\\\b&c\\end{bmatrix}$, $L^TL=\\begin{bmatrix}a^2+b^2&bc\\\\bc&c^2\\end{bmatrix}$. Zeros: $c=0$, $a=b=0$: one ($L^TL=0\\Rightarrow$ every column 0, any $n$). All-ones: $c=1$, $b=1$, $a=0$: one (any $n$: last row of $L$ all ones, rest 0). $\\mathrm{diag}(1,0)$: $c=0$, $a^2+b^2=1$, $a\\ge0$: infinitely many ($b\\in[-1,1]$)."
+   },
+   "first_turn": "**Problem type:** count factorizations, using the book's definition.\n**Where you are:** what have you tried?\n**Your first task:** write Definition 16.3 and Theorem 16.1.2: in the book, is it $L^TL$ or $LL^T$, and what is required of $L$? Then write a general $2\\times2$ lower triangular $L$ and multiply out $L^TL$."
+  }
+ },
+ {
+  "id": "H36",
+  "problem": "Citizens live along a 3-mile road. One alarm wakes everyone at the same moment. Citizen $i$ needs a fixed time $d_i$ to dress and eat, walks at speed $v_i$, and must catch a bus at time $b_i$. Where should the bus stop be so everyone can sleep as late as possible? Formulate as an LP.",
+  "key": {
+   "key_params": "number of citizens $N$ \u2014 smallest 1; positions $p_i\\in[0,3]$; data $d_i, v_i, b_i$; hidden: what is being maximised (the alarm time $t$, the *latest* everyone can still make it: a max\u2013min, not a sum); the absolute value $|p_i-s|$ in walking time.",
+   "ladder": "$N=1$ \u2192 $N=2$ (equal data, at the two ends) \u2192 $N=3$ (a middle citizen) \u2192 unequal data.",
+   "trap": "the \"median\" intuition from minimising total walking distance. This is a bottleneck problem, and $N=3$ with equal data exposes it."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "formulate",
+    "concepts_and_book_refs": [
+     "Ch. 3 formulation (linearizing absolute values; max\u2013min objectives)",
+     "Definition 3.1 (piecewise linear convex)"
+    ],
+    "obstacle": "Seeing 'everyone sleeps as late as possible' as maximizing a common wake time $w$, and linearizing walking distance $|p_i-y|$."
+   },
+   "method": {
+    "chosen": "construction",
+    "reason": "A formulation; test on 1 and 2 citizens."
+   },
+   "private_key": {
+    "must_find": [
+     "number of citizens (1, 2)",
+     "home positions $p_i$ (hidden data)",
+     "stop restricted to $[0,3]$"
+    ],
+    "ladder": [
+     "1 citizen",
+     "2 citizens at opposite ends"
+    ],
+    "trap": "Writing $|p_i-y|$ directly (not linear) or maximizing a sum of wake times instead of the common alarm time.",
+    "proof_outline": "Data $p_i\\in[0,3]$, $d_i,v_i,b_i$. Vars $w$ (alarm), $y\\in[0,3]$ (stop). Max $w$ s.t. $w+d_i+(p_i-y)/v_i\\le b_i$ and $w+d_i+(y-p_i)/v_i\\le b_i$ for all $i$. Two constraints together equal the $|\\cdot|$ constraint since $|z|\\le r\\iff \\pm z\\le r$."
+   },
+   "first_turn": "**Problem type:** formulate an LP.\n**Where you are:** what have you tried?\n**Your first task:** start with just one citizen. What are the decisions, and what single quantity does 'sleep as late as possible' ask you to maximize?"
+  }
+ },
+ {
+  "id": "H37",
+  "problem": "Give a smallest example of a graph for which the matching LP ($\\max\\sum_e x_e$, $\\sum_{e\\ni v}x_e\\le1$, $x\\ge0$) has no integer optimal solution.",
+  "key": {
+   "key_params": "number of vertices $|V|$ \u2014 smallest 2; number of edges $|E|$; shape (path, cycle, tree); **parity** of cycle length.",
+   "ladder": "$|V|=2$ \u2192 $|V|=3$ (path $P_3$, then triangle $C_3$) \u2192 $C_4$ \u2192 $C_5$.",
+   "trap": "trying only even sizes (or only bipartite graphs) finds nothing."
+  },
+  "tutor": {
+   "diagnosis": {
+    "task_type": "find a smallest example",
+    "concepts_and_book_refs": [
+     "matching LP (Ch. 11)",
+     "Theorem 11.2.2 (incidence/TU results) for why bipartite graphs fail to be examples"
+    ],
+    "obstacle": "Showing the example is smallest: graphs with fewer vertices/edges are bipartite (paths) so the LP has integer optima."
+   },
+   "method": {
+    "chosen": "small-case",
+    "reason": "A smallest-example problem: search by size, both parities."
+   },
+   "private_key": {
+    "must_find": [
+     "$|V|$ (both parities)",
+     "$|E|$ / shape (path, cycle)"
+    ],
+    "ladder": [
+     "$|V|=2,3,4,5$; paths and cycles at each"
+    ],
+    "trap": "Trying only even sizes or only paths; the triangle ($x_e=\\tfrac12$, value $\\tfrac32>1$, lp-checked) is smallest.",
+    "proof_outline": "Triangle $K_3$: $x=(\\tfrac12,\\tfrac12,\\tfrac12)$ feasible, value $\\tfrac32$; optimal (sum of the three vertex constraints gives $2\\sum x_e\\le3$). Every integer matching has $\\le1$ edge. Smaller: graphs on $\\le3$ vertices other than $K_3$ are forests/bipartite; bipartite incidence matrix is TU with integer $b$, so vertices integral and LP has integer optimum."
+   },
+   "first_turn": "**Problem type:** find a *smallest* example.\n**Where you are:** what have you tried?\n**Your first task:** fill in this table with everything about the graph that could change:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ }
+]

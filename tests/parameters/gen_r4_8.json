@@ -1,0 +1,536 @@
+[
+ {
+  "id": "D57",
+  "checklist": {
+   "1": "P1: no letters; implicit n = number of nodes | P2: yes: n (node count, forced odd by 0/2 rule), depth/height",
+   "2": "P1: yes: number of nodes of the tree tested | P2: yes: tree size and height",
+   "3": "P1: no (no data values) | P2: no",
+   "4": "P1: no | P2: yes: empty tree (n=0) - does it count?",
+   "5": "P1: no | P2: no",
+   "6": "P1: no | P2: no",
+   "7": "P1: yes: 'every node' has 0 or 2 children; claim is 'for all such trees'; one counterexample disproves; answer = true/false with proof or counterexample | P2: yes: universal claim; converse (complete => 0/2 children) is a different claim, also false (n=2)",
+   "8": "P1: yes: rooted binary tree; left/right children ordered | P2: yes: tree shape (left-heavy vs right-heavy), mirror images",
+   "9": "P1: no | P2: yes: whether left and right are distinguished (ordered tree)",
+   "10": "P1: yes: definition of 'complete' (all levels full except last, filled left to right) vs 'perfect'/'all leaves same depth' | P2: yes: complete vs full vs perfect; book definition matters",
+   "11": "P1: no | P2: no",
+   "12": "P1: yes: does a 0/2-children tree with n=1,3 have to be complete? does that stop at n=5? | P2: yes: is depth 1 the only depth where shape is forced?",
+   "13": "P1: yes: 'complete' = left-filled last level (heap sense) or = perfect (all leaves same depth) | P2: yes: same; also 'full' vs 'complete' naming varies between books",
+   "14": "P1: no | P2: no",
+   "15": "P1: yes: leaves at different depths; where the deeper leaves sit (left vs right) | P2: yes: node with 2 children on the right with left sibling a leaf",
+   "16": "P1: yes: the 0/2 condition forces odd n; relaxing to allow 1 child gives other trees | P2: yes: n fixed only by condition; n=1,3 vs 5 changes truth"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "number of nodes (odd under the 0-or-2 rule)",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "shape / height",
+    "meaning": "which full tree of that size: balanced vs lopsided, deeper leaves on left vs right",
+    "smallest": "n=3 (one shape); n=5 (two shapes, mirror images)",
+    "hidden": true
+   },
+   {
+    "name": "definition of complete",
+    "meaning": "last level filled left to right vs perfect (all leaves at same depth)",
+    "smallest": "either; compare both at n=5",
+    "hidden": true
+   },
+   {
+    "name": "left/right order",
+    "meaning": "whether children are ordered so mirror images are different trees",
+    "smallest": "n=5",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1 (single node)",
+   "n=3 (root with two leaf children)",
+   "n=5: both shapes (deeper pair under left child vs under right child)",
+   "n=7: all 5 full shapes, predict which are complete before checking",
+   "n=9 to confirm prediction"
+  ],
+  "watch_for": [
+   "whether n=1 and n=3 are the only sizes where every such tree is forced",
+   "whether the answer changes between the two definitions of complete",
+   "whether mirror-image trees behave differently under the left-filled definition",
+   "not generalizing from n=1,3"
+  ],
+  "checks": [
+   "Enumerated all binary trees n=0..8: full trees exist only for odd n; counts full&not-complete (left-filled def) = 0,0,0,1,4 for n=1,3,5,7 ; full&not-perfect = 0,0,2,4 for n=3,5,7 (n=5 first failing size under either definition)"
+  ],
+  "uncertain": [
+   "Which definition of 'complete' the source book uses"
+  ]
+ },
+ {
+  "id": "D58",
+  "checklist": {
+   "1": "P1: yes: n (permutation size) | P2: yes: n; permutation of 1..n",
+   "2": "P1: yes: permutation length n | P2: yes: same",
+   "3": "P1: yes: distinct values 1..n (no ties) | P2: yes: no ties; ties would change swap counts",
+   "4": "P1: no | P2: no",
+   "5": "P1: yes: min-heap vs max-heap changes which order is best/worst | P2: yes: same",
+   "6": "P1: no | P2: yes: strict vs non-strict comparison when swapping (matters only with ties)",
+   "7": "P1: yes: 'the' permutation - least/most may be attained by many permutations; answer = one (or the set of) permutation(s) for each extreme | P2: yes: two questions (least and most); is the extreme unique?",
+   "8": "P1: no | P2: yes: implicit heap tree structure; last internal node with one child (n even)",
+   "9": "P1: yes: what counts as work (comparisons vs swaps); which algorithm Theorem 9.3.2 is (bottom-up heapify vs repeated insertion vs heapsort) | P2: yes: work measure; which child chosen on ties",
+   "10": "P1: yes: content of Theorem 9.3.2 | P2: yes: heap convention (array indexing, max vs min)",
+   "11": "P1: yes: distinct elements | P2: yes: distinct",
+   "12": "P1: yes: is the worst permutation for n<=7 still worst at n=8? is the sorted order always an extreme? | P2: yes: does a unique maximizer exist for small n only?",
+   "13": "P1: yes: 'least work' = fewest comparisons vs fewest swaps; 'the' permutation vs any permutation | P2: yes: same plus 'work' per theorem's own count",
+   "14": "P1: yes: input array order is the start; algorithm starts at last internal node (bottom-up) or empty heap (insertion) | P2: yes: same",
+   "15": "P1: yes: n even gives a node with one child; full last level vs partial | P2: yes: n=2^k-1 vs others",
+   "16": "P1: yes: n; going from 7 to 8 changes which permutation is worst for bottom-up | P2: yes: same"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "length of the permutation",
+    "smallest": "1 (trivial), first meaningful 2-3",
+    "hidden": false
+   },
+   {
+    "name": "work measure",
+    "meaning": "count swaps vs comparisons",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "which algorithm / heap orientation",
+    "meaning": "what Theorem 9.3.2 is (bottom-up build vs insertions) and min- vs max-heap",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "shape of last level",
+    "meaning": "n = 2^k-1 (full) vs not; a node with one child when n even",
+    "smallest": "n=4",
+    "hidden": true
+   },
+   {
+    "name": "uniqueness of extreme",
+    "meaning": "whether the best/worst permutation is unique or a whole family",
+    "smallest": "n=3",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1",
+   "n=2",
+   "n=3: all 6 permutations",
+   "n=4: all 24, predict best and worst first",
+   "n=5",
+   "n=7 (full tree)",
+   "n=8 (one-child node; predict before computing)"
+  ],
+  "watch_for": [
+   "whether 'sorted' and 'reverse sorted' remain the extremes at every n, especially n=8",
+   "many permutations tying for least work",
+   "swaps vs comparisons giving different answers",
+   "min-heap vs max-heap flipping the answer"
+  ],
+  "checks": [
+   "Brute force n=1..8, max-heap. Repeated insertion: max swaps attained uniquely by increasing order at every n (n=8: 13); min 0 swaps by all heap-ordered inputs (count = number of heaps). Bottom-up heapify: max swaps 0,1,1,3,3,4,4,7 with many maximizers; increasing order is a maximizer up to n=7 but not at n=8 (6 vs 7)"
+  ],
+  "uncertain": [
+   "Content of Theorem 9.3.2 not available; assumed heap construction"
+  ]
+ },
+ {
+  "id": "D59",
+  "checklist": {
+   "1": "P1: yes: n distinct elements; h(n) | P2: yes: n; sizes of left and right subtrees L(n), R(n)",
+   "2": "P1: yes: heap size n | P2: yes: same",
+   "3": "P1: yes: distinct elements, no ties | P2: yes: distinct; ties would change counts",
+   "4": "P1: no | P2: yes: n=0 empty heap h(0)=1 base case",
+   "5": "P1: yes: min vs max heap (same count by symmetry) | P2: no",
+   "6": "P1: no | P2: no",
+   "7": "P1: yes: 'show Catalan numbers satisfy it' - claim may be false; answer = recursion + verification or refutation | P2: yes: two tasks: find recursion; check claim",
+   "8": "P1: yes: heap shape = complete binary tree (fixed shape) vs any binary tree shape | P2: yes: same",
+   "9": "P1: no | P2: no",
+   "10": "P1: yes: 'heap' = heap-ordered complete binary tree vs heap-ordered tree of any shape; Catalan indexing C_n vs C_{n-1} | P2: yes: same",
+   "11": "P1: yes: distinct elements | P2: yes",
+   "12": "P1: yes: for n<=2 heap counts and Catalan agree (1,1); do they stay equal at n=3? | P2: yes: same; n=2^k-1 gives symmetric split",
+   "13": "P1: yes: 'heap' shape fixed vs free; 'Catalan satisfies it' with any index shift | P2: yes: same",
+   "14": "P1: yes: base cases h(0), h(1) | P2: yes",
+   "15": "P1: yes: last level partially filled - left subtree full vs right subtree full | P2: yes: n=2^k-1 vs not",
+   "16": "P1: yes: n; allowing ties or arbitrary shapes changes the count | P2: yes"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "number of distinct elements",
+    "smallest": "0 or 1",
+    "hidden": false
+   },
+   {
+    "name": "subtree sizes L,R",
+    "meaning": "sizes of left and right subtrees of the complete tree for given n",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "definition of heap shape",
+    "meaning": "complete binary tree (fixed) vs any binary tree shape",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "Catalan index shift",
+    "meaning": "compare h(n) with C_n, C_{n-1}, etc.",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "last level fullness",
+    "meaning": "n = 2^k-1 vs partial last level",
+    "smallest": "n=4",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=0,1",
+   "n=2",
+   "n=3 (predict h(3) and compare with Catalan)",
+   "n=4",
+   "n=5",
+   "n=6,7 (full tree)",
+   "n=8"
+  ],
+  "watch_for": [
+   "whether h(n) and the Catalan numbers still agree after n=2 under any index shift",
+   "what subtree sizes are for non-full last levels",
+   "whether 'heap' allows arbitrary tree shapes (which would change the count completely)",
+   "claim may be false as stated"
+  ],
+  "checks": [
+   "h(n), n=0..10 via h(n)=C(n-1,L)h(L)h(R): 1,1,1,2,3,8,20,80,210,896,3360; brute force n<=7 agrees. Catalan: 1,1,2,5,14,42,... - no match from n=3 on (no index shift fixes it)"
+  ],
+  "uncertain": [
+   "Intended meaning: possibly the source intends a different object; as stated with standard heaps the Catalan claim fails"
+  ]
+ },
+ {
+  "id": "D60",
+  "checklist": {
+   "1": "P1: yes: n nodes | P2: yes: n; number of leaves; number of internal nodes with 1 or 2 children",
+   "2": "P1: yes: tree size n | P2: yes",
+   "3": "P1: no | P2: no",
+   "4": "P1: yes: empty tree n=0 (bound 1/2) | P2: yes: n=0",
+   "5": "P1: no | P2: no",
+   "6": "P1: yes: 'at most' non-strict; equality when? | P2: yes: tightness only for odd n",
+   "7": "P1: yes: for all binary trees with n nodes; answer = induction proof | P2: yes: for all n; base case choice",
+   "8": "P1: yes: rooted binary tree; nodes with 0,1,2 children | P2: yes: chains/paths vs full trees",
+   "9": "P1: yes: induction on what (n, remove a leaf vs split at root) | P2: yes: which node removed in the induction step",
+   "10": "P1: yes: definition of binary tree (at most 2 children); leaf = no children; is root of n=1 a leaf | P2: yes",
+   "11": "P1: no | P2: no",
+   "12": "P1: yes: for n even the bound is never attained; does that matter for the induction? | P2: yes: does removing a leaf keep the bound when its parent becomes a leaf?",
+   "13": "P1: yes: 'binary tree' = at most 2 children vs exactly 0/2 (full) | P2: yes",
+   "14": "P1: yes: base case n=0 or n=1 | P2: yes",
+   "15": "P1: yes: node with one child vs two; removing a leaf whose parent then becomes a leaf | P2: yes",
+   "16": "P1: yes: n parity changes tightness; allowing >2 children breaks the bound | P2: yes"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "number of nodes",
+    "smallest": "0 or 1",
+    "hidden": false
+   },
+   {
+    "name": "parity of n",
+    "meaning": "odd n can reach the bound, even n cannot",
+    "smallest": "n=2",
+    "hidden": true
+   },
+   {
+    "name": "number of one-child nodes",
+    "meaning": "how many nodes have exactly one child",
+    "smallest": "n=2",
+    "hidden": true
+   },
+   {
+    "name": "tree shape",
+    "meaning": "path vs full/balanced tree",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "induction step choice",
+    "meaning": "remove a leaf vs split at the root; whether parent becomes a leaf",
+    "smallest": "n=3",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=0",
+   "n=1",
+   "n=2",
+   "n=3 (path vs full)",
+   "n=4",
+   "n=5 (predict max leaves)",
+   "n=6,7 (predict before computing)"
+  ],
+  "watch_for": [
+   "where the bound is tight (odd n, full trees)",
+   "the induction step when removing a leaf turns its parent into a leaf",
+   "one-child nodes",
+   "base case n=0 vs n=1"
+  ],
+  "checks": [
+   "Enumerated all binary trees n=0..8: max leaves = floor((n+1)/2): 0,1,1,2,2,3,3,4,4; bound holds, tight only for odd n"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D29",
+  "checklist": {
+   "1": "P1: yes: three binary variables x,y,z | P2: yes: 3 variables, 8 assignments",
+   "2": "P1: yes: 2^3=8 points to test | P2: yes",
+   "3": "P1: yes: integrality (binary) | P2: yes",
+   "4": "P1: yes: shape of the feasible set (polytope whose integer points are exactly the 4 XOR points) | P2: yes: is the LP relaxation's region tight (convex hull)?",
+   "5": "P1: yes: inequality form; variables restricted to {0,1} | P2: yes",
+   "6": "P1: no | P2: no",
+   "7": "P1: yes: must exclude every invalid assignment and keep every valid one (both directions) | P2: yes: z=xor => feasible; feasible => z=xor",
+   "8": "P1: no | P2: no",
+   "9": "P1: no | P2: no",
+   "10": "P1: yes: 'forcing' means on binary points only vs also tight LP relaxation | P2: yes",
+   "11": "P1: yes: integer vs continuous (LP relaxation) | P2: yes",
+   "12": "P1: yes: does a constraint set that works for 2 variables (AND/OR) cover the case x=y=1? | P2: yes: the (1,1,1) point",
+   "13": "P1: yes: 'forcing' over binaries vs over relaxation | P2: yes",
+   "14": "P1: no | P2: no",
+   "15": "P1: yes: points x=y (0,0) and (1,1) | P2: yes",
+   "16": "P1: yes: number of inputs (XOR of 3 variables needs more) | P2: yes"
+  },
+  "params": [
+   {
+    "name": "assignment (x,y)",
+    "meaning": "the four input cases, especially x=y=1",
+    "smallest": "x=y=0",
+    "hidden": true
+   },
+   {
+    "name": "number of inequalities",
+    "meaning": "how many constraints are needed to cut off all 4 bad points",
+    "smallest": "1",
+    "hidden": true
+   },
+   {
+    "name": "binary vs relaxed",
+    "meaning": "whether formulation is only checked on 0/1 points or LP relaxation too",
+    "smallest": "binary",
+    "hidden": true
+   },
+   {
+    "name": "number of inputs",
+    "meaning": "XOR of 2 vs more variables",
+    "smallest": "2",
+    "hidden": false
+   }
+  ],
+  "ladder": [
+   "fix x=0,y=0",
+   "all 4 (x,y) pairs, each with z=0,1 (8 points)",
+   "test each candidate inequality set on all 8 points",
+   "drop one inequality and see which bad point returns",
+   "optionally 3-input XOR"
+  ],
+  "watch_for": [
+   "the point (1,1,1) being allowed",
+   "cutting off a valid point",
+   "checking only some of the 8 assignments"
+  ],
+  "checks": [
+   "Enumerated 8 points: z<=x+y, z>=x-y, z>=y-x, z<=2-x-y exactly characterize XOR; dropping z<=2-x-y lets (1,1,1) through"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D30",
+  "checklist": {
+   "1": "P1: yes: continuous x,y, binary z | P2: yes",
+   "2": "P1: no | P2: yes: sizes of bounds on x-y",
+   "3": "P1: yes: signs of x-y; large values (need bounds/big M); x=y tie | P2: yes",
+   "4": "P1: yes: are x,y bounded? unbounded makes big-M impossible | P2: yes",
+   "5": "P1: yes: inequality; x,y free or bounded | P2: yes",
+   "6": "P1: yes: strict inequalities x>y, x<y cannot be modeled exactly in LP/MIP; need epsilon | P2: yes",
+   "7": "P1: yes: two implications; nothing said when x=y (either z allowed) | P2: yes: both directions; case x=y left free",
+   "8": "P1: no | P2: no",
+   "9": "P1: yes: choice of M and epsilon | P2: yes",
+   "10": "P1: yes: 'force' = implication only (not iff) | P2: yes",
+   "11": "P1: yes: z integer, x,y continuous | P2: yes",
+   "12": "P1: yes: does a fixed M work when |x-y| grows? | P2: yes: tiny gaps |x-y|<eps",
+   "13": "P1: yes: 'x>y' strict vs 'x>=y+eps'; whether x=y may take either z | P2: yes",
+   "14": "P1: no | P2: no",
+   "15": "P1: yes: x=y boundary; |x-y| just above 0; |x-y|=M | P2: yes",
+   "16": "P1: yes: bounds on x,y; relaxing strictness | P2: yes"
+  },
+  "params": [
+   {
+    "name": "bound M on |x-y|",
+    "meaning": "whether x,y are bounded and how large the difference can be",
+    "smallest": "small bound like 10",
+    "hidden": true
+   },
+   {
+    "name": "gap epsilon",
+    "meaning": "how close x and y can be while x != y",
+    "smallest": "eps=0.01 vs x-y smaller than eps",
+    "hidden": true
+   },
+   {
+    "name": "tie x=y",
+    "meaning": "case not specified by the statement",
+    "smallest": "x=y",
+    "hidden": true
+   },
+   {
+    "name": "sign of x-y",
+    "meaning": "positive, zero, negative",
+    "smallest": "each sign",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "x=2,y=1 (z must be 0)",
+   "x=1,y=2 (z must be 1)",
+   "x=y",
+   "x-y very small (below epsilon)",
+   "x-y larger than M",
+   "both z values at each test point"
+  ],
+  "watch_for": [
+   "formulation that cuts off x=y entirely or forces z there",
+   "failure when |x-y| exceeds M",
+   "strict inequalities not representable without epsilon",
+   "unbounded x,y"
+  ],
+  "checks": [
+   "Tested x-y<=M(1-z), y-x<=Mz with M=10: x>y forces z=0, x<y forces z=1, x=y allows both, |x-y|=20 infeasible (M too small)"
+  ],
+  "uncertain": [
+   "Whether the statement intends x=y to be free"
+  ]
+ },
+ {
+  "id": "D31",
+  "checklist": {
+   "1": "P1: yes: dimension n of domain | P2: yes",
+   "2": "P1: no | P2: no",
+   "3": "P1: yes: Hessian zero at a point | P2: yes",
+   "4": "P1: yes: open set (interval in 1D) | P2: yes",
+   "5": "P1: no | P2: no",
+   "6": "P1: yes: strictly convex vs PD Hessian (PD sufficient, not necessary) | P2: yes",
+   "7": "P1: yes: exists a function; 'not PD everywhere' = fails at one point suffices | P2: yes",
+   "8": "P1: no | P2: no",
+   "9": "P1: no | P2: no",
+   "10": "P1: yes: strict convexity definition; PD vs PSD | P2: yes",
+   "11": "P1: no | P2: no",
+   "12": "P1: yes: in 1D Hessian = f''; does a 1D example suffice? | P2: yes",
+   "13": "P1: yes: 'not PD everywhere' = not PD at every point vs fails somewhere | P2: yes",
+   "14": "P1: no | P2: no",
+   "15": "P1: yes: point where f''=0 inside set vs on boundary (open set) | P2: yes",
+   "16": "P1: yes: open set requirement; dimension | P2: yes"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension of the domain",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "point where Hessian degenerates",
+    "meaning": "location of the singular Hessian, interior of the open set",
+    "smallest": "n=1",
+    "hidden": true
+   },
+   {
+    "name": "reading of 'not PD everywhere'",
+    "meaning": "fails somewhere vs fails at all points",
+    "smallest": "n=1",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: polynomials x^2, x^4",
+   "n=2 (separable sums)",
+   "n=3 for confirmation"
+  ],
+  "watch_for": [
+   "confusing PSD with PD",
+   "the degenerate point lying outside the open set",
+   "whether a function failing at every point can be strictly convex"
+  ],
+  "checks": [
+   "x^4: f''(0)=0, strict convex inequality holds on grid of [-1,1]"
+  ],
+  "uncertain": [
+   "Borderline scope (nonlinear convexity); accepted under 'when in doubt'"
+  ]
+ },
+ {
+  "id": "D32",
+  "checklist": {
+   "1": "P1: yes: number of variables n, constraints m | P2: yes",
+   "2": "P1: yes: A matrix size | P2: yes",
+   "3": "P1: yes: zeros in A, signs of b and c | P2: yes",
+   "4": "P1: yes: empty feasible sets on both sides | P2: yes",
+   "5": "P1: yes: form of primal (inequality/equality, x>=0 or free) determines the dual | P2: yes",
+   "6": "P1: no | P2: no",
+   "7": "P1: yes: exists one example; both infeasible | P2: yes",
+   "8": "P1: no | P2: no",
+   "9": "P1: no | P2: no",
+   "10": "P1: yes: which primal-dual pair form | P2: yes",
+   "11": "P1: no | P2: no",
+   "12": "P1: yes: is 1x1 possible (needs zero coefficient)? | P2: yes",
+   "13": "P1: no | P2: no",
+   "14": "P1: no | P2: no",
+   "15": "P1: no | P2: no",
+   "16": "P1: yes: matrix size; allowing zero entries | P2: yes"
+  },
+  "params": [
+   {
+    "name": "matrix size m x n",
+    "meaning": "number of constraints and variables",
+    "smallest": "1x1",
+    "hidden": false
+   },
+   {
+    "name": "zero entries in A",
+    "meaning": "allowing a 0 coefficient",
+    "smallest": "1x1 with a=0",
+    "hidden": true
+   },
+   {
+    "name": "signs of b and c",
+    "meaning": "signs of right-hand side and costs",
+    "smallest": "1x1",
+    "hidden": true
+   },
+   {
+    "name": "LP form",
+    "meaning": "which primal-dual pair (inequality with x>=0, equality, free)",
+    "smallest": "1x1",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "1x1 with a>0, a<0, a=0",
+   "1x2 / 2x1",
+   "2x2 with nonzero entries"
+  ],
+  "watch_for": [
+   "dismissing 1x1 without trying a=0",
+   "writing the dual in the wrong form",
+   "unboundedness vs infeasibility mixed up"
+  ],
+  "checks": [
+   "min -x s.t. 0x>=1, x>=0: primal infeasible (linprog status 2); dual max y s.t. 0y<=-1, y>=0 infeasible by inspection. 2x2 A=[[1,-1],[-1,1]], b=(1,1), c=(-1,-1): primal infeasible (status 2); dual constraints sum to 0<=-2, infeasible"
+  ],
+  "uncertain": []
+ }
+]

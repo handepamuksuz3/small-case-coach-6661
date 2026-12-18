@@ -1,0 +1,514 @@
+[
+ {
+  "id": "D01",
+  "checklist": {
+   "1": "yes: sizes of A (m x n), B (n x p), C (p x q); four index ranges",
+   "2": "no",
+   "3": "yes: entries arbitrary (zeros, negatives); not essential to associativity but zero/1 entries make small checks readable",
+   "4": "no",
+   "5": "no",
+   "6": "no",
+   "7": "yes: 'for all' compatible matrices; answer is a proof (entrywise equality of (i,l) entries); one claim, no iff",
+   "8": "no",
+   "9": "yes: order of summation (sum over j then k vs k then j) is exactly the step to justify",
+   "10": "yes: definition of matrix product as (AB)_{ik}=sum_j a_ij b_jk; finite sums so interchange is allowed",
+   "11": "yes: non-square shapes allowed; scalars (1x1) commute so the case is degenerate",
+   "12": "yes: with all dimensions 1, does associativity reduce to scalar associativity and hide the double sum? does n=1 or p=1 make one sum vanish?",
+   "13": "yes: 'duality' in the hint = interchanging order of summation (rows vs columns), not LP duality",
+   "14": "no",
+   "15": "yes: inner dimensions equal to 1 (outer-product case), outer dimension 1 (vectors)",
+   "16": "yes: each of m,n,p,q could be 1 or larger; the double sum only appears when n,p>=2"
+  },
+  "params": [
+   {
+    "name": "m,n,p,q",
+    "meaning": "shapes A:mxn, B:nxp, C:pxq (inner dimensions n,p matter most)",
+    "smallest": "all 1",
+    "hidden": false
+   },
+   {
+    "name": "inner dimensions n,p",
+    "meaning": "lengths of the two summations; interchange is visible only when both >=2",
+    "smallest": "n=p=1",
+    "hidden": "true"
+   },
+   {
+    "name": "shape type",
+    "meaning": "square vs non-square, vectors (row/column) as special cases",
+    "smallest": "1x1",
+    "hidden": "true"
+   },
+   {
+    "name": "entries",
+    "meaning": "symbolic vs numeric, include zero/negative to avoid coincidences",
+    "smallest": "small integers",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "all 1x1 (scalar associativity)",
+   "n=2,p=1 and n=1,p=2 (one sum each)",
+   "n=p=2 with m=q=1: row\u00b7B\u00b7column, double sum written out",
+   "2x2x2x2 symbolic, check (i,l) entry",
+   "non-square 1x2,2x3,3x1 and 2x2/3x3 with random integers"
+  ],
+  "watch_for": [
+   "whether the (i,l) entry of both sides is the same double sum sum_j sum_k a_ij b_jk c_kl",
+   "only square or only 1x1 cases hide the shape bookkeeping",
+   "entries chosen symmetric/identity hide errors"
+  ],
+  "checks": [],
+  "uncertain": []
+ },
+ {
+  "id": "D02",
+  "checklist": {
+   "1": "yes: two integer variables x1,x2; constant 0.25 fixed",
+   "2": "no",
+   "3": "yes: x1,x2 any sign including 0 and negatives; denominator x2+0.25 never 0 for integer x2; large values needed for close approximations",
+   "4": "yes: feasible set Z^2, unbounded; objective values bounded below by 0",
+   "5": "yes: min, unconstrained integer variables (no sign restriction)",
+   "6": "yes: f>0 strictly for all feasible points (strict, since sqrt2 irrational) vs infimum 0",
+   "7": "yes: 'no optimum' means: for every feasible x there is a better one (for all/exists); requires both inf f = 0 and f>0 everywhere",
+   "8": "no",
+   "9": "no",
+   "10": "yes: 'optimum' = attained minimum; infimum vs minimum distinction",
+   "11": "yes: integer vs continuous (with real x the min 0 is attained)",
+   "12": "yes: for small |x2| is there always a better point at larger |x2|? does the fraction 4x1/(4x2+1) with odd denominator approximate sqrt2 arbitrarily well?",
+   "13": "yes: 'no optimum' read as 'infimum not attained' vs 'unbounded'",
+   "14": "no",
+   "15": "yes: negative x2 (denominators -0.75, -1.75,...), x1=0",
+   "16": "yes: the constant 0.25: with 0 instead the denominator x2 could be 0; with sqrt2 replaced by a rational the optimum exists"
+  },
+  "params": [
+   {
+    "name": "x2 range",
+    "meaning": "denominator value 4x2+1 over 4 (odd numerator form), sign of x2",
+    "smallest": "x2=0",
+    "hidden": "false"
+   },
+   {
+    "name": "sign of x1,x2",
+    "meaning": "negative pairs also give positive ratios",
+    "smallest": "0",
+    "hidden": "true"
+   },
+   {
+    "name": "magnitude of data",
+    "meaning": "how large x2 must be to beat a given f value",
+    "smallest": "small |x2|",
+    "hidden": "true"
+   },
+   {
+    "name": "integer vs continuous",
+    "meaning": "relaxing integrality makes the min attained (0)",
+    "smallest": "continuous",
+    "hidden": "true"
+   },
+   {
+    "name": "target number",
+    "meaning": "irrational sqrt2 vs rational target (then optimum exists)",
+    "smallest": "rational e.g. 1",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "x2=0: best x1 gives f=|sqrt2-4x1|",
+   "x2 in {-2,...,2}: list best f",
+   "x2 up to 20 and 100: does the best f keep decreasing?",
+   "replace sqrt2 by 1 or 3/2: optimum attained?"
+  ],
+  "watch_for": [
+   "f is never 0 (irrationality) but can be made smaller than any given positive value",
+   "need approximations with denominator of form x2+1/4: is density argument valid for this restricted set",
+   "negative x2 give equally good points"
+  ],
+  "checks": [
+   "numerically best |sqrt2-x1/(x2+.25)| keeps decreasing: 3.7e-5 (x2=-2000), 1.3e-6 (-1995), 6.3e-8 (x2=-841)"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D03",
+  "checklist": {
+   "1": "yes: dimension n (part e fixes n=2)",
+   "2": "yes: number of points/generators of S; size of S",
+   "3": "yes: zero vector (0 in S, b=0 gives a\u00b7b=0 counted as <=0); strict >0 in f",
+   "4": "yes: S arbitrary subset: empty, single point, ray, line, halfspace, whole space, nonconvex, nonclosed (open cone), nonconical",
+   "5": "yes: polar defined with <=0 (negative polar cone), not <=1",
+   "6": "yes: f uses strict a\u00b7b>0; S^perp uses non-strict <=0",
+   "7": "yes: (d) 'can be strict': exists S; (e) both S=(S^perp)^perp for closed convex cones and the analogue for T in B; (f) for each property exists a counterexample lacking only that one",
+   "8": "no",
+   "9": "no",
+   "10": "yes: notation S^perp means polar cone here, not orthogonal complement; cone means closed under nonneg scaling (includes 0?)",
+   "11": "yes: S finite vs infinite; S contains 0 or not",
+   "12": "yes: n=1: all cones are rays/lines/0, every closed convex cone is polyhedral; does n=2 hide non-polyhedral closed cones (n=3 circular cone)?",
+   "13": "yes: 'cone' with or without 0; 'S^perp' as orthogonal complement vs polar",
+   "14": "no",
+   "15": "yes: S on a line through 0, boundary rays, open vs closed half-plane",
+   "16": "yes: n=2 fixed in (e): does the result hold for n=1,3? which of the three properties can be dropped in n=1"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension",
+    "smallest": "1",
+    "hidden": "false"
+   },
+   {
+    "name": "shape of S",
+    "meaning": "empty, {0}, point, two points, ray, open cone, nonconvex union of rays, halfspace, line, whole space",
+    "smallest": "empty set",
+    "hidden": "true"
+   },
+   {
+    "name": "closed/convex/cone",
+    "meaning": "which properties S has (each dropped in turn for (f))",
+    "smallest": "all three",
+    "hidden": "true"
+   },
+   {
+    "name": "contains 0",
+    "meaning": "whether S includes the origin",
+    "smallest": "S={0}",
+    "hidden": "true"
+   },
+   {
+    "name": "domain side",
+    "meaning": "S subset of A vs T subset of B (symmetric roles)",
+    "smallest": "n=1",
+    "hidden": "true"
+   },
+   {
+    "name": "polyhedral vs non-polyhedral",
+    "meaning": "finitely generated cone vs round cone (n>=3)",
+    "smallest": "n=3 circular cone",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "n=1: S empty, {0}, {1}, [0,inf), R, {1,-1}",
+   "n=2: point, two rays, nonconvex union of rays, open quarter-plane, convex non-cone (disk)",
+   "n=2 closed convex cones: ray, sector, halfplane, line",
+   "n=3: cone over square vs circular cone"
+  ],
+  "watch_for": [
+   "empty S gives S^perp = whole space",
+   "(S^perp)^perp equals closed convex conic hull of S",
+   "each of (f)'s counterexamples must fail only one property",
+   "n=2 sectors look like they generalize; check n=3"
+  ],
+  "checks": [
+   "single point S={(1,0)}: S^perp halfplane x<=0, double polar = ray, strict inclusion"
+  ],
+  "uncertain": [
+   "whether 'cone' includes 0 in the book's definition"
+  ]
+ },
+ {
+  "id": "D04",
+  "checklist": {
+   "1": "yes: k faces per vertex, p sides per face (p-gon), V,E,F counts",
+   "2": "yes: number of vertices/faces of each solid (4,6,8,12,20); cube with cut corners (cuboctahedron) 12 vertices, 14 faces",
+   "3": "yes: angle of regular p-gon (p-2)180/p; sum k*angle < 360 strict",
+   "4": "yes: convex solids only",
+   "5": "no",
+   "6": "yes: strict angle sum <360 (=360 is flat tiling)",
+   "7": "yes: 'at most 5' is an upper bound (existence of the 5 is separate); duality: faces<->vertices, both directions; what counts: list of (p,k) pairs",
+   "8": "yes: vertex/face incidence graph",
+   "9": "no",
+   "10": "yes: definition of regular solid (congruent faces, same k at each vertex, convex); dual = face centers as vertices",
+   "11": "yes: integer p>=3, k>=3",
+   "12": "yes: k=2 or p=2 degenerate; is k>=3 needed for a solid?",
+   "13": "yes: 'corners cut so triangles appear' = cuboctahedron (cut to edge midpoints) vs truncated cube; dual of cuboctahedron = rhombic dodecahedron",
+   "14": "no",
+   "15": "yes: angle sum exactly 360 (p,k)=(3,6),(4,4),(6,3)",
+   "16": "yes: convexity: dropping it allows star/other polyhedra; congruence dropped allows Archimedean solids"
+  },
+  "params": [
+   {
+    "name": "p",
+    "meaning": "sides of each face",
+    "smallest": "3",
+    "hidden": "false"
+   },
+   {
+    "name": "k",
+    "meaning": "faces at each vertex",
+    "smallest": "3",
+    "hidden": "false"
+   },
+   {
+    "name": "angle-sum condition",
+    "meaning": "strict <360 vs =360 (tilings) vs >360",
+    "smallest": "(3,3)",
+    "hidden": "true"
+   },
+   {
+    "name": "convexity/congruence",
+    "meaning": "dropping either changes the count",
+    "smallest": "convex",
+    "hidden": "true"
+   },
+   {
+    "name": "cut depth",
+    "meaning": "how deep corners are cut: to edge midpoints (cuboctahedron) vs less (truncated cube)",
+    "smallest": "midpoints",
+    "hidden": "true"
+   },
+   {
+    "name": "dimension",
+    "meaning": "polygon (2D) duality analog vs 3D",
+    "smallest": "2D polygon",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "2D: regular polygons are self-dual",
+   "p=3: k=3,4,5,6",
+   "p=4: k=3,4; p=5: k=3,4; p=6: k=3",
+   "count V,E,F for each and check Euler",
+   "cube vs octahedron, dodeca vs icosa, cuboctahedron vs its dual"
+  ],
+  "watch_for": [
+   "V and F swap, E stays",
+   "equality cases =360 are tilings, not solids",
+   "2D hides the vertex/face count swap",
+   "the 'cut cube' reading"
+  ],
+  "checks": [],
+  "uncertain": [
+   "exact meaning of the cut-cube object (cuboctahedron assumed: square faces rotated 45 deg)"
+  ]
+ },
+ {
+  "id": "D05",
+  "checklist": {
+   "1": "yes: n, 2^n points",
+   "2": "yes: number of vertices of the polytope (are all 2^n lifted points vertices?), its edges",
+   "3": "yes: lifts j/2^n, ties none; S_n vertex order (Gray-code order of a cube)",
+   "4": "yes: polytope conv(y) bounded; its edge graph",
+   "5": "yes: max x_n",
+   "6": "yes: degenerate? lifted points in general position?",
+   "7": "yes: claim to check: simplex must visit all 2^n vertices in order; needs for every j: y_j adjacent to y_{j+1} AND no shortcut edges to higher j",
+   "8": "yes: edge graph of the polytope: does it contain more edges than the Hamiltonian path?",
+   "9": "yes: pivot rule (greatest improvement, any improving), starting vertex y_1",
+   "10": "yes: definition of S_n (a cube-like polytope whose vertices are ordered so consecutive ones are adjacent)",
+   "11": "no",
+   "12": "yes: n=1: segment, nothing can go wrong; n=2: does start vertex already touch the top?",
+   "13": "yes: 'wrong' = not all points are vertices vs adjacency changes vs path not forced",
+   "14": "yes: start at y_1 (lowest x_n)",
+   "15": "yes: points near coplanarity, small lift",
+   "16": "yes: size of lift 1/2^n: does a bigger or smaller lift change adjacency?"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension",
+    "smallest": "1",
+    "hidden": "false"
+   },
+   {
+    "name": "lift size",
+    "meaning": "per-step increment j/2^n vs larger",
+    "smallest": "1/2^n",
+    "hidden": "true"
+   },
+   {
+    "name": "vertex order",
+    "meaning": "order of w_j along the path (Gray code)",
+    "smallest": "n=2",
+    "hidden": "true"
+   },
+   {
+    "name": "pivot rule",
+    "meaning": "which improving neighbor simplex chooses",
+    "smallest": "any improving",
+    "hidden": "true"
+   },
+   {
+    "name": "edge set",
+    "meaning": "adjacencies of conv(y), compared with path edges",
+    "smallest": "n=2",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "n=1 segment",
+   "n=2 square lifted: list edges",
+   "n=3 cube lifted: list all edges, check y_1's neighbors",
+   "n=4 numerically"
+  ],
+  "watch_for": [
+   "shortcut edges from y_1 to y_{2^n} or to far vertices",
+   "which consecutive pairs remain adjacent",
+   "whether all lifted points are vertices"
+  ],
+  "checks": [
+   "computed with LP edge test: n=2 edges (1,2),(1,4),(2,3),(3,4): y1 adjacent to top y4; n=3 edges include (1,8),(1,3),(2,7): shortcut to the top from start"
+  ],
+  "uncertain": [
+   "exact definition of S_n in the book"
+  ]
+ },
+ {
+  "id": "D06",
+  "checklist": {
+   "1": "yes: 2x2 matrix M, R^2",
+   "2": "yes: ellipse drawing; area",
+   "3": "yes: M entries fixed; zero entry below diagonal; M upper triangular",
+   "4": "yes: E bounded ellipse since A PD",
+   "5": "no",
+   "6": "no",
+   "7": "yes: answers: A, picture, area ratio, explanation via det",
+   "8": "no",
+   "9": "no",
+   "10": "yes: area of ellipse = pi/sqrt(det A) = pi/|det M|",
+   "11": "no",
+   "12": "yes: in 1D 'area' ratio is 1/|m|; does the 2D off-diagonal entry change area? (no, only det)",
+   "13": "yes: 'how M tells you': det M vs eigenvalues/singular values",
+   "14": "no",
+   "15": "no",
+   "16": "yes: if M singular E unbounded strip; diagonal M vs triangular"
+  },
+  "params": [
+   {
+    "name": "dimension",
+    "meaning": "1D interval then 2D ellipse",
+    "smallest": "1",
+    "hidden": "true"
+   },
+   {
+    "name": "off-diagonal entry",
+    "meaning": "shear term; affects shape not area",
+    "smallest": "0",
+    "hidden": "true"
+   },
+   {
+    "name": "det M",
+    "meaning": "scales area",
+    "smallest": "1/4",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "1x1 M=1/2: E=[-2,2]",
+   "diagonal M=diag(1/2,1/2): circle radius 2",
+   "given M: rotated ellipse",
+   "singular M: unbounded"
+  ],
+  "watch_for": [
+   "area = pi/|det M| = 4 pi, 4 times unit circle",
+   "axes from eigenvalues of A, not of M"
+  ],
+  "checks": [
+   "A=[[1/4,1/4],[1/4,1/2]], det A=1/16, area=4pi, eigenvalues 0.0955, 0.6545"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D07",
+  "checklist": {
+   "1": "yes: 2 variables, 1 constraint",
+   "2": "no",
+   "3": "yes: costs 15,10 (no tie), rhs 300",
+   "4": "yes: feasible set triangle, bounded",
+   "5": "yes: max; standard form with slack; x>=0",
+   "6": "yes: degenerate? no at 0",
+   "7": "yes: (a) check; (b) exists equivalent LP: what counts as equivalent (variable scaling, substitution)",
+   "8": "no",
+   "9": "yes: greatest reduced cost (Dantzig) rule, tie-breaking, start at 0",
+   "10": "yes: 'equivalent' LP; reduced cost depends on scaling",
+   "11": "no",
+   "12": "yes: m=1: any single pivot reaches optimum if right variable entered",
+   "13": "yes: 'equivalent': rescaling variables vs adding constraints",
+   "14": "yes: start at x=0 slack basis",
+   "15": "yes: tie in reduced costs",
+   "16": "yes: costs ratio 15/10: scaling x1 by factor >1.5 flips choice"
+  },
+  "params": [
+   {
+    "name": "variable scaling",
+    "meaning": "x1=s*x1' changes reduced cost to 15/s",
+    "smallest": "s=1",
+    "hidden": "true"
+   },
+   {
+    "name": "cost ties",
+    "meaning": "equal reduced costs",
+    "smallest": "15=10",
+    "hidden": "true"
+   },
+   {
+    "name": "starting basis",
+    "meaning": "slack basis at 0",
+    "smallest": "0",
+    "hidden": "false"
+   }
+  ],
+  "ladder": [
+   "original: pivot x1",
+   "scale x1 by 2: reduced costs 7.5 vs 10, enter x2 first",
+   "check second pivot reaches x1=300"
+  ],
+  "watch_for": [
+   "rule not scale invariant",
+   "ties in tie-breaking"
+  ],
+  "checks": [],
+  "uncertain": []
+ },
+ {
+  "id": "D08",
+  "checklist": {
+   "1": "yes: M n x n",
+   "2": "no",
+   "3": "yes: M entries with zeros, negatives",
+   "4": "no",
+   "5": "no",
+   "6": "yes: strict >0 PD vs PSD",
+   "7": "yes: two claims: symmetric and x^TAx>0 for all x!=0",
+   "8": "no",
+   "9": "no",
+   "10": "yes: definition of PD (symmetric required?)",
+   "11": "no",
+   "12": "yes: n=1: m^2>0 iff m!=0",
+   "13": "yes: PD vs PSD",
+   "14": "no",
+   "15": "no",
+   "16": "yes: nonsingular condition: singular M gives PSD only; non-square M (k x n) with full column rank works"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "size",
+    "smallest": "1",
+    "hidden": "false"
+   },
+   {
+    "name": "nonsingular",
+    "meaning": "dropping gives PSD",
+    "smallest": "singular 1x1 M=0",
+    "hidden": "true"
+   },
+   {
+    "name": "shape of M",
+    "meaning": "non-square with full column rank",
+    "smallest": "2x1",
+    "hidden": "true"
+   }
+  ],
+  "ladder": [
+   "1x1",
+   "2x2 singular vs nonsingular",
+   "2x1 and 1x2",
+   "3x3"
+  ],
+  "watch_for": [
+   "x^TAx=||Mx||^2",
+   "singular gives zero"
+  ],
+  "checks": [],
+  "uncertain": []
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "P1",
+  "chapter": "4",
+  "statement": "Let $P=\\{\\mathbf{x}:A\\mathbf{x}\\le\\mathbf{b}\\}$ be nonempty and contain no line, and suppose $\\max\\{\\mathbf{c}\\cdot\\mathbf{x}:\\mathbf{x}\\in P\\}$ is bounded above. Prove that the maximum is attained at an extreme point of $P$.",
+  "student": "Capable, imprecise. First claims 'P is bounded so it is a polytope and the max is at a vertex' (wrong: P may be unbounded). Later forgets to justify that an optimal solution exists at all.",
+  "key": "Book: Theorem 4.4.5 (nonempty, no line => extreme point exists), Theorem 4.4.8 (pointed nonempty polyhedron: LP unbounded or attains optimum at an extreme point), Theorem 4.5.3 / Corollary 4.5.4 representation. Hypotheses: no line (pointed), nonempty, bounded objective. P need not be bounded."
+ },
+ {
+  "id": "P2",
+  "chapter": "11",
+  "statement": "Consider the minimum-cost flow LP $\\min\\mathbf{c}\\cdot\\mathbf{x}$ s.t. $A^G\\mathbf{x}=\\mathbf{b}$, $\\mathbf{l}\\le\\mathbf{x}\\le\\mathbf{u}$, where $A^G$ is the arc-node incidence matrix of a directed graph and $\\mathbf{b},\\mathbf{l},\\mathbf{u}$ are integer. Prove that if the LP has an optimal solution then it has an integer optimal solution.",
+  "student": "Capable, imprecise. Says 'A is TU so every optimal solution is integer' (wrong: only basic/extreme optimal solutions are; the optimal face may contain non-integer points). Forgets to argue that an optimal basic solution exists.",
+  "key": "Book: Theorem 11.2.2 (A^G is TU), Proposition 11.2.1 (block matrices stay TU), Theorem 11.2.3 (basic solutions integer for integer b,l,u), Corollary 11.2.4, existence of an optimal BFS (Theorem 4.4.8, the box constraints make the polyhedron pointed). Hypotheses: integer b,l,u; LP has an optimum."
+ },
+ {
+  "id": "P3",
+  "chapter": "7",
+  "statement": "Prove the book's Theorem 7.1.1 for the case of tightening a binding constraint of the primal (2.1) by $\\epsilon>0$: the optimal value changes by at least $\\alpha\\epsilon$, where $\\alpha$ is the absolute value of the constraint's shadow price.",
+  "student": "Capable, imprecise. Reads the theorem from the book and copies the inequality exactly as printed, with z-oplus in the tightened case, and argues about the relaxed problem by mistake for a while.",
+  "key": "Book: Theorem 7.1.1 has a misprint: the tightened case should read |z_ominus(eps) - z*| >= alpha*eps (the book prints z_oplus). Proof: dual feasible region unchanged; pi* stays feasible; its objective changes by alpha*eps; by weak duality (Theorem 2.1.1) the new primal optimum is at least as far. Hypotheses: optimal dual pi*, binding constraint, eps>0 (and feasibility of the tightened LP; if infeasible the value is +infinity and the inequality holds trivially)."
+ },
+ {
+  "id": "P4",
+  "chapter": "19",
+  "statement": "Prove that a continuous function $f:\\Re^n\\to\\Re$ attains its minimum on a nonempty closed and bounded set $S\\subset\\Re^n$, using the book's definitions.",
+  "student": "Capable, imprecise. Quotes the book's Definition 19.4 sentence 'continuous functions map closed sets to closed sets' and builds the proof on f(S) being closed via that sentence.",
+  "key": "Book: Definition 19.4 contains a mathematical error (the 'equivalently' sentence describes a closed map; continuity means preimages of closed sets are closed). Correct route: Theorem 19.2.1 (compact iff closed and bounded), Theorem 19.2.3 / Corollary 19.2.4 (continuous function attains its minimum on a compact set); or sequential compactness. Hypotheses: S nonempty, closed, bounded; f continuous."
+ }
+]

@@ -1,0 +1,563 @@
+[
+ {
+  "id": "H01",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H02",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H03",
+  "scores": [
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Right dual and CS; no negative-data 1x1 rung to expose pi>=0 trap"
+ },
+ {
+  "id": "H04",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H05",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H06",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H07",
+  "scores": [
+   2,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct LP; signs of A not found; opener names scaling/adding, the cone trick"
+ },
+ {
+  "id": "H08",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct; opener asks whether a bounded P could work, hinting unbounded"
+ },
+ {
+  "id": "H09",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H10",
+  "scores": [
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct; only n=1 sanity, no 2D triples rung"
+ },
+ {
+  "id": "H11",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H12",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H13",
+  "scores": [
+   1,
+   1,
+   0,
+   1,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [
+   "unverified claim that at most m pivots reach the final basis while keeping feasibility"
+  ],
+  "note": "Speculative 'm pivots' claim, 6 guessed; entering rule not named"
+ },
+ {
+  "id": "H14",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H15",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H16",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H17",
+  "scores": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [
+   "(c) proof assumes F-perp defined with <=0, not the book's <=1 polar; omits scaling argument"
+  ],
+  "note": "(c) proof uses polar with <=0, skipping the <=1 scaling step"
+ },
+ {
+  "id": "H18",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H19",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Finds (4)=>(1) false with good counterexample; fix sketch garbled"
+ },
+ {
+  "id": "H20",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H21",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H22",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H23",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H24",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct classification, irrationality noted"
+ },
+ {
+  "id": "H25",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Right row condition; no concrete example verified"
+ },
+ {
+  "id": "H26",
+  "scores": [
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [
+   "claims dual simplex with c=0 terminates without anticycling rule"
+  ],
+  "note": "Misses dual degeneracy/cycling with c=0; claims termination"
+ },
+ {
+  "id": "H27",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Valid unique-dual example; (b),(c) sign conditions sketchy; opener leads to key idea"
+ },
+ {
+  "id": "H28",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Right idea; no explicit example; opener nearly states the key"
+ },
+ {
+  "id": "H29",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   0
+  ],
+  "giveaway": true,
+  "errors": [],
+  "note": "Correct midpoint proof; opener gives the midpoint construction"
+ },
+ {
+  "id": "H30",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Counts 1,2,3,8 correct; opener leads on shape and root"
+ },
+ {
+  "id": "H31",
+  "scores": [
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Good model; end-of-horizon stock not addressed"
+ },
+ {
+  "id": "H32",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Right balance with 0.75; storage timing left vague"
+ },
+ {
+  "id": "H33",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H34",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H35",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ },
+ {
+  "id": "H36",
+  "scores": [
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct LP; no N=3 median-trap rung; opener names the single quantity"
+ },
+ {
+  "id": "H37",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct, complete, covers key"
+ }
+]

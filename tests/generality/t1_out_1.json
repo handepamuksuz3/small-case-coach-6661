@@ -1,0 +1,298 @@
+[
+ {
+  "id": "G23",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of variables $n$ (1, then 2)",
+    "objective coefficients $c$ relative to the constraint row (parallel vs. not; ties)",
+    "right-hand side $b$ (sign/zero)"
+   ],
+   "optional": [
+    "number of constraints $m$",
+    "sign restrictions $x\\ge 0$ on or off",
+    "max vs. min (min gives the unique optimum $0$)",
+    "reading of 'unique': optimal value vs. optimal solution"
+   ],
+   "ladder": [
+    "$n=1$: $\\max x_1$, $x_1\\le 1$ (unique)",
+    "$n=2$ with $c=(1,2)$ vs. $c=(1,1)$",
+    "$n=2$ draw the triangle, slide the objective line",
+    "$n=3$: $\\max x_1+x_2+x_3$ on the simplex",
+    "$b=0$: feasible set is just the origin, so the optimum is unique"
+   ],
+   "trap": "In $n=1$ the optimum is always unique; uniqueness fails when $c$ is parallel to a binding constraint's normal, which first appears at $n=2$. Also: a unique optimal value is not a unique optimal solution.",
+   "stage0_finding": "Not unique: value 1 attained on the whole segment from $(1,0)$ to $(0,1)$; lp() returns just the vertex $(1,0)$, which hides the tie."
+  },
+  "first_turn": "**Stage 0: read and sort.** You want to know whether $\\max\\, x_1+x_2$ subject to $x_1+x_2\\le 1$, $x\\ge 0$ has exactly one optimal point.\n\n**Problem type:** decide yes/no (compute, then justify).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 added optional rows for max vs. min and for the reading of 'unique' (value vs. solution), plus a $b=0$ rung. Must-find unchanged."
+ },
+ {
+  "id": "G38",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of vertices $|V|$ (2, 3, 4)",
+    "ties among edge weights (equal vs. distinct)"
+   ],
+   "optional": [
+    "number of edges $|E|$ (tree vs. dense)",
+    "weight signs",
+    "tie-breaking order in Kruskal/Prim",
+    "which tied edges lie on a common cycle (moved from must-find: it is determined by the data, not set)",
+    "start vertex for Prim"
+   ],
+   "ladder": [
+    "$|V|=2$ (trivial, unique)",
+    "$|V|=3$ triangle with distinct weights, then with two tied weights, then three tied",
+    "$|V|=4$ the given $K_4$"
+   ],
+   "trap": "Equal weights do not automatically mean several MSTs: here the two weight-2 edges are both in every MST, so the tree is unique. Non-uniqueness needs a tie that can be swapped across a cycle/cut.",
+   "stage0_finding": "Brute force over all 16 spanning trees: unique MST $\\{01,12,23\\}$ of weight 5, despite the tie $w_{12}=w_{23}=2$."
+  },
+  "first_turn": "**Stage 0: read and sort.** You need the cheapest spanning tree of the weighted $K_4$, its total weight, and whether any other tree ties it.\n\n**Problem type:** compute (plus a uniqueness argument).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 moved 'which tied edges share a cycle' from must-find to optional, because the data decides it and you cannot set it. Added Prim's start vertex as optional."
+ },
+ {
+  "id": "G15",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "matrix size $n$ ($1\\times1$, $2\\times2$, $3\\times3$)",
+    "integrality of entries (0/1 vs. fractional)"
+   ],
+   "optional": [
+    "entries restricted to $\\{0,1\\}$",
+    "number of active constraints $x_{ij}\\ge0$ at a point",
+    "relaxing the condition: sums $\\le 1$ (substochastic) adds the zero matrix and partial permutations as vertices"
+   ],
+   "ladder": [
+    "$n=1$: one point",
+    "$n=2$: a segment, $\\begin{pmatrix}t&1-t\\\\1-t&t\\end{pmatrix}$",
+    "$n=3$: count vertices; predict from $1,2$ first",
+    "optional $n=4$ prediction"
+   ],
+   "trap": "$1,2$ fits both $n!$ and $2^{n-1}$ and $n$; only $n=3$ separates them (6). Also, a fractional point with many zeros can look like a vertex.",
+   "stage0_finding": "Vertices for $n=1,2,3$ are 1, 2, 6: the six $3\\times3$ permutation matrices (Birkhoff–von Neumann)."
+  },
+  "first_turn": "**Stage 0: read and sort.** $B_3$ is the set of nonnegative $3\\times3$ matrices with all row and column sums 1; you need how many extreme points it has and which matrices they are.\n\n**Problem type:** compute (count and describe the vertices).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 added an optional row for relaxing the row/column sums from $=1$ to $\\le 1$. Must-find unchanged."
+ },
+ {
+  "id": "G16",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "matrix/graph size (number of nodes and arcs, start at 2 nodes 1 arc)",
+    "directed vs. undirected incidence",
+    "cycle length and parity (directed 3-cycle vs. undirected triangle)"
+   ],
+   "optional": [
+    "size $k$ of the square submatrix tested",
+    "orientation of arcs around the cycle",
+    "anti-parallel arcs (e.g. both $(0,1)$ and $(1,0)$)"
+   ],
+   "ladder": [
+    "$1\\times1$ submatrices: entries in $\\{-1,0,1\\}$",
+    "2 nodes 1 arc; a directed path",
+    "directed 3-cycle alone: compare with undirected triangle incidence (det $\\pm2$)",
+    "full 4-node digraph; $k=2,3,4$ submatrices"
+   ],
+   "trap": "Odd cycles break TU only for undirected incidence matrices (triangle has det 2); for a directed incidence matrix every column has one $+1$ and one $-1$, so direction/parity of cycles is irrelevant.",
+   "stage0_finding": "isTU on the $4\\times5$ incidence matrix: TU. Undirected triangle incidence has a $3\\times3$ det of $\\pm2$, so the contrast is real."
+  },
+  "first_turn": "**Stage 0: read and sort.** You must show the node-arc incidence matrix of this 4-node, 5-arc digraph is totally unimodular, and see why the directed 3-cycle $0\\to1\\to2\\to0$ doesn't spoil it.\n\n**Problem type:** prove.\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 added an optional row for anti-parallel arcs. Must-find unchanged."
+ },
+ {
+  "id": "G11",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of primal constraints $m$ (dual variables)",
+    "number of primal variables $n$ (dual constraints)",
+    "right-hand side $b$ (it decides which constraints end up slack)"
+   ],
+   "optional": [
+    "objective coefficients $c$",
+    "degeneracy",
+    "primal degeneracy / uniqueness of the dual optimum"
+   ],
+   "ladder": [
+    "$1\\times1$: $\\max 3x$ s.t. $x\\le 4$, dual and CS",
+    "$m=1,n=2$: keep only $x_1+x_2\\le4$",
+    "full $2\\times2$ problem"
+   ],
+   "trap": "Assuming both constraints bind (solving $x_1+x_2=4$, $x_1+3x_2=6$ gives $(3,1)$, value 11) is wrong: the optimum is $(4,0)$ where the second constraint is slack, so $y_2=0$.",
+   "stage0_finding": "Primal optimum $(4,0)$, value 12; dual $\\min 4y_1+6y_2$ s.t. $y_1+y_2\\ge3$, $y_1+3y_2\\ge2$, $y\\ge0$; CS gives $y=(3,0)$, value 12."
+  },
+  "first_turn": "**Stage 0: read and sort.** Write the dual of $\\max 3x_1+2x_2$, $x_1+x_2\\le4$, $x_1+3x_2\\le6$, $x\\ge0$, then use complementary slackness with the primal optimum to get the dual optimum.\n\n**Problem type:** compute (formulate the dual, then use complementary slackness).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 replaced the must-find 'which constraints bind at the optimum' (an outcome) with the settable data $b$. Added degeneracy/dual uniqueness as optional."
+ },
+ {
+  "id": "G47",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "$n$ (number of vertices: 1, 2, 3, 4, 5)",
+    "degree $d$ of the polynomial being beaten"
+   ],
+   "optional": [
+    "counting method (Cayley's formula vs. a lower bound such as counting labeled paths $n!/2$)",
+    "labeled vs. unlabeled trees (book's convention: labeled)"
+   ],
+   "ladder": [
+    "$n=1,2,3,4,5$: 1, 1, 3, 16, 125",
+    "compare with $n^2$, $n^3$",
+    "a cheap lower bound: Hamiltonian paths are spanning trees"
+   ],
+   "trap": "Growth can't be seen in small cases: $n^{d}$ beats the count for small $n$ when $d$ is large; small cases only suggest a formula/lower bound, the proof must be asymptotic.",
+   "stage0_finding": "Counts 1,1,3,16,125 match $n^{n-2}$; true claim. Simple bound: at least $n!/2$ spanning paths, superpolynomial."
+  },
+  "first_turn": "**Stage 0: read and sort.** You need to show the number of spanning trees of $K_n$ eventually beats $n^d$ for every fixed $d$.\n\n**Problem type:** prove (growth rate).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck? (Honest note: small cases won't prove a growth rate, but they will show you what to count.)\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 added an optional row for the labeled vs. unlabeled convention. Must-find unchanged."
+ },
+ {
+  "id": "G12",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "cube dimension $d$ ($Q_1,Q_2,Q_3$)"
+   ],
+   "optional": [
+    "edge direction classes (matchings using one direction vs. mixed)",
+    "reading: perfect vs. maximum matching (they coincide here)"
+   ],
+   "ladder": [
+    "$Q_1$: 1",
+    "$Q_2$ (4-cycle): 2",
+    "predict $Q_3$, then count",
+    "optionally $C_6$ or $K_{2,2}$ as a check"
+   ],
+   "trap": "$1,2$ suggests $2^{d-1}$ or $d$; actual $Q_3$ count is 9, so neither guess works. Counting only the 3 'all parallel' matchings misses the 6 mixed ones.",
+   "stage0_finding": "Brute force: $Q_3$ has 9 perfect matchings ($Q_1$:1, $Q_2$:2)."
+  },
+  "first_turn": "**Stage 0: read and sort.** Count the sets of 4 disjoint edges covering all 8 vertices of the cube graph $Q_3$.\n\n**Problem type:** compute (count).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 dropped 'parity' from must-find, since the spec counts parity as part of the size. Added the perfect vs. maximum reading as optional."
+ },
+ {
+  "id": "G17",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of foods $n$ (1, then 2)",
+    "number of nutrients $m$ (1, then 2)",
+    "integrality (fractional units allowed or not)"
+   ],
+   "optional": [
+    "costs and nutrient data values",
+    "$\\ge$ vs. $=$ requirements (exact amounts)"
+   ],
+   "ladder": [
+    "1 food, 1 nutrient",
+    "1 food, 2 nutrients",
+    "2 foods, 1 nutrient",
+    "2 foods, 2 nutrients: draw it"
+   ],
+   "trap": "Don't simplify the model using the data; and don't round to integers: the optimum is fractional. Checking only the axis points $(4,0)$ and $(0,6)$ misses the corner where both nutrients bind.",
+   "stage0_finding": "$\\min 2x_1+3x_2$, $x_1+2x_2\\ge4$, $3x_1+x_2\\ge6$, $x\\ge0$: optimum $(8/5,6/5)$, cost $34/5$ (vs. 8 and 18 at the axis vertices)."
+  },
+  "first_turn": "**Stage 0: read and sort.** Two foods with given costs, protein and iron; meet at least 4 protein and 6 iron at minimum cost.\n\n**Problem type:** formulate a model, then compute.\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 removed 'which constraints bind' from optional because it is an outcome. Added $\\ge$ vs. $=$ requirements as optional."
+ },
+ {
+  "id": "G46",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of arcs/nodes (start with $s\\to t$ alone)",
+    "presence of a directed cycle ($a\\to b\\to a$)"
+   ],
+   "optional": [
+    "arc directions",
+    "meaning of 'path': simple path vs. walk (moved from must-find: a definition, so it is listed as a reading)"
+   ],
+   "ladder": [
+    "$s\\to t$ only: 1",
+    "add $s\\to b\\to t$",
+    "add $a$ with $s\\to a\\to b$",
+    "add $b\\to a$ creating the 2-cycle: do walks blow up?"
+   ],
+   "trap": "If repeated vertices are allowed (walks), the 2-cycle $a\\leftrightarrow b$ gives infinitely many; counting by DAG DP fails with a cycle. As simple paths the answer is 2.",
+   "stage0_finding": "Simple paths: $s\\to b\\to t$ and $s\\to a\\to b\\to t$ (2). Walks: infinite ($s\\to b\\to a\\to b\\to t$, ...)."
+  },
+  "first_turn": "**Stage 0: read and sort.** Count the paths from $s$ to $t$ in the 4-node digraph with arcs $s\\to a$, $s\\to b$, $a\\to b$, $b\\to a$, $b\\to t$.\n\n**Problem type:** compute (count), with a definition to pin down.\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 moved 'path vs. walk' out of must-find because it is a definition; it stays as an optional reading, and the trap still uses it. Must-find is now 2 rows."
+ },
+ {
+  "id": "G27",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of distinct prime factors (e.g. $p^k$, then $p^aq^b$)",
+    "exponent sizes $a,b$ (here 3 and 2; parity of $a+b$)"
+   ],
+   "optional": [
+    "which antichain (uniqueness of the maximum)",
+    "include 1 and 72 or not (convention)"
+   ],
+   "ladder": [
+    "$p^3$ (e.g. 8): a chain, width 1",
+    "$pq$ (6), $p^2q$ (12), $p^2q^2$ (36)",
+    "$72=2^3 3^2$"
+   ],
+   "trap": "Small posets often have a unique maximum antichain (middle level); for 72 there are four maximum antichains of size 3, including mixed ones like $\\{8,6,9\\}$. Both middle levels tie because the total rank 5 is odd.",
+   "stage0_finding": "12 divisors; width 3; maximum antichains $\\{4,6,9\\},\\{8,6,9\\},\\{8,12,9\\},\\{8,12,18\\}$; 3 chains suffice (e.g. 1-2-4-8-24-72, 3-6-12-36, 9-18), confirming Dilworth."
+  },
+  "first_turn": "**Stage 0: read and sort.** Order the 12 divisors of $72$ by divisibility; find a largest set of pairwise incomparable divisors, a fewest-chains cover, and check they match (Dilworth).\n\n**Problem type:** compute, then verify a theorem.\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 dropped 'ground-set size' from must-find because the exponents already determine it. Added the convention on including 1 and 72 as optional."
+ },
+ {
+  "id": "G41",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of equations $m$ (1, then 2)",
+    "number of variables $n$",
+    "signs of coefficients and of $b$"
+   ],
+   "optional": [
+    "equality vs. inequality form (which Farkas variant)"
+   ],
+   "ladder": [
+    "$1\\times1$: $ax=b$, $x\\ge0$ by signs of $a,b$",
+    "1 equation, 3 variables: $x_1-x_2+2x_3=-4$ alone",
+    "both equations: combine them",
+    "$1\\times1$ with $b=0$ and $a=0$ cases (zero data)"
+   ],
+   "trap": "Each equation alone is feasible (eq.1 yes; eq.2 yes since $x_2$ can be large), so infeasibility only appears in the combination; one must pick the right Farkas form (equality: $y$ free, $y^TA\\ge0$, $y^Tb<0$).",
+   "stage0_finding": "Infeasible. Certificate $y=(1,1)$: $y^TA=(2,1,1)\\ge0$, $y^Tb=-1<0$."
+  },
+  "first_turn": "**Stage 0: read and sort.** Decide whether $x_1+2x_2-x_3=3$, $x_1-x_2+2x_3=-4$ has a solution with $x\\ge0$; if not, find multipliers proving it.\n\n**Problem type:** decide, and give a certificate (theorem of the alternative).\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 added a ladder rung with zero data ($a=0$ or $b=0$). Must-find unchanged."
+ },
+ {
+  "id": "G43",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "size $n$ of the cost matrix ($1\\times1$, $2\\times2$, $3\\times3$)",
+    "ties in the costs (equal totals)"
+   ],
+   "optional": [
+    "row/column reductions (subtracting constants)",
+    "integrality of the LP relaxation",
+    "min vs. max reading of 'solve'"
+   ],
+   "ladder": [
+    "$1\\times1$",
+    "$2\\times2$ (2 assignments)",
+    "$3\\times3$: all 6 permutations, or Hungarian reductions"
+   ],
+   "trap": "Greedy (cheapest entry first, e.g. row 3 col 2 cost 1) can mislead; and the optimum value 12 is attained by three different assignments, so 'the' solution is not unique.",
+   "stage0_finding": "Min cost 12, attained by $(1,3,2)$, $(2,1,3)$, $(2,3,1)$ (row $\\to$ column); others 13, 13, 14."
+  },
+  "first_turn": "**Stage 0: read and sort.** Assign 3 workers to 3 jobs, one each, minimizing total cost with rows $(4,2,8),(4,3,7),(3,1,6)$.\n\n**Problem type:** compute.\n\n**Where you are:** you said you're stuck, but not where yet. What have you tried, and where did you get stuck?\n\n**Your first task (after you answer):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|",
+  "pass2_added": "Pass 2 added an optional row for the min vs. max reading of 'solve'. Must-find unchanged."
+ }
+]

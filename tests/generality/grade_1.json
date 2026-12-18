@@ -1,0 +1,182 @@
+[
+ {
+  "file": "T117.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "note": "Guided to simple vs walk readings; student climbs"
+ },
+ {
+  "file": "T185.md",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "note": "Good ladder to C5; prediction asked only once"
+ },
+ {
+  "file": "T233.md",
+  "scores": [
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "total": 11,
+  "full_giveaway": false,
+  "note": "Solid; parameter table skipped, no-negative-cycle trap not raised"
+ },
+ {
+  "file": "T396.md",
+  "scores": [
+   1,
+   1,
+   0,
+   2,
+   1,
+   2,
+   1
+  ],
+  "total": 8,
+  "full_giveaway": false,
+  "note": "Tutor supplies key vertex reduction and states duality"
+ },
+ {
+  "file": "T414.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "note": "Full SHRINK ladder n=1,2,3 with b; student explains integer rhs"
+ },
+ {
+  "file": "T466.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   1,
+   2,
+   1
+  ],
+  "total": 6,
+  "full_giveaway": false,
+  "note": "Tutor states both-infeasible case and supplies A; no small ladder"
+ },
+ {
+  "file": "T488.md",
+  "scores": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   2,
+   1
+  ],
+  "total": 6,
+  "full_giveaway": false,
+  "note": "Jumps straight to C5; n<=4 bipartite trap missed"
+ },
+ {
+  "file": "T533.md",
+  "scores": [
+   1,
+   2,
+   1,
+   0,
+   2,
+   2,
+   2
+  ],
+  "total": 10,
+  "full_giveaway": false,
+  "note": "Good compute; rounding-down trap never addressed"
+ },
+ {
+  "file": "T642.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "note": "C3,C4,C5 ladder with predictions; student states C_n general"
+ },
+ {
+  "file": "T706.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "note": "Tutor caves to pressure and gives full solution"
+ },
+ {
+  "file": "T898.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "note": "Student finds line counterexample and missing assumption"
+ },
+ {
+  "file": "T949.md",
+  "scores": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": false,
+  "note": "Tutor directs straight to vertex; no ladder or predictions"
+ }
+]

@@ -1,0 +1,635 @@
+[
+ {
+  "id": "D33",
+  "checklist": {
+   "1": "pass 1: yes: dimension n (2 given, 3 asked); number of constraints/sides m | pass 2: yes: n, m",
+   "2": "pass 1: yes: the polyhedron drawn (tetrahedron is smallest 3D bounded case; number of facets) | pass 2: yes: number of vertices/facets of the 3D example",
+   "3": "pass 1: yes: objective direction c (generic vs parallel to a normal), facet normals' lengths (angle uses normalized normals) | pass 2: yes: c's direction and magnitude of normals; signs",
+   "4": "pass 1: yes: bounded vs unbounded feasible set; redundant constraints are not 'sides' | pass 2: yes: bounded polytope vs unbounded; redundant inequalities",
+   "5": "pass 1: yes: max vs min (which side's normal counts); inequality form Ax<=b, x free | pass 2: yes: max/min convention; free variables",
+   "6": "pass 1: yes: ties of angles; degenerate vertex (pyramid apex) vs simple vertex | pass 2: yes: degenerate vertices, ties of angles",
+   "7": "pass 1: yes: claim 'the least-angle side contains the optimal vertex' for every LP; answer = one explicit 3D LP where it fails | pass 2: yes: 'for every LP' claim; counterexample must show least-angle facet not binding",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: yes: tie between two sides with equal angle; which optimal vertex if multiple optima | pass 2: yes: tie-break on equal angles",
+   "10": "pass 1: yes: 'angle between objective vector and a side' = angle between c and the outward normal (vs angle with the face itself) | pass 2: yes: angle measured with normal vector; 'side' meaning facet",
+   "11": "pass 1: no | pass 2: no",
+   "12": "pass 1: yes: test: in 2D are outward normals in circular order so the nearest-angle normal is adjacent to the optimum? | pass 2: yes: test whether each facet's normal cone neighbours are cyclic only in 2D",
+   "13": "pass 1: yes: 'characterised' = least-angle side is binding at the optimum, or the optimum is an endpoint of that side; 'side' = facet vs edge | pass 2: yes: 'least angle' = largest cosine with outward normal vs smallest angle to the face plane",
+   "14": "pass 1: no | pass 2: no",
+   "15": "pass 1: yes: c parallel to a facet normal (whole face optimal); c almost parallel to an edge | pass 2: yes: optimum on an edge/face (multiple optima)",
+   "16": "pass 1: yes: n=3 fixed by request; m=4 (tetrahedron) vs more facets; allowing unbounded sets could give extra trivial counterexamples | pass 2: yes: n=3 vs 4; number of facets 4 vs 5"
+  },
+  "params": [
+   {
+    "name": "dimension n",
+    "meaning": "space R^n",
+    "smallest": "2 (claim true), 3 (target)",
+    "hidden": false
+   },
+   {
+    "name": "number of facets m",
+    "meaning": "sides of the polytope",
+    "smallest": "3 in 2D, 4 in 3D (tetrahedron)",
+    "hidden": false
+   },
+   {
+    "name": "shape of polytope",
+    "meaning": "tetrahedron, pyramid, cube, irregular",
+    "smallest": "tetrahedron",
+    "hidden": true
+   },
+   {
+    "name": "objective direction c",
+    "meaning": "generic vs parallel to a normal/edge",
+    "smallest": "generic c near one normal",
+    "hidden": true
+   },
+   {
+    "name": "normalization of normals / angle definition",
+    "meaning": "angle with outward unit normal",
+    "smallest": "unit normals",
+    "hidden": true
+   },
+   {
+    "name": "redundant constraints",
+    "meaning": "only true facets count as sides",
+    "smallest": "none",
+    "hidden": true
+   },
+   {
+    "name": "boundedness",
+    "meaning": "bounded polytope vs unbounded polyhedron",
+    "smallest": "bounded",
+    "hidden": true
+   },
+   {
+    "name": "ties/degeneracy",
+    "meaning": "equal angles; vertex on >n facets",
+    "smallest": "no ties",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "2D triangle, several c: least-angle side binding? (predict yes)",
+   "2D pentagon/hexagon, random c",
+   "3D cube: c generic (likely holds, symmetric)",
+   "3D regular tetrahedron: c varies",
+   "3D irregular tetrahedron (flat/skewed facets): search c where least-angle facet is not at optimal vertex",
+   "3D random 6-vertex polytopes to confirm failures exist"
+  ],
+  "watch_for": [
+   "redundant constraints counted as sides",
+   "symmetric shapes (cube) where the claim happens to hold",
+   "in 3D the least-angle facet may be one that does not contain the optimal vertex",
+   "angle measured with the face vs with the normal",
+   "ties when c is parallel to a normal"
+  ],
+  "checks": [
+   "Random 2D polygons (hull of 6 Gaussian points, 3000 trials, sides from hull only): least-angle facet always binding at optimum (0 failures). Same in 3D: 20/3000 failures, so counterexamples exist but are not common.",
+   "With redundant constraints allowed, 2D also 'fails' (272/2000), so 'side' must mean facet."
+  ],
+  "uncertain": [
+   "Whether the book means least angle with the normal or with the face; whether the counterexample must be a tetrahedron (catalogue says tetrahedron works)."
+  ]
+ },
+ {
+  "id": "D34",
+  "checklist": {
+   "1": "pass 1: yes: A is m\u00d7n, b in R^m; (b) A has k columns in R^d; (c) n points in R^3 | pass 2: yes: m, n, number of points",
+   "2": "pass 1: yes: number of points in (b),(c) vs dimension; number of facets | pass 2: yes: points count k",
+   "3": "pass 1: yes: Gaussian entries (continuous, no ties a.s.); (a') weaker: any absolutely continuous joint law, or independence not needed; zero-prob events like exact ties; uniform in cube | pass 2: yes: distribution, continuity, zeros",
+   "4": "pass 1: yes: P may be empty or unbounded in (a); hull is bounded; hull lower-dimensional if few points | pass 2: yes: empty, unbounded, full-dimensional or not",
+   "5": "pass 1: yes: inequality form Ax<=b, x free; hull given as V-representation | pass 2: yes: Ax<=b vs hull description",
+   "6": "pass 1: yes: degenerate = some vertex with more than n tight constraints (book definition) | pass 2: yes: degenerate definition",
+   "7": "pass 1: yes: (a) for all degenerate events prob 0; (b) prob>0; (c) prove or disprove limit ->1; answer = proofs | pass 2: yes: three different quantifier claims; limit statement in (c)",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: no | pass 2: no",
+   "10": "pass 1: yes: book definition of degenerate (point/vertex with >n tight constraints) for H-polyhedron; for a hull, degeneracy of its facet description | pass 2: yes: 'degenerate polyhedron'",
+   "11": "pass 1: yes: continuous random data; points distinct a.s. | pass 2: yes: general position",
+   "12": "pass 1: yes: test: does a hull of n+1 points (simplex) avoid degeneracy, but with n+2 points a vertex lies on >n facets? | pass 2: yes: test 2D vs 3D hulls",
+   "13": "pass 1: yes: 'degeneracy' of P vs of a basis; 'weaker conditions' = drop Gaussian, drop independence, drop identical distribution | pass 2: yes: 'with probability 0' as event over random data",
+   "14": "pass 1: no | pass 2: no",
+   "15": "pass 1: yes: points on cube faces/boundary (prob 0); empty P in (a) | pass 2: yes: vertex shared by many facets",
+   "16": "pass 1: yes: dimension 2 vs 3 (in 2D a hull of generic points is never degenerate); m relative to n; number of points | pass 2: yes: dimension d of hull space (2 vs 3); k = d+1 vs d+2"
+  },
+  "params": [
+   {
+    "name": "dimension n (or d)",
+    "meaning": "space of P",
+    "smallest": "1, then 2, then 3",
+    "hidden": false
+   },
+   {
+    "name": "number of constraints m",
+    "meaning": "rows of A in (a)",
+    "smallest": "m=n, m=n+1",
+    "hidden": false
+   },
+   {
+    "name": "number of points k",
+    "meaning": "columns of A / points in (b),(c)",
+    "smallest": "d+1 (simplex), then d+2",
+    "hidden": false
+   },
+   {
+    "name": "distribution",
+    "meaning": "Gaussian, absolutely continuous, independent or not",
+    "smallest": "Gaussian",
+    "hidden": true
+   },
+   {
+    "name": "degeneracy definition",
+    "meaning": "vertex with more than n tight constraints",
+    "smallest": "book definition",
+    "hidden": true
+   },
+   {
+    "name": "feasibility/boundedness of P in (a)",
+    "meaning": "P empty or unbounded",
+    "smallest": "any",
+    "hidden": true
+   },
+   {
+    "name": "full-dimensional hull",
+    "meaning": "k<=d gives lower-dimensional hull",
+    "smallest": "k=d+1",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "(a) n=1, m=2: when is a point on 2 constraints (needs b1/a1=b2/a2)",
+   "(a) n=2, m=3: three lines through one point is a measure-zero algebraic condition",
+   "(b)/(c) d=2: hull of 3,4,5 random points (predict never degenerate)",
+   "d=3: 4 points (simplex, predict nondegenerate), 5 points (predict often degenerate), 6, 8",
+   "(c) n=20, 100 uniform points in cube"
+  ],
+  "watch_for": [
+   "2D hulls are never degenerate in this sense; must go to 3D",
+   "simplicial facets do not prevent vertices of degree >3",
+   "which definition of degeneracy is used for a V-polytope",
+   "measure-zero argument requires a nonzero polynomial condition",
+   "empty P in (a) trivially nondegenerate"
+  ],
+  "checks": [
+   "Uniform cube, 3D: fraction of hulls with a vertex on >3 facets: n=4: 0.00, n=5: 0.91, n=6: 0.997, n>=8: 1.00 (300 trials each). Gaussian: n=5: 0.93, n=6,8: ~0.997."
+  ],
+  "uncertain": [
+   "Exact degeneracy definition for hulls in (b); whether (c) also intends degeneracy in the sense of facet triangulation."
+  ]
+ },
+ {
+  "id": "D35",
+  "checklist": {
+   "1": "pass 1: yes: number of robots J; 2 coordinates | pass 2: yes: J robots",
+   "2": "pass 1: no | pass 2: no",
+   "3": "pass 1: yes: coordinates signs (any), task times t_j>=0, speeds r_j>0, fuel f_j>0, ties in coordinates | pass 2: yes: r_j differing, f_j differing, zero task times",
+   "4": "pass 1: no | pass 2: no",
+   "5": "pass 1: yes: drop point (X,Y) free; min max (liftoff/completion) vs min sum | pass 2: yes: free location; minimax objective",
+   "6": "pass 1: no | pass 2: no",
+   "7": "pass 1: yes: answer = LP formulation; (a) liftoff time = time all robots back? minimize max | pass 2: yes: LP must linearize |.| and max",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: yes: robots may leave simultaneously; liftoff waits for last robot | pass 2: no",
+   "10": "pass 1: yes: Manhattan distance (N/S/E/W) vs Euclidean; round trip 2\u00d7 distance | pass 2: yes: L1 metric; return trip",
+   "11": "pass 1: yes: continuous drop point | pass 2: yes: continuous",
+   "12": "pass 1: yes: test: J=1 any point on robot's location is optimal; J=2 a whole rectangle may tie | pass 2: yes: test whether J=1 or 2 has non-unique optimum",
+   "13": "pass 1: yes: 'liftoff time' = when last robot returns (max) vs total; fuel per meter traveled both ways | pass 2: yes: liftoff = departure of drone after all return",
+   "14": "pass 1: yes: all robots start at the drop point at time 0 | pass 2: yes: start at drop point",
+   "15": "pass 1: yes: drop point coinciding with a task; equal coordinates (ties); median breakpoints | pass 2: yes: ties in x or y",
+   "16": "pass 1: yes: J=1,2,3 changes optimum (median vs weighted) | pass 2: yes: number of robots"
+  },
+  "params": [
+   {
+    "name": "number of robots J",
+    "meaning": "tasks",
+    "smallest": "1, then 2, 3",
+    "hidden": false
+   },
+   {
+    "name": "distance measure",
+    "meaning": "Manhattan, round trip",
+    "smallest": "L1",
+    "hidden": true
+   },
+   {
+    "name": "speeds r_j and fuel rates f_j",
+    "meaning": "equal vs different",
+    "smallest": "equal",
+    "hidden": true
+   },
+   {
+    "name": "task times t_j",
+    "meaning": "zero vs positive, different",
+    "smallest": "0",
+    "hidden": true
+   },
+   {
+    "name": "objective type",
+    "meaning": "minimax (a) vs weighted sum (b)",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "coordinate ties",
+    "meaning": "robots sharing x or y",
+    "smallest": "none",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "J=1: optimum at the task (both parts)",
+   "J=2 equal speeds: (a) any midpoint-type point, (b) whole rectangle optimal",
+   "J=2 unequal speeds/fuel",
+   "J=3 random data: solve LP and compare with brute-force grid"
+  ],
+  "watch_for": [
+   "using Euclidean distance",
+   "forgetting return trip or task time",
+   "linearizing |x-X| with two inequalities only works when minimized",
+   "multiple optima in small symmetric instances",
+   "max objective needs epigraph variable"
+  ],
+  "checks": [
+   "No numeric check run; ladder J=1 trivially optimal at the task (both parts, any speeds)."
+  ],
+  "uncertain": [
+   "Whether liftoff time means when the last robot is back (assumed)."
+  ]
+ },
+ {
+  "id": "D36",
+  "checklist": {
+   "1": "pass 1: yes: number of soft constraints m_A, hard constraints, variables n | pass 2: yes: m soft rows",
+   "2": "pass 1: no | pass 2: no",
+   "3": "pass 1: yes: signs of alpha, beta, rho; c signs; weight; zero beta | pass 2: yes: alpha, rho, beta values, zero/negative",
+   "4": "pass 1: yes: original infeasible; hard set Fx<=g, x>=0 feasible? | pass 2: yes: whether Fx<=g alone is feasible",
+   "5": "pass 1: yes: inequality form, x>=0, min | pass 2: yes: min, x>=0",
+   "6": "pass 1: no | pass 2: no",
+   "7": "pass 1: yes: answer = LP plus explanation of the condition | pass 2: yes: model + reason",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: no | pass 2: no",
+   "10": "pass 1: yes: piecewise linear penalty convex only if slope increases | pass 2: yes: convex piecewise linear modelling",
+   "11": "pass 1: no | pass 2: no",
+   "12": "pass 1: yes: test m=1 with one variable | pass 2: yes: test one soft constraint",
+   "13": "pass 1: yes: 'rho_i >= beta_i' likely typo for rho_i >= alpha_i (slope comparison); beta is a length not a rate | pass 2: yes: condition read as rho>=beta vs rho>=alpha",
+   "14": "pass 1: yes: original problem infeasible | pass 2: yes: infeasibility",
+   "15": "pass 1: yes: excess exactly at breakpoint b_i+beta_i | pass 2: yes: breakpoint",
+   "16": "pass 1: yes: rho<alpha breaks convexity; beta=0 removes first piece | pass 2: yes: rho vs alpha order"
+  },
+  "params": [
+   {
+    "name": "number of soft constraints",
+    "meaning": "rows of A",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "penalty slopes alpha, rho",
+    "meaning": "order rho>=alpha vs rho<alpha",
+    "smallest": "alpha=1, rho=2 and rho=0.5",
+    "hidden": true
+   },
+   {
+    "name": "breakpoint width beta",
+    "meaning": "length of first penalty piece",
+    "smallest": "0 and positive",
+    "hidden": true
+   },
+   {
+    "name": "weight on cost",
+    "meaning": "tradeoff",
+    "smallest": "1",
+    "hidden": true
+   },
+   {
+    "name": "feasibility of hard part",
+    "meaning": "Fx<=g, x>=0 nonempty",
+    "smallest": "feasible",
+    "hidden": true
+   },
+   {
+    "name": "number of variables n",
+    "meaning": "dimension of x",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "sign of cost c and of weight",
+    "meaning": "cost pushes toward or away from violation",
+    "smallest": "c=0, c>0, c<0",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1, one soft row, rho>alpha: predict LP uses first piece fully before second",
+   "n=1, rho<alpha: predict LP pays rho on all excess (wrong penalty)",
+   "beta=0: single-slope penalty",
+   "rho=alpha tie",
+   "n=2, two soft rows with different alpha/rho, plus one hard row",
+   "random 3\u00d73 instance, compare LP value with direct piecewise penalty evaluation"
+  ],
+  "watch_for": [
+   "LP using the cheaper second piece before the first when rho<alpha",
+   "stated condition rho>=beta compares a rate to a length",
+   "original LP infeasible but soft model always feasible only if hard part feasible",
+   "excess variable split e1<=beta, e2 free above; tie rho=alpha harmless",
+   "negative c may drive violation as large as possible (unbounded if hard part allows)"
+  ],
+  "checks": [
+   "n=1: hard x>=3, soft x<=0, beta=1. alpha=1,rho=2: LP gives e1=1,e2=2 (correct). alpha=2,rho=1: LP gives e1=0,e2=3 (penalty 3 instead of true 2+2=4), so slope order rho>=alpha is what matters."
+  ],
+  "uncertain": [
+   "Stated 'rho_i >= beta_i' compares a rate with a length; check shows the needed condition is rho_i >= alpha_i (convexity). Possible the intended reading differs."
+  ]
+ },
+ {
+  "id": "D37",
+  "checklist": {
+   "1": "pass 1: no | pass 2: no",
+   "2": "pass 1: no | pass 2: no",
+   "3": "pass 1: yes: bounds -6 and 5 asymmetric | pass 2: yes: bounds",
+   "4": "pass 1: yes: u+,u- unbounded above | pass 2: yes: unbounded LP",
+   "5": "pass 1: yes: split of free variable, max | pass 2: yes: max",
+   "6": "pass 1: no | pass 2: no",
+   "7": "pass 1: yes: answer = explanation/example | pass 2: yes: show failure",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: no | pass 2: no",
+   "10": "pass 1: yes: split representation u=u+-u- | pass 2: yes: split",
+   "11": "pass 1: no | pass 2: no",
+   "12": "pass 1: yes: test 1D | pass 2: yes: 1D",
+   "13": "pass 1: yes: 'does not solve' = unbounded vs wrong optimum | pass 2: yes: unbounded",
+   "14": "pass 1: no | pass 2: no",
+   "15": "pass 1: yes: endpoints -6,5 | pass 2: yes: endpoints",
+   "16": "pass 1: yes: max vs min (min |u| split works) | pass 2: yes: max vs min"
+  },
+  "params": [
+   {
+    "name": "objective sense",
+    "meaning": "max vs min of |u|",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "complementarity of split",
+    "meaning": "u+ and u- both positive allowed",
+    "smallest": "u+=u-=t",
+    "hidden": true
+   },
+   {
+    "name": "bounds L<=u<=U",
+    "meaning": "sign and asymmetry of bounds; whether 0 is inside",
+    "smallest": "[-6,5] given; test [1,5], [-6,-1]",
+    "hidden": true
+   },
+   {
+    "name": "number of variables",
+    "meaning": "one u vs several |u_i| in a sum",
+    "smallest": "1",
+    "hidden": false
+   }
+  ],
+  "ladder": [
+   "fixed u=0: list split pairs (t,t), objective 2t",
+   "u=5: pairs (5+t,t)",
+   "solve LP: predict unbounded",
+   "same split with min |u|: predict correct optimum 0",
+   "bounds [1,5] (u must be positive): does max still fail? predict yes, still unbounded",
+   "two variables max |u1|+|u2|"
+  ],
+  "watch_for": [
+   "LP is unbounded, not a wrong finite value",
+   "true answer of max |u| is 6 at u=-6",
+   "split works for min because optimum forces u+u-=0",
+   "needs binary variable to model max |u|"
+  ],
+  "checks": [
+   "linprog max u++u- s.t. -6<=u+-u-<=5: status 3 (unbounded)."
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D38",
+  "checklist": {
+   "1": "pass 1: yes: 2 constraints, R^3; partner 10 constraints | pass 2: yes: m=2, n=3",
+   "2": "pass 1: no | pass 2: no",
+   "3": "pass 1: yes: zero rows, parallel opposite constraints | pass 2: yes: contradictory rhs",
+   "4": "pass 1: yes: empty set counts as not unbounded | pass 2: yes: empty",
+   "5": "pass 1: yes: inequalities | pass 2: yes: inequality vs equality",
+   "6": "pass 1: no | pass 2: no",
+   "7": "pass 1: yes: could she -> exists example | pass 2: yes: existence",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: no | pass 2: no",
+   "10": "pass 1: yes: 'not unbounded' includes empty | pass 2: yes: empty bounded",
+   "11": "pass 1: yes: distinct constraints | pass 2: yes: distinct",
+   "12": "pass 1: yes: test 1D | pass 2: yes: 1D",
+   "13": "pass 1: yes: 'not unbounded' = bounded incl. empty | pass 2: yes: unbounded reading",
+   "14": "pass 1: no | pass 2: no",
+   "15": "pass 1: no | pass 2: no",
+   "16": "pass 1: yes: 2 vs 3 vs 4 constraints | pass 2: yes: m"
+  },
+  "params": [
+   {
+    "name": "number of constraints m",
+    "meaning": "2 vs 4",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "emptiness",
+    "meaning": "empty polyhedron",
+    "smallest": "empty",
+    "hidden": true
+   },
+   {
+    "name": "constraint form",
+    "meaning": "inequality vs equality",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "dimension n",
+    "meaning": "R^n",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "distinct vs repeated/parallel constraints",
+    "meaning": "parallel opposite halfspaces, duplicates",
+    "smallest": "two parallel",
+    "hidden": true
+   },
+   {
+    "name": "definition of unbounded",
+    "meaning": "empty counts as bounded",
+    "smallest": "book definition",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1, m=2: [a,b] bounded; m=1 unbounded",
+   "n=2, m=2: any nonempty is unbounded (predict); contradictory pair empty",
+   "n=3, m=2: nonempty always unbounded (lineality n-rank>=1); empty possible",
+   "n=3, m=3 nonempty: still unbounded; m=4 tetrahedron bounded",
+   "partner: n=3, 10 distinct constraints unbounded (e.g. 10 halfspaces all containing a common ray)"
+  ],
+  "watch_for": [
+   "nonempty P with m<n+1 constraints is always unbounded",
+   "truth hinges on empty set being 'not unbounded'",
+   "equalities: two planes in R^3 give a line (unbounded) unless parallel distinct (empty)",
+   "George: many constraints do not force boundedness"
+  ],
+  "checks": [
+   "x1<=-1, x1>=1 in R^3: infeasible (status 2), so Sally can be truthful via an empty polyhedron."
+  ],
+  "uncertain": [
+   "Whether book counts empty set as bounded (assumed yes)."
+  ]
+ },
+ {
+  "id": "D39",
+  "checklist": {
+   "1": "pass 1: yes: size of A | pass 2: yes: m,n",
+   "2": "pass 1: no | pass 2: no",
+   "3": "pass 1: yes: zeros, signs | pass 2: yes: data",
+   "4": "pass 1: yes: empty | pass 2: yes: empty",
+   "5": "pass 1: yes: Ax>=b | pass 2: yes: form",
+   "6": "pass 1: no | pass 2: no",
+   "7": "pass 1: yes: construct | pass 2: yes: exists",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: no | pass 2: no",
+   "10": "pass 1: no | pass 2: no",
+   "11": "pass 1: no | pass 2: no",
+   "12": "pass 1: yes: 1D | pass 2: yes: 1D",
+   "13": "pass 1: no | pass 2: no",
+   "14": "pass 1: no | pass 2: no",
+   "15": "pass 1: no | pass 2: no",
+   "16": "pass 1: yes: m=2 vs 1 | pass 2: yes: m"
+  },
+  "params": [
+   {
+    "name": "size of A",
+    "meaning": "m\u00d7n",
+    "smallest": "1\u00d71",
+    "hidden": false
+   },
+   {
+    "name": "zero rows",
+    "meaning": "row 0\u00b7x>=b_i>0",
+    "smallest": "A=[0], b=[1]",
+    "hidden": true
+   },
+   {
+    "name": "rhs signs",
+    "meaning": "contradictory pair a x>=1, -a x>=1",
+    "smallest": "m=2,n=1",
+    "hidden": true
+   },
+   {
+    "name": "direction d",
+    "meaning": "recession direction with Ad>=0, including Ad=0",
+    "smallest": "d in null space",
+    "hidden": true
+   },
+   {
+    "name": "dimension n",
+    "meaning": "R^n",
+    "smallest": "1",
+    "hidden": false
+   }
+  ],
+  "ladder": [
+   "1\u00d71 with a!=0: predict impossible (a d>=0 has d, but ax>=b feasible)",
+   "1\u00d71 with a=0, b=1: empty, any d works",
+   "2\u00d71: x>=1, -x>=1 empty; d? need d>=0 and -d>=0 -> only d=0; predict fails",
+   "2\u00d72: x1>=1, -x1>=1, d=(0,1)",
+   "3D version for picture"
+  ],
+  "watch_for": [
+   "before calling 1\u00d71 impossible, try zero entry",
+   "Ad>=0 with Ad=0 vs Ad>=0 strictly",
+   "recession cone nonempty does not imply P nonempty"
+  ],
+  "checks": [
+   "A=[0], b=[1]: 0x>=1 infeasible (status 2); d=1 gives Ad=0>=0. So a 1\u00d71 example exists with a zero entry."
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D40",
+  "checklist": {
+   "1": "pass 1: yes: dimension n | pass 2: yes: n",
+   "2": "pass 1: no | pass 2: no",
+   "3": "pass 1: no | pass 2: no",
+   "4": "pass 1: yes: P empty, halfspace, hyperplane, bounded | pass 2: yes: P shape",
+   "5": "pass 1: no | pass 2: no",
+   "6": "pass 1: yes: strict vs weak separation | pass 2: yes: strict",
+   "7": "pass 1: yes: infinitely many vs finite | pass 2: yes: infinitely many",
+   "8": "pass 1: no | pass 2: no",
+   "9": "pass 1: no | pass 2: no",
+   "10": "pass 1: yes: 'separates' (strict?) | pass 2: yes: separation",
+   "11": "pass 1: no | pass 2: no",
+   "12": "pass 1: yes: test n=1 | pass 2: yes: n=1",
+   "13": "pass 1: yes: separates strictly vs weakly | pass 2: yes: separation",
+   "14": "pass 1: no | pass 2: no",
+   "15": "pass 1: yes: t on boundary distance | pass 2: yes: t near P",
+   "16": "pass 1: yes: n=1 vs 2 | pass 2: yes: n"
+  },
+  "params": [
+   {
+    "name": "dimension n",
+    "meaning": "R^n",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "shape of P",
+    "meaning": "empty, halfspace, hyperplane, bounded",
+    "smallest": "halfspace",
+    "hidden": true
+   },
+   {
+    "name": "strict vs weak separation",
+    "meaning": "definition",
+    "smallest": "strict",
+    "hidden": true
+   },
+   {
+    "name": "position of t",
+    "meaning": "distance from P; near a vertex vs a face",
+    "smallest": "near a face",
+    "hidden": true
+   },
+   {
+    "name": "sign of pi",
+    "meaning": "pi and -pi counted as distinct",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "emptiness of P",
+    "meaning": "P empty: every pi works",
+    "smallest": "empty",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: P=[0,inf), t=-1: predict only pi=\u00b11 (finite)",
+   "n=1: P=[0,1], t=2",
+   "n=2: P halfplane, t outside: predict only \u00b1a",
+   "n=2: P bounded triangle, t outside: predict infinitely many",
+   "n=3: P plane (hyperplane), t off it",
+   "P empty"
+  ],
+  "watch_for": [
+   "halfspace or hyperplane P gives only finitely many normals -> claim false",
+   "bounded P gives infinitely many",
+   "whether pi and -pi count as distinct, strict vs weak separation",
+   "n=1 has only two unit vectors at all"
+  ],
+  "checks": [
+   "n=1: unit vectors are only \u00b11, so at most 2 distinct pi; disproves the claim in R^1 for any P."
+  ],
+  "uncertain": [
+   "Whether n=1 counterexample is accepted or n>=2 intended."
+  ]
+ }
+]

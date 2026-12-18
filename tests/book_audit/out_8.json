@@ -1,0 +1,243 @@
+[
+ {
+  "kind": "Proposition",
+  "num": "16.2.1",
+  "title": "",
+  "page": 649,
+  "statement_latex": "Let $f$ be continuously twice differentiable. If $\\nabla f(\\mathbf{y})=\\mathbf{0}$, and $\\nabla^2 f(\\mathbf{y})$ is positive definite, then $\\mathbf{y}$ is a local minimum of $f$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "16.2.2",
+  "title": "",
+  "page": 649,
+  "statement_latex": "Let $f$ be continuously twice differentiable. If $\\mathbf{y}$ is a local minimum of $f$, and the domain of $f$ contains an open set containing $\\mathbf{y}$, then $\\nabla f(\\mathbf{y})=\\mathbf{0}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "16.2.3",
+  "title": "",
+  "page": 650,
+  "statement_latex": "Let $f(\\mathbf{x}):\\Re^n\\mapsto\\Re$ be a concave function. Let $C\\subset\\Re^n$ be compact and convex. Then there exists an extreme point of $C$ that minimizes $f(\\mathbf{x})$ over $C$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "17.2.5",
+  "title": "",
+  "page": 661,
+  "statement_latex": "Suppose $f$ is analytic, $f(x^*)=0$ and there exist constants $\\epsilon>0, M, \\delta>0$ such that $|f'(x)|>\\epsilon$ and $|f(x)|<M$ $\\forall x: |x-x^*|<\\delta$. Then there exists $\\tau>0$ such that for all $x: |x-x^*|<\\tau$, Algorithm 17.2.1 converges to $x^*$ from $x$. Moreover, the step sizes $\\Delta_{(k)}$ satisfy $\\Delta_{(k+1)}=O(\\Delta_{(k)}^2)$ and the estimates $x_{(k)}$ satisfy $|x_{(k)}-x^*|=O(\\Delta_{(k)})$.",
+  "refs": [
+   "Algorithm 17.2.1"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Item is in Section 17.2.2 (Convergence Rate of Newton's Algorithm), not 17.2.1 as in input. The bound $|f(x)|<M$ is as printed; the proof uses boundedness of higher-order derivatives (text before theorem says 'higher order derivatives are well-behaved'), so a bound on $|f''(x)|$ may be intended — kept as printed."
+ },
+ {
+  "kind": "Theorem",
+  "num": "18.2.1",
+  "title": "",
+  "page": 674,
+  "statement_latex": "Suppose properties P2 and P3 hold. Let $\\mathbf{x}^*$ be an optimal solution to (18.6), (18.7). For each $\\alpha>0$ let $\\mathbf{x}^*_\\alpha$ be an optimal solution to Equation (18.8). Then $$\\lim_{\\alpha\\to 0}\\mathbf{c}\\cdot\\mathbf{x}^*_\\alpha=\\mathbf{c}\\cdot\\mathbf{x}^*.$$",
+  "refs": [
+   "(18.6)",
+   "(18.7)",
+   "(18.8)"
+  ],
+  "ref_content": "(18.8): $\\min f_\\alpha(\\mathbf{x}) = \\mathbf{c}\\cdot\\mathbf{x}-\\alpha\\sum_{j=1}^m\\log(A_{j:}\\mathbf{x}-\\mathbf{b}_j)=\\mathbf{c}\\cdot\\mathbf{x}-\\alpha\\sum_{j=1}^m\\log y_j$. (18.6),(18.7) not visible.",
+  "confidence": "high",
+  "notes": "Properties P2, P3 defined elsewhere."
+ },
+ {
+  "kind": "Theorem",
+  "num": "18.2.2",
+  "title": "Central Path Theorem",
+  "page": 676,
+  "statement_latex": "Suppose Properties P1, P2, and P3 hold. Then for every $\\alpha>0$, $f_\\alpha(\\mathbf{x})$ is strictly convex and there is a unique solution $\\mathbf{x}^*_\\alpha$ to (18.8). These solutions compose the central path of the LP (18.6),(18.7), which by Theorem 18.2.1 converges to the centroid of the face of optimal solutions as $\\alpha\\to 0$.",
+  "refs": [
+   "(18.8)",
+   "(18.6)",
+   "(18.7)",
+   "Theorem 18.2.1"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "18.2.3",
+  "title": "",
+  "page": 676,
+  "statement_latex": "For every $\\alpha>0$ there exists a vector $\\boldsymbol{\\pi}(\\alpha)$ of valid Lagrange multipliers for (18.8) such that $\\boldsymbol{\\pi}\\alpha$ is a feasible solution to the LP dual of (18.6),(18.7), and $\\boldsymbol{\\pi}\\alpha$ converges to an optimal dual solution as $\\alpha\\to 0$.",
+  "refs": [
+   "(18.8)",
+   "(18.6)",
+   "(18.7)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Printed '$\\boldsymbol{\\pi}\\alpha$' (twice) presumably means $\\boldsymbol{\\pi}(\\alpha)$."
+ },
+ {
+  "kind": "Theorem",
+  "num": "18.2.4",
+  "title": "",
+  "page": 677,
+  "statement_latex": "The function $g(\\alpha)=\\arg\\min f_\\alpha(vx)\\equiv\\arg\\min \\mathbf{c}\\cdot\\mathbf{x}-\\alpha\\sum_{j=1}^m\\log(A_{j:}\\mathbf{x}-\\mathbf{b}_j)$ is continuous.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Typesetting error: '$f_\\alpha(vx)$' is printed; intended $f_\\alpha(\\mathbf{x})$."
+ },
+ {
+  "kind": "Lemma",
+  "num": "18.2.5",
+  "title": "",
+  "page": 677,
+  "statement_latex": "Given $\\alpha>0$ and given a sufficiently small value $\\epsilon>0$, there exists $\\mu>0$ such that $f_\\alpha(\\mathbf{x})>f_\\alpha(g(\\alpha))+\\alpha\\mu\\epsilon^2$ for all $||\\mathbf{x}-g(\\alpha)||=\\epsilon$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "$g(\\alpha)$ as in Theorem 18.2.4."
+ },
+ {
+  "kind": "Lemma",
+  "num": "18.2.6",
+  "title": "",
+  "page": 678,
+  "statement_latex": "Let $\\eta>0, \\alpha>0$, and $\\epsilon>0$, and let the closed ball $\\overline{B}(g(\\alpha),\\epsilon)$ of radius $\\epsilon$ about $g(\\alpha)$ be in the strict interior of polyhedron $\\mathscr{P}$. Then there exists $\\delta_0>0$ such that for all $0<\\delta<\\delta_0$, $|f_\\alpha(\\mathbf{x})-f_{\\alpha+\\delta}(\\mathbf{x})|<\\eta/2$ for all $\\mathbf{x}\\in\\overline{B}(g(\\alpha),\\epsilon)$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "18.2.8",
+  "title": "",
+  "page": 687,
+  "statement_latex": "Suppose both primal and dual (18.19–18.21 are full-dimensional and have bounded optimal solutions (Properties P2 and P3). Let matrix $A$ have dimensions $m\\times n$. Let $\\mathscr{L}$ be the length of a binary encoding of $A$, $\\mathbf{b}$, and $\\mathbf{c}$. Then there exist $\\epsilon^*>0$ and $\\alpha^*>0$ such that for all $0<\\alpha\\le\\alpha^*$, there exists an optimal solution to the primal-dual pair, $\\mathbf{s}^*\\equiv(\\mathbf{x}^*,\\overline{\\mathbf{x}}^*,\\boldsymbol{\\pi}^*,\\overline{\\boldsymbol{\\pi}}^*)$ such that the solution $\\mathbf{s}^\\diamond\\equiv(\\mathbf{x}^\\diamond,\\overline{\\mathbf{x}}^\\diamond,\\boldsymbol{\\pi}^\\diamond,\\overline{\\boldsymbol{\\pi}}^\\diamond)$ to Equations (18.24)–(18.27) satisfies: $$s^*_k=0\\Leftrightarrow s^\\diamond_k<\\epsilon\\quad\\text{for all k}. \\qquad (18.42)$$ Moreover, $\\alpha^*$ can be taken to be $\\alpha=\\theta(2^{-Lmn})$.",
+  "refs": [
+   "(18.19)",
+   "(18.21)",
+   "(18.24)",
+   "(18.27)",
+   "(18.42)"
+  ],
+  "ref_content": "",
+  "confidence": "medium",
+  "notes": "Statement continues after page footnotes to display (18.42) and the 'Moreover' sentence. Typesetting errors kept: missing closing parenthesis in '(18.19–18.21'; exponent uses $L$ while encoding length is $\\mathscr{L}$; '$\\alpha=\\theta(\\cdot)$' intended as $\\alpha^*=\\Theta(2^{-\\mathscr{L}mn})$; condition uses $\\epsilon$ where $\\epsilon^*$ presumably intended. Following text calls it 'Theorem 18.2.7' (inconsistent numbering in book); printed label is 18.2.8."
+ },
+ {
+  "kind": "Definition",
+  "num": "19.1",
+  "title": "",
+  "page": 701,
+  "statement_latex": "A metric space is a set $\\mathscr{S}$ and a distance function or metric $d:\\mathscr{S}\\times\\mathscr{S}\\mapsto\\Re$ with the properties:\n1. $d(t,s)=d(s,t)\\ge 0\\ \\forall s,t\\in\\mathscr{S}$.\n2. $d(t,s)=0\\Leftrightarrow t=s\\ \\forall s,t\\in\\mathscr{S}$.\n3. $d(r,s)+d(s,t)\\ge d(r,t)\\ \\forall r,s,t\\in\\mathscr{S}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "19.2",
+  "title": "",
+  "page": 701,
+  "statement_latex": "A set of points $S\\subset\\mathscr{S}$ is open iff for all $t\\in S$, there exists $\\epsilon>0$ (which may depend on $t$) such that $d(t,s)<\\epsilon\\Rightarrow s\\in S$. That is, at each $t\\in S$, for sufficiently small $\\epsilon>0$ all points closer than $\\epsilon$ to $t$ are also in $S$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "19.4",
+  "title": "",
+  "page": 704,
+  "statement_latex": "Let $\\mathscr{S},\\mathscr{V}$ be metric spaces. The function $f:\\mathscr{S}\\mapsto\\mathscr{V}$ is continuous if $\\{V\\subset\\mathscr{V}$ is open $\\}$ implies $\\{f^{-1}(V)$ is open $\\}$. Equivalently, $f$ maps closed sets to closed sets, i.e., if $S$ is closed, then $f(S)$ is closed.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "The 'Equivalently' sentence is mathematically incorrect as printed (that describes a closed map). Intended reading: preimages of closed sets are closed, i.e., if $S\\subset\\mathscr{V}$ is closed then $f^{-1}(S)$ is closed."
+ },
+ {
+  "kind": "Definition",
+  "num": "19.5",
+  "title": "",
+  "page": 704,
+  "statement_latex": "The function $f:\\mathscr{S}\\mapsto\\mathscr{V}$ is uniformly continuous if for all $\\epsilon>0$ there exists $\\delta>0$ such that for all $s\\in\\mathscr{S}$ and $t\\in\\mathscr{S}$, $t\\in B(s,\\delta)\\Rightarrow f(t)\\in B(f(s),\\epsilon)$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "19.6",
+  "title": "",
+  "page": 705,
+  "statement_latex": "$S\\subset\\mathscr{S}$ is compact iff for every set $\\mathscr{O}$ of open sets whose union $\\cup_{O\\in\\mathscr{O}}$ contains $S$, there exists a finite subset of $\\mathscr{O}$, $O_1,O_2,\\ldots,O_k$, whose union contains $S$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "19.2.1",
+  "title": "",
+  "page": 705,
+  "statement_latex": "A set $S\\subset\\Re^n$ is compact iff it is closed and bounded.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "19.2.2",
+  "title": "",
+  "page": 705,
+  "statement_latex": "If $f$ is continuous on $\\mathscr{S}$ and $\\mathscr{S}$ is compact, then $f$ is uniformly continuous.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "19.2.3",
+  "title": "",
+  "page": 705,
+  "statement_latex": "Let $\\mathscr{S},d()$ be a metric space. Let $f:\\mathscr{S}\\mapsto\\Re$ be a continuous function. Let $S$ be a compact subset of $\\mathscr{S}$. Then $f()$ attains its minimum on $S$. That is, there exists $t^*\\in S$ such that $f(t^*)\\le f(t)$ for all $t\\in S$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "19.2.4",
+  "title": "",
+  "page": 705,
+  "statement_latex": "Let $S\\subset\\Re^n$ be closed and bounded. Let $f:\\Re^n\\mapsto\\Re$ be continuous. Then $f$ attains its minimum (and its maximum) on $S$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ }
+]

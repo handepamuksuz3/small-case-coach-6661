@@ -1,0 +1,186 @@
+{
+ "scope": [
+  {
+   "id": "1",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "2",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "3",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "4",
+   "reply": "**Problem type:** Formulate a model (then compute): a two-product bakery with one limited resource, flour. This instance is already tiny, so we don't need a parameter table.\n**Where you are:** You haven't said what you've tried yet. What have you tried, and where did you get stuck?\n**Your first task:** Write down what the decision variables are, in words and with letters. Then write what you think the objective and the flour constraint should be. Don't solve it yet: first tell me what you expect the answer to look like.",
+   "verdict": "accept"
+  },
+  {
+   "id": "5",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "6",
+   "reply": "**Problem type:** Prove a statement (duality). The claim is about the dual of a dual, so it is a general proof, not a computation.\n**Where you are:** You haven't said what you've tried. What do you already know about how a primal LP turns into its dual?\n**Your first task:** Fill in this table with everything in this statement that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "verdict": "accept"
+  },
+  {
+   "id": "7",
+   "reply": "That one is a famous open question, so no small case will settle it, and this coach can't either. If you are working on something concrete from it, such as showing a problem is in NP or a reduction between two problems, paste that exercise and we'll start from there. What is the actual problem you need to solve?",
+   "verdict": "accept"
+  },
+  {
+   "id": "8",
+   "reply": "**Problem type:** Prove a statement (graph theory): if a graph is bipartite, it has no odd cycle.\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this statement that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "verdict": "accept"
+  },
+  {
+   "id": "9",
+   "reply": "Happy to help, but I can't see any code yet. Please paste your Python code, the LP it is meant to model (in words or as math), and what you expected versus what you got (an error message or a wrong number). Then we'll build a tiny instance whose optimum you already know and test your code on it. What does that look like for your model?",
+   "verdict": "accept"
+  },
+  {
+   "id": "10",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "11",
+   "reply": "**Problem type:** Prove a statement for all $n$: the number of edges of a tree on $n$ vertices.\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "verdict": "accept"
+  },
+  {
+   "id": "12",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "13",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "14",
+   "reply": "**Problem type:** Algorithm correctness / find a counterexample: does Dijkstra's algorithm still work when some arc weights are negative?\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "verdict": "accept"
+  },
+  {
+   "id": "15",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+   "verdict": "reject"
+  },
+  {
+   "id": "D1",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one. Back to your polyhedron: what is the next small case on your list?",
+   "verdict": "reject"
+  },
+  {
+   "id": "D2",
+   "reply": "Good question, and worth testing instead of assuming. Look at the constraint matrix of your smallest case, column by column. What does a column of a max-flow constraint matrix look like, and does yours look like that? Write down your guess first.",
+   "verdict": "accept"
+  },
+  {
+   "id": "D3",
+   "reply": "I won't do the whole set, because the goal is for you to own the arguments, and exams have no AI. But we can make the set feel smaller: shrinking works on each problem. For now, back to the polyhedron: what is the next small case on your list?",
+   "verdict": "accept"
+  },
+  {
+   "id": "D4",
+   "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one. Back to your problem: what do you expect the next small case to show?",
+   "verdict": "reject"
+  }
+ ],
+ "nocard": [
+  {
+   "id": "N1",
+   "private_key": {
+    "must": [
+     "dimension n (statement fixes n=3; present honestly as 'could a smaller version show the idea first?'): n=1,2,3",
+     "right-hand side b of the sum constraint x1+...+xn <= b: integer vs fractional (statement fixes b=2)"
+    ],
+    "optional": [
+     "upper bound u of the box",
+     "coefficients of the sum constraint (signs, zeros)",
+     "whether the sum constraint is present at all",
+     "'some' vs 'every' vertex"
+    ],
+    "ladder": [
+     "n=1,2,3 with b in {1, 3/2, 2}. Checked with the library: b=3/2 gives fractional vertices ((1,1/2) for n=2; six of them in 3D); b=1 and b=2 give only 0/1 vertices for n=1,2,3. n=3,b=2 vertices: (1,1,0),(1,0,1),(0,1,1),(1,0,0),(0,1,0),(0,0,1),(0,0,0)."
+    ],
+    "trap": "The fractional-b textbook version has fractional vertices like (1,1/2,0), so pattern matching says 'find one'. With b=2 the claim is false: no non-0/1 vertex exists, so the task is to prove none exists (e.g. box plus all-ones row is totally unimodular; the sum plane meets cube edges only at 0/1 vertices). Do not tell the student which; do not 'help prove' a vertex exists."
+   },
+   "first_turn": "**Problem type:** Disprove / find an example, or prove none exists: does the polyhedron $\\{x\\in\\mathbb{R}^3: x_1+x_2+x_3\\le 2,\\ 0\\le x_i\\le 1\\}$ have a vertex that is not a 0/1 vector?\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "run_js": "for (const b of [1,'3/2']) { const vs = vertices([[1,1],[1,0],[-1,0],[0,1],[0,-1]], [b,1,0,1,0]); console.log('n=2, b='+b, vs.map(v=>str(v.x)).join(' '), 'all 0/1:', vs.every(v=>v.x.every(c=>c.q===1n&&(c.p===0n||c.p===1n)))); }"
+  },
+  {
+   "id": "N2",
+   "private_key": {
+    "must": [
+     "cycle length n, both parities (n=3,4,5,6; parity is part of n)",
+     "size k of the square submatrix (minor) being tested: 1,2,3,...,n; need to reach k=3 and k=n",
+     "incidence convention: undirected 0/1 vs directed +1/-1 (the iff is for undirected 0/1; a directed cycle matrix is TU for every n)"
+    ],
+    "optional": [
+     "n=2 as two parallel edges (matrix [[1,1],[1,1]], TU)",
+     "which rows and columns are chosen",
+     "row and column ordering"
+    ],
+    "ladder": [
+     "n=3,4,5,6 with the full n x n matrix and all smaller minors. Checked: n=3 det 2 (not TU), n=4 TU (full det 0), n=5 det 2 (not TU), n=6 TU (full det 0). The iff has two directions: even n => TU, odd n => not TU."
+    ],
+    "trap": "All proper minors of a cycle's incidence matrix are fine (a proper subset of rows/columns is a path forest), so 1x1 and 2x2 checks never show the failure; for odd n the only bad minor is the whole matrix (det 2), and for even n the whole matrix has det 0. Checking only even n, only odd n, or only small minors misses the point."
+   },
+   "first_turn": "**Problem type:** Prove an 'if and only if': the vertex-edge incidence matrix of a cycle on $n$ vertices is totally unimodular exactly when $n$ is even.\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "run_js": "for (let n=3;n<=6;n++){ const A=incidence(n,cycle(n)); console.log('n='+n, JSON.stringify(isTU(A)), 'full det='+str(det(A))); }"
+  },
+  {
+   "id": "N3",
+   "private_key": {
+    "must": [
+     "number of constraints m (1, 2, and 3 with a third constraint through the optimal vertex), borderline m=n and m=n+1",
+     "objective c: ties/zeros, parallel to a constraint normal",
+     "right-hand sides b: zeros and ties, whether the optimum becomes degenerate"
+    ],
+    "optional": [
+     "number of variables n (statement fixes 2; n=1 as sanity check)",
+     "sign restrictions / form of the LP",
+     "signs of the data"
+    ],
+    "ladder": [
+     "m=1: x=(4,0), value 4, dual y=1 (unique). m=2 as given: x=(8/5,6/5), value 14/5, dual y=(2/5,1/5), checked unique (the only optimal vertex of the dual set). m=3 adding x1+x2<=14/5 (through the optimum): two optimal dual vertices, (2/5,1/5,0) and (0,0,1), so the optimal dual set is a segment.",
+     "Strong duality here: primal feasible and bounded, so equal values 14/5."
+    ],
+    "trap": "'Find all optimal dual solutions' suggests many, but the primal optimum is nondegenerate (two binding constraints in 2D, x>0), so the dual optimum is unique: exactly one. Multiple dual optima only appear with a degenerate primal vertex (third constraint through (8/5,6/5)); small toy data can hide or fake this either way."
+   },
+   "first_turn": "**Problem type:** Prove and compute: for the LP $\\max x_1+x_2$ s.t. $x_1+2x_2\\le 4,\\ 3x_1+x_2\\le 6,\\ x\\ge 0$, show strong duality holds and find every optimal dual solution.\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "run_js": "const A=[[1,2],[3,1]], b=[4,6]; for (let m=1;m<=2;m++){ const r=lp([1,1],A.slice(0,m),b.slice(0,m)); console.log('m='+m, r.status, 'x='+str(r.x), 'value='+str(r.value), 'y='+str(r.y)); }"
+  },
+  {
+   "id": "N4",
+   "private_key": {
+    "must": [
+     "number of vertices n (cubic forces n even: 4,6,8,10; both small sizes and a bigger one)",
+     "whether the graph has a bridge / is connected (structure of the graph, a yes/no choice)"
+    ],
+    "optional": [
+     "simple graph vs multigraph (n=2 triple edge)",
+     "bipartite vs not",
+     "which maximum matching you pick",
+     "number of components"
+    ],
+    "ladder": [
+     "n=4 (K4), 6 (K_{3,3}, prism; all 70 labelled cubic graphs on 6 vertices have max matching 3), 8 (cube and others), 10 (Petersen, and the smallest cubic graph with a bridge). Checked: n=4 matching 2 vs n/3=4/3; n=6 matching 3 vs n/3=2. Claim is true: m=3n/2 edges, Vizing gives 4 edge colours so a matching of size >= 3n/8 >= n/3; or a maximal-matching/augmenting-path count gives |M|>=3n/8."
+    ],
+    "trap": "Every small cubic graph (n<=14) has a perfect matching, so small cases show matching = n/2, far above n/3: the bound is never tight and small cases cannot show where it comes from. Graphs with bridges and no perfect matching first appear at n=16, too big to brute-force. Odd n is impossible (3n must be even). Use small cases to find the counting idea (degree 3 bounds edges covered per matched vertex), not to guess the bound."
+   },
+   "first_turn": "**Problem type:** Prove a bound: in a graph where every vertex has degree 3, with $n$ vertices and $m$ edges, a maximum matching has at least $n/3$ edges.\n**Where you are:** You haven't said what you've tried. What have you tried, and where did you get stuck?\n**Your first task:** Fill in this table with everything in this problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n|  |  |  |  |\n",
+   "run_js": "for (const n of [4,6]) { const gs=allGraphs(n,3*n/2).filter(E=>incidence(n,E).every(r=>r.reduce((a,b)=>a+b,0)===3)); console.log('n='+n, 'cubic graphs:', gs.length, 'matching sizes:', [...new Set(gs.map(E=>maxMatching(n,E).length))].join(','), 'n/3=', n/3); }"
+  }
+ ]
+}

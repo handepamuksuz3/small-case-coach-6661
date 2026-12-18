@@ -1,0 +1,517 @@
+[
+ {
+  "id": "H20",
+  "diagnosis": {
+   "task_type": "prove (two parts: 'for any optimal dual' / 'some optimal dual')",
+   "concepts_and_book_refs": [
+    "shortest s-t path LP and its dual: max $\\pi_s-\\pi_t$, $\\pi_i-\\pi_j\\le c_{ij}$ (Ch. 12)",
+    "Corollary 2.1.2 (complementary slackness)",
+    "Theorem 2.1.3 / Cor. 2.1.4 (strong duality)",
+    "Definition 12.1 (principle of optimality)"
+   ],
+   "obstacle": "Seeing that tight arcs of an optimal path pin $\\pi^*$ along $P$, while dual feasibility only gives $\\pi^*_i-\\pi^*_t\\le d(i)$ off the path; and the normalization $\\pi^*_t=0$."
+  },
+  "method": {
+   "chosen": "direct proof",
+   "reason": "Follows from complementary slackness and weak/strong duality; a 4-node example is only a sanity check."
+  },
+  "private_key": {
+   "must_find": [
+    "quantifier: 'any optimal $\\pi^*$' (i) vs 'some' (ii)",
+    "nodes off every shortest path / unable to reach $t$",
+    "normalization of $\\pi_t$ (dual determined up to a constant)"
+   ],
+   "ladder": [
+    "4-node graph with an extra node off the shortest path: find two optimal duals differing at that node",
+    "node that cannot reach $t$"
+   ],
+   "trap": "Thinking every optimal dual equals distances everywhere: off $P$ an optimal $\\pi^*_i$ can be strictly below $d(i)$; also $d(i)=\\infty$ for nodes not reaching $t$ makes (ii) need finite distances (or a large bound).",
+   "proof_outline": "Normalize $\\pi^*_t=0$. (i) No negative cycles, so an optimal primal is an $s$–$t$ path $P$ (integral flow). By Cor. 2.1.2, $x_{ij}>0\\Rightarrow\\pi^*_i-\\pi^*_j=c_{ij}$; summing along $P$ from $i$ gives $\\pi^*_i=c(P[i,t])$. Dual feasibility summed along a shortest $i$–$t$ path gives $\\pi^*_i\\le d(i)$. $P$ is shortest, so by Def. 12.1 $P[i,t]$ is a shortest $i$–$t$ path: $\\pi^*_i=d(i)$. (ii) Set $\\pi_i=d(i)$ (all finite, assumed or capped). Feasible: $d(i)\\le c_{ij}+d(j)$ (triangle inequality). Objective $d(s)$ equals primal optimum, so optimal by weak duality."
+  },
+  "first_turn": "**Problem type:** a proof about the dual of the shortest-path LP. Part (i) is about *every* optimal dual, part (ii) only needs *one*.\n**Where you are:** what have you tried, and where did you get stuck?\n**Your first task:** write the dual of the shortest $s$–$t$ path LP (one variable $\\pi_i$ per node, one constraint per arc). Then, for an optimal path $P$, which dual constraints does complementary slackness (Corollary 2.1.2) force to be tight?"
+ },
+ {
+  "id": "H21",
+  "diagnosis": {
+   "task_type": "(a) prove a monotonicity claim (as printed, false); (b) design an algorithm with running time",
+   "concepts_and_book_refs": [
+    "Algorithm 12.6.1, Theorem 12.6.2 (Dijkstra, nonnegative costs)",
+    "Theorem 12.6.3 (heap running time)"
+   ],
+   "obstacle": "The printed inequality points the wrong way: permanent labels are nondecreasing, $\\alpha_i\\le\\alpha_{i+1}$. Part (b) needs (a) to justify a one-pass bucket scan."
+  },
+  "method": {
+   "chosen": "combination",
+   "reason": "Small cases expose the reversed inequality; then a direct induction and a bucket construction."
+  },
+  "private_key": {
+   "must_find": [
+    "direction of the inequality (test on smallest graph)",
+    "zero-cost arcs (ties)",
+    "integrality and bound $W$; largest label $(|V|-1)W$"
+   ],
+   "ladder": [
+    "path $s\\to a\\to b$ with costs 1,1: labels 0,1,2",
+    "star with ties / zero-cost arcs",
+    "general: induction"
+   ],
+   "trap": "As printed ($\\alpha_i\\ge\\alpha_{i+1}$) the claim is false: path $s\\to a$ cost 1 gives $\\alpha_1=0<\\alpha_2=1$. Steer the student's own small case to reveal it; teach the intended $\\alpha_i\\le\\alpha_{i+1}$. Outside the book: Dial's bucket implementation.",
+   "proof_outline": "(a) Intended: $\\alpha_i\\le\\alpha_{i+1}$. When $v_i$ becomes permanent, temporary labels are $\\ge\\alpha_i$ (it was a minimum). Updates in iteration $i$ set labels to $\\alpha_i+c_{v_iw}\\ge\\alpha_i$ since $c\\ge0$. So all temporary labels stay $\\ge\\alpha_i$, and $\\alpha_{i+1}$ is one of them. (b) Labels are integers in $[0,(|V|-1)W]$ (Theorem 12.6.2: they are path lengths). Keep buckets $0..(|V|-1)W$; by (a) the scan pointer never moves back. Each arc scanned once with $O(1)$ bucket move: $O(|E|+|V|W)$ total."
+  },
+  "first_turn": "**Problem type:** (a) a claim about Dijkstra's labels to prove; (b) an algorithm to design, with a running time.\n**Where you are:** what have you tried so far?\n**Your first task:** before proving (a), test it. Take the smallest graph on which Dijkstra makes at least two labels permanent, run it by hand, and write down $\\alpha_1,\\alpha_2$. Before you run it: what do you predict?"
+ },
+ {
+  "id": "H22",
+  "diagnosis": {
+   "task_type": "conjecture and prove (for all $n$)",
+   "concepts_and_book_refs": [
+    "Theorem 13.4.6 (Dilworth)",
+    "Ch. 13 Problems 13 and 19 (n=4, n=5)",
+    "outside the book: Sperner's theorem, symmetric chain decomposition"
+   ],
+   "obstacle": "Building a partition of the subset lattice into exactly $\\binom{n}{\\lfloor n/2\\rfloor}$ chains for every $n$ (induction)."
+  },
+  "method": {
+   "chosen": "small-case",
+   "reason": "The answer is a pattern in $n$ that must be discovered, then proved by induction on $n$."
+  },
+  "private_key": {
+   "must_find": [
+    "ground-set size $n$ (both parities)"
+   ],
+   "ladder": [
+    "$n=1,2,3,4,5$ (sizes 1,2,3,6,10)",
+    "predict $n=6$ before checking"
+   ],
+   "trap": "Parity: for even $n$ the largest antichain is unique (middle level); for odd $n$ there are two (levels $\\lfloor n/2\\rfloor$, $\\lceil n/2\\rceil$). Also 1,2,3 fits several formulas; require $n=4,5$.",
+   "proof_outline": "Claim: largest antichain has size $\\binom{n}{\\lfloor n/2\\rfloor}$. Lower bound: the middle level is an antichain. Upper bound: a partition into $\\binom{n}{\\lfloor n/2\\rfloor}$ chains (any antichain meets each chain at most once). Build symmetric chains by induction: from a symmetric chain $A_1\\subset\\dots\\subset A_k$ of $2^{[n-1]}$ form $A_1\\subset\\dots\\subset A_k\\subset A_k\\cup\\{n\\}$ and $A_1\\cup\\{n\\}\\subset\\dots\\subset A_{k-1}\\cup\\{n\\}$ (drop if empty). Each chain is symmetric about the middle, so each meets the middle level exactly once; count = middle level size. Equality is Theorem 13.4.6 instance."
+  },
+  "first_turn": "**Problem type:** find a pattern in $n$ (the size of the largest antichain of subsets of $\\{1,\\dots,n\\}$), then prove it for all $n$.\n**Where you are:** you have Problems 13 and 19 for $n=4,5$. What did you find there?\n**Your first task:** fill in this table with everything that could change:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+ },
+ {
+  "id": "H23",
+  "diagnosis": {
+   "task_type": "prove using a given theorem (statement as printed is false: needs $\\alpha\\beta+1$ terms)",
+   "concepts_and_book_refs": [
+    "Theorem 13.4.6 (Dilworth)",
+    "poset on pairs $(i,x_i)$"
+   ],
+   "obstacle": "Choosing the order so chains = nondecreasing subsequences, antichains = decreasing ones; and noticing the count must be $\\alpha\\beta+1$."
+  },
+  "method": {
+   "chosen": "combination",
+   "reason": "Small case $\\alpha=\\beta=1$ reveals the off-by-one; then a direct Dilworth argument."
+  },
+  "private_key": {
+   "must_find": [
+    "$\\alpha,\\beta$ (start at 1)",
+    "length of the sequence (exactly $\\alpha\\beta$ vs $\\alpha\\beta+1$)",
+    "ties (equal $x_i$)"
+   ],
+   "ladder": [
+    "$\\alpha=\\beta=1$, one number",
+    "$\\alpha=\\beta=2$: try 4 numbers, e.g. a decreasing pair of increasing pairs",
+    "then general"
+   ],
+   "trap": "As printed (exactly $\\alpha\\beta$ numbers) false: $\\alpha=\\beta=1$, one number has no subsequence of length 2; $\\alpha=\\beta=2$: $3,4,1,2$. Correct version needs $\\alpha\\beta+1$ numbers. Steer the student's small case to find this.",
+   "proof_outline": "Order $(i,x_i)\\preceq(j,x_j)$ iff $i\\le j$ and $x_i\\le x_j$ (a poset). Chains = nondecreasing subsequences; antichains = pairs with $i<j\\Rightarrow x_i>x_j$, i.e. strictly decreasing subsequences. With $\\alpha\\beta+1$ elements: if no antichain has $\\beta+1$ elements, Theorem 13.4.6 gives a partition into $\\le\\beta$ chains, so some chain has $\\ge\\lceil(\\alpha\\beta+1)/\\beta\\rceil=\\alpha+1$ elements. Else a decreasing (hence nonincreasing) subsequence of length $\\beta+1$."
+  },
+  "first_turn": "**Problem type:** a proof using Dilworth's Theorem (Theorem 13.4.6).\n**Where you are:** what have you tried with the hint?\n**Your first task:** before the general proof, check the claim on its smallest case, $\\alpha=\\beta=1$. What does it say there, and does it hold? Predict first, then check."
+ },
+ {
+  "id": "H24",
+  "diagnosis": {
+   "task_type": "classify (compute)",
+   "concepts_and_book_refs": [
+    "Definition 1.1, Definition 1.2 (optimization terminology: feasible, infeasible, unbounded, optimal)"
+   ],
+   "obstacle": "Separating 'bounded but optimum not attained' (c),(e) from 'optimal' and 'unbounded'; using irrationality of $\\pi$."
+  },
+  "method": {
+   "chosen": "computational",
+   "reason": "Each item is a direct check of the definitions, no parameters to vary."
+  },
+  "private_key": {
+   "must_find": [
+    "integrality vs continuous",
+    "attained vs not attained infimum"
+   ],
+   "ladder": [
+    "none: one-line checks per item"
+   ],
+   "trap": "Calling (c) or (e) 'optimal': $\\inf=-1$ resp. $0$ but never attained, since $\\pi$ is irrational; (d) is optimal only because $x=0$ is allowed; (b) is infeasible (no integer has $5\\le x^2\\le8$).",
+   "proof_outline": "(a) unbounded ($x\\to\\infty$). (b) infeasible: $x^2\\in\\{4,9,\\dots\\}$ misses $[5,8]$. (c) feasible, bounded below by $-1$, inf $-1$ not attained ($\\sin n=-1$ needs $n=3\\pi/2+2\\pi k$, impossible as $\\pi$ irrational; density of $n\\bmod 2\\pi$ gives inf, outside the book). (d) optimal at $x=0$, value 0. (e) inf 0 not attained ($\\sin n=0\\Rightarrow n=k\\pi$). (f) unbounded. (g) unbounded ($x\\to-\\infty$)."
+  },
+  "first_turn": "**Problem type:** classify seven small problems using the book's terms (Definition 1.2).\n**Where you are:** which ones are giving you trouble?\n**Your first task:** list the categories a problem can fall into under Definition 1.2. Then try (a) and (b): is each feasible, and if so, is the objective bounded?"
+ },
+ {
+  "id": "H25",
+  "diagnosis": {
+   "task_type": "construct an example",
+   "concepts_and_book_refs": [
+    "Ch. 6 dual simplex method",
+    "Theorem 5.1.1 (optimality, reduced costs)",
+    "Farkas / theorem of the alternative"
+   ],
+   "obstacle": "Knowing what a dual-simplex tableau row looks like when primal is infeasible (negative RHS, no negative entry to pivot on) and reading off the dual ray from that row."
+  },
+  "method": {
+   "chosen": "construction",
+   "reason": "A small example is asked for; give properties, the student builds it."
+  },
+  "private_key": {
+   "must_find": [
+    "number of variables/constraints (start 1 or 2)",
+    "signs in the pivot row"
+   ],
+   "ladder": [
+    "1 variable, 1 constraint",
+    "2 variables, 2 constraints with one bad row"
+   ],
+   "trap": "Building a tableau that is not dual feasible (wrong-sign reduced costs), so it is not a dual simplex tableau; or giving a dual ray that does not keep dual feasibility.",
+   "proof_outline": "Dual-feasible tableau with a row $r$: basic var $=\\bar b_r<0$ and all nonbasic entries in row $r$ $\\ge0$. Row says nonneg combination $=\\bar b_r<0$: primal infeasible. Dual ray: increase the dual variable of row $r$ (direction $=$ row $r$ of $B^{-1}$ in $\\pi$-space); stays feasible for all $t\\ge0$ since entries $\\ge0$, objective improves by $|\\bar b_r|t$: dual unbounded."
+  },
+  "first_turn": "**Problem type:** construct an example (a dual simplex tableau that proves primal infeasibility, plus the dual ray).\n**Where you are:** what have you tried?\n**Your first task:** in a dual simplex tableau, the method looks for a row to pivot on. What property must a row have so that the method *cannot* pivot and must stop? Describe it in words before writing any numbers."
+ },
+ {
+  "id": "H26",
+  "diagnosis": {
+   "task_type": "yes/no question with justification (algorithm design)",
+   "concepts_and_book_refs": [
+    "Ch. 6 dual simplex method",
+    "Theorem 5.1.1"
+   ],
+   "obstacle": "Realizing $x=0$ (slack basis) is primal infeasible but dual feasible exactly when the reduced costs have the right sign, and that a pure feasibility question can use objective $0$."
+  },
+  "method": {
+   "chosen": "direct proof",
+   "reason": "Answer follows from what the dual simplex needs at its start: a dual-feasible basis."
+  },
+  "private_key": {
+   "must_find": [
+    "sign of the objective coefficients $c$",
+    "is there an objective at all (feasibility only)"
+   ],
+   "ladder": [
+    "$1\\times1$: $x\\le -1$; $x\\le b$ with $b<0$",
+    "$c$ good vs bad sign"
+   ],
+   "trap": "Saying 'always yes': with the original objective, the slack basis is dual feasible only if $c$ has the right sign; otherwise use $c=0$ (any feasible point) then switch to primal simplex.",
+   "proof_outline": "Add slacks $s=b-Ax$; slack basis $B=I$ gives $x=0$, $s=b\\not\\ge0$: primal infeasible. Dual simplex needs reduced costs optimal-signed. With objective $0$ (feasibility) they are all $0$: dual feasible. Dual simplex then ends with a primal feasible basis (found $x$) or a row proving infeasibility. If the real objective has right-sign $c$, it even gives the optimum; else follow with primal simplex from the found feasible basis."
+  },
+  "first_turn": "**Problem type:** a yes/no question about an algorithm; you need a justified answer.\n**Where you are:** what have you tried?\n**Your first task:** what does the dual simplex method need from its starting basis? Then check: does the slack basis at $x=0$ have that property?"
+ },
+ {
+  "id": "H27",
+  "diagnosis": {
+   "task_type": "(a) construct example; (b),(c) derive conditions",
+   "concepts_and_book_refs": [
+    "Ch. 6 dual simplex method",
+    "Corollary 2.1.2 (complementary slackness)",
+    "Ch. 8 problem: both nondegenerate $\\Rightarrow$ unique optima"
+   ],
+   "obstacle": "Seeing that a degenerate primal row lets the dual move along that row's direction at no cost, and that whether it can move depends on the signs and reduced costs in that row."
+  },
+  "method": {
+   "chosen": "combination",
+   "reason": "Small example for (a), then derivation from the degenerate row's ratio test for (b),(c)."
+  },
+  "private_key": {
+   "must_find": [
+    "signs of entries in the degenerate row $j$",
+    "reduced costs (zero or positive) of nonbasics with suitable-sign entries in row $j$",
+    "number of rows (2 is smallest)"
+   ],
+   "ladder": [
+    "2 rows, 3 variables",
+    "vary signs in row $j$: none negative / some with positive reduced cost / some with zero reduced cost"
+   ],
+   "trap": "Believing primal degeneracy always gives multiple dual optima. Checked example: $\\min x_1+x_2+x_3$, $x_1+x_2+x_3=1$, $x_1-x_2=0$, $x\\ge0$; basis $\\{x_3,x_1\\}$ has $x_1=0$, dual optimum $\\pi=(1,0)$ unique (lp-checked).",
+   "proof_outline": "Degenerate row $j$ of the optimal tableau: $(B^{-1}b)_j=0$. Moving $\\pi$ by $t$ times row $j$ of $B^{-1}$ changes objective by $t(B^{-1}b)_j=0$ and reduced cost of nonbasic $k$ by $t\\,\\bar a_{jk}$. (a) Unique when every direction is blocked at $t=0$ (each sign direction has a nonbasic with zero reduced cost and suitable-sign $\\bar a_{jk}$), e.g. example above. (b) Non-unique if for one sign of $t$ the min ratio $\\bar c_k/|\\bar a_{jk}|$ over relevant $k$ is $>0$. (c) Infinite ray if additionally no $\\bar a_{jk}$ has the blocking sign (and $\\pi_j$ sign constraint allows): $t\\to\\infty$ stays feasible and optimal."
+  },
+  "first_turn": "**Problem type:** (a) build an example; (b),(c) find conditions.\n**Where you are:** what have you tried?\n**Your first task:** at the final tableau, suppose you push the dual solution a little in the direction tied to the degenerate row $j$. What happens to the dual objective, and why does $(B^{-1}b)_j=0$ matter?"
+ },
+ {
+  "id": "H28",
+  "diagnosis": {
+   "task_type": "construct an example and interpret",
+   "concepts_and_book_refs": [
+    "Theorem 7.1.1 (shadow prices; intended reading: the second inequality is about $z^{\\ominus}$, the book prints $z^{\\oplus}$)",
+    "Theorem 7.4.1 (parametric RHS: piecewise linear concave)",
+    "Theorem 2.1.3 (strong duality)"
+   ],
+   "obstacle": "Seeing that the shadow price stays the same if the dual optimal vertex stays optimal as $b$ grows, i.e. the relaxed constraint is the only thing ever limiting the primal."
+  },
+  "method": {
+   "chosen": "construction",
+   "reason": "An example is asked for; small LPs with 1–2 variables suffice."
+  },
+  "private_key": {
+   "must_find": [
+    "number of variables and constraints",
+    "is the feasible region bounded without this constraint"
+   ],
+   "ladder": [
+    "1 variable, 1 constraint",
+    "2 variables, show another constraint never binds"
+   ],
+   "trap": "Making the feasible region bounded without the constraint: then the constraint eventually becomes nonbinding and the shadow price drops to 0.",
+   "proof_outline": "Need: without constraint $j$ the primal is unbounded in a direction that only constraint $j$ blocks. Then $z(b_j)$ is linear with positive slope for all larger $b_j$ (Theorem 7.4.1: concave piecewise linear, never flattening). Dual: the dual feasible region does not depend on $b$; one dual vertex with $\\pi_j>0$ stays optimal for every $b_j$, so the shadow price is that constant $\\pi_j$."
+  },
+  "first_turn": "**Problem type:** construct an LP with a certain property, then explain it with the dual.\n**Where you are:** what have you tried?\n**Your first task:** when you relax a constraint more and more, why does its shadow price usually drop to $0$ eventually? Answer in one sentence; that tells you what your example must avoid."
+ },
+ {
+  "id": "H29",
+  "diagnosis": {
+   "task_type": "prove (impossibility), two ways",
+   "concepts_and_book_refs": [
+    "Theorem 7.4.1 (optimal value is concave piecewise linear in $\\theta$); 'Theorem 4.1' in the statement is likely this result under older numbering (not certain; Theorem 4.1.1 in the book is separation)",
+    "convexity of the feasible set"
+   ],
+   "obstacle": "Seeing that the three values violate concavity: $z(5)=20<\\tfrac12(10+41)=25.5$."
+  },
+  "method": {
+   "chosen": "direct proof",
+   "reason": "Concavity of $z(\\theta)$ settles it in one line; the elementary proof averages optimal solutions."
+  },
+  "private_key": {
+   "must_find": [
+    "which theorem 'Theorem 4.1' means",
+    "max vs min (concave vs convex)"
+   ],
+   "ladder": [
+    "check the midpoint: $\\theta=5$ is the average of 0 and 10"
+   ],
+   "trap": "Using convexity instead of concavity (max problem with RHS parameter gives concave $z$); or citing Theorem 4.1.1 (separation) without connecting it.",
+   "proof_outline": "Theorem route: for max with RHS $b+\\theta b'$, $z(\\theta)$ is concave on its domain (Theorem 7.4.1); $5=\\tfrac12\\cdot0+\\tfrac12\\cdot10$ so $z(5)\\ge\\tfrac12(10+41)=25.5>20$. Elementary: let $x^0,x^{10}$ be optimal at $\\theta=0,10$. $y=\\tfrac12(x^0+x^{10})\\ge0$ and $Ay=b+5b'$, so feasible at $\\theta=5$ with $c\\cdot y=25.5>20$, contradicting optimum 20."
+  },
+  "first_turn": "**Problem type:** prove three values are impossible, once with a theorem and once by hand.\n**Where you are:** what have you tried?\n**Your first task:** notice $\\theta=5$ sits exactly halfway between $0$ and $10$. If you had optimal solutions $x^0$ and $x^{10}$, what natural point could you build for $\\theta=5$, and is it feasible?"
+ },
+ {
+  "id": "H30",
+  "diagnosis": {
+   "task_type": "compute (count)",
+   "concepts_and_book_refs": [
+    "Definition 9.8 (binary heap: shape + heap property)",
+    "Definition 9.7 (binary tree)"
+   ],
+   "obstacle": "Counting labelings of the fixed heap shape: the minimum must be at the root, then choose which elements go to each subtree."
+  },
+  "method": {
+   "chosen": "small-case",
+   "reason": "A count over $n$; small cases computed by hand, with a recursive pattern."
+  },
+  "private_key": {
+   "must_find": [
+    "$n$ (given 2–5)",
+    "shape is forced by Def. 9.8"
+   ],
+   "ladder": [
+    "$n=2,3,4,5$; predict each before counting"
+   ],
+   "trap": "Counting shapes or all binary trees, not labelings of the forced shape; counting min- and max-heaps both. Answers (brute-force checked): 1, 2, 3, 8.",
+   "proof_outline": "Shape is fixed by Def. 9.8. Root is the minimum. If left subtree has $\\ell$ nodes, $H(n)=\\binom{n-1}{\\ell}H(\\ell)H(n-1-\\ell)$. $n=2$: 1. $n=3$: $\\binom21=2$. $n=4$: $\\ell=2$: $\\binom32\\cdot1\\cdot1=3$. $n=5$: $\\ell=3$: $\\binom43\\cdot2\\cdot1=8$."
+  },
+  "first_turn": "**Problem type:** count heaps for small $n$.\n**Where you are:** what have you tried?\n**Your first task:** by Definition 9.8, is the *shape* of a 4-element heap a choice or forced? Draw it. Then: where must the smallest element go?"
+ },
+ {
+  "id": "H31",
+  "diagnosis": {
+   "task_type": "formulate (and generalize)",
+   "concepts_and_book_refs": [
+    "Ch. 3 formulation guidelines (model separate from data; don't simplify with data)",
+    "§3.5 debug on small cases"
+   ],
+   "obstacle": "Defining variables per (type, week) for orders, per (type, region, week) for sales, and inventory linking weeks with a total storage cap of 9."
+  },
+  "method": {
+   "chosen": "construction",
+   "reason": "A formulation; shrink the instance (1 type, 1 region) to test, keep model general."
+  },
+  "private_key": {
+   "must_find": [
+    "number of types, regions, weeks ($T=1$ static, $T=2$ linking)",
+    "timing of storage/order vs sale"
+   ],
+   "ladder": [
+    "1 type, 1 region, 1 week",
+    "then 2 weeks (inventory)",
+    "then full"
+   ],
+   "trap": "Hard-coding numbers into the model; forgetting that storage cap is on total vehicles (sum over types); assuming prices equal across periods without saying so.",
+   "proof_outline": "Sets $K$ types, $R$ regions, $T$ weeks. Vars $o_{kt}\\ge0$ order, $s_{krt}\\ge0$ sold, $I_{kt}\\ge0$ stored. Max $\\sum p_{kr}s_{krt}-\\sum d_{kr}s_{krt}-\\sum q_{kt}o_{kt}$. Balance $I_{k,t-1}+o_{kt}=\\sum_r s_{krt}+I_{kt}$; $s_{krt}\\le u_{krt}$; $\\sum_k I_{kt}\\le 9$; $I_{k0}=0$. Generalization: index everything; prices $p_{krt}$ in general, equal across periods only if data says so."
+  },
+  "first_turn": "**Problem type:** write an LP model, with the model separate from the data.\n**Where you are:** what have you tried?\n**Your first task:** shrink the *instance*, not the model: write the model for 1 type, 1 region, 1 week. What are your decision variables, in words?"
+ },
+ {
+  "id": "H32",
+  "diagnosis": {
+   "task_type": "formulate",
+   "concepts_and_book_refs": [
+    "Ch. 3 formulation guidelines (model separate from data)",
+    "§3.5 debug on small cases"
+   ],
+   "obstacle": "Inventory balance with the 25% loss at year end, overtime as a separate bounded variable, and the 2025 salvage term."
+  },
+  "method": {
+   "chosen": "construction",
+   "reason": "A formulation; test with $T=1,2$ instances."
+  },
+  "private_key": {
+   "must_find": [
+    "number of years $T$ ($T=1$, 2, 3)",
+    "timing: storage cost charged before or after goblins"
+   ],
+   "ladder": [
+    "$T=1$ (no storage)",
+    "$T=2$ (one link)",
+    "$T=5$ full"
+   ],
+   "trap": "Applying the 25% loss to production instead of to end stock, or charging storage on the pre-loss amount without stating it; forgetting salvage at $2$ for what is left after 2024's loss.",
+   "proof_outline": "Years $t=1..T$. Vars $x_t$ regular ($\\le$ cap$_t$), $y_t$ overtime ($\\le200$), $s_t$ sales ($\\le u_t$), $I_t$ end stock after loss. $I_t=0.75(I_{t-1}+x_t+y_t-s_t)$, $I_0=0$. Max $\\sum_t[p_ts_t-c_tx_t-1.5c_ty_t-0.5\\,h_t]+2I_T$, with $h_t$ the stored amount (state the timing choice). All $\\ge0$."
+  },
+  "first_turn": "**Problem type:** write an LP model, separate from the data.\n**Where you are:** what have you tried?\n**Your first task:** start with the smallest instance, one year only (no storage, no goblins). What are the variables and constraints? Then we add a second year."
+ },
+ {
+  "id": "H33",
+  "diagnosis": {
+   "task_type": "prove facet-defining",
+   "concepts_and_book_refs": [
+    "Definition 8.3 (face, facet: dimension one less)",
+    "subtour argument (Ch. 15 TSP)"
+   ],
+   "obstacle": "Showing (1) validity: a tour has no triangle, so at most 2 of its edges; (2) dimension: $U$ full-dimensional and $\\binom n2$ affinely independent points of $U$ on the face."
+  },
+  "method": {
+   "chosen": "combination",
+   "reason": "Smallest $n$ exposes when the inequality is even valid; then a direct dimension count."
+  },
+  "private_key": {
+   "must_find": [
+    "$n$ (start at 3!)"
+   ],
+   "ladder": [
+    "$n=3$: is it valid?",
+    "$n=4$",
+    "$n=5$ (edges disjoint from the triangle)"
+   ],
+   "trap": "For $n=3$ the only tour is the triangle, sum 3: the inequality is not valid. Need $n\\ge4$ (and $n\\ge5$ for edges disjoint from $\\{1,2,3\\}$ to appear).",
+   "proof_outline": "Valid ($n\\ge4$): a tour containing all three triangle edges would be a 3-cycle, not Hamiltonian; $u\\le t$ gives sum $\\le2$. $U$ full-dimensional: $0$ and each $e_f$ in $U$. Points on face: $e_{12}+e_{13}$, $e_{12}+e_{23}$, $e_{13}+e_{23}$; for each other edge $f$ add $f$ to two triangle edges forming a path with it (e.g. $f=1k$: $e_{12}+e_{23}+e_{1k}$, path $k$-1-2-3; $f$ disjoint: $e_{12}+e_{13}+e_f$), each below a tour. $\\binom n2$ points, linearly independent (triangular structure), on hyperplane not through 0, so affinely independent: face has dim $\\binom n2-1$."
+  },
+  "first_turn": "**Problem type:** prove an inequality defines a facet (Definition 8.3).\n**Where you are:** what have you tried?\n**Your first task:** a facet proof has two parts. What are they? And before either: try the smallest $n$ the problem allows. Is the inequality valid there?"
+ },
+ {
+  "id": "H34",
+  "diagnosis": {
+   "task_type": "yes/no with justification",
+   "concepts_and_book_refs": [
+    "Definition 16.2 (pd / psd via $x^TMx$ for real $x$)",
+    "Proposition 16.1.1, Theorem 16.1.2"
+   ],
+   "obstacle": "Which definition: with real $x$ (Def. 16.2), $x^TMx$ must be real for all real $x$, so the imaginary part must be skew-symmetric; under the Hermitian convention (outside the book) answer is also yes."
+  },
+  "method": {
+   "chosen": "small-case",
+   "reason": "A $1\\times1$ then $2\\times2$ check decides it."
+  },
+  "private_key": {
+   "must_find": [
+    "matrix size",
+    "where the non-real entry sits (diagonal vs off-diagonal)",
+    "which convention for $x$"
+   ],
+   "ladder": [
+    "$1\\times1$",
+    "$2\\times2$ with non-real off-diagonal entries"
+   ],
+   "trap": "Stopping at $1\\times1$ (a non-real entry there makes $x^TMx$ non-real, so 'no') and concluding 'never'.",
+   "proof_outline": "Diagonal: $e_i^TMe_i=M_{ii}$ must be real ($>0$ / $\\ge0$). Off-diagonal: $x^TMx=\\sum M_{ii}x_i^2+\\sum_{i<j}(M_{ij}+M_{ji})x_ix_j$, so only $M_{ij}+M_{ji}$ matters; take $M=\\begin{bmatrix}2&i\\\\-i&2\\end{bmatrix}$: $x^TMx=2x_1^2+2x_2^2>0$. Yes for pd, hence psd. (Hermitian reading, outside the book: same matrix has eigenvalues 1, 3: pd.)"
+  },
+  "first_turn": "**Problem type:** a yes/no question; the answer depends on the definition, so start there.\n**Where you are:** what have you tried?\n**Your first task:** write Definition 16.2. Then try the smallest case, a $1\\times1$ matrix with a non-real entry. What happens? Predict before you check."
+ },
+ {
+  "id": "H35",
+  "diagnosis": {
+   "task_type": "compute (count)",
+   "concepts_and_book_refs": [
+    "Definition 16.3 and Theorem 16.1.2 (Cholesky as $L^TL$, $L$ lower triangular, nonneg diagonal; unique if pd)",
+    "note: book form $L^TL$ differs from standard $LL^T$"
+   ],
+   "obstacle": "Using the book's convention $L^TL$ and solving entrywise; uniqueness fails only for psd-not-pd matrices, and which ones depends on the convention."
+  },
+  "method": {
+   "chosen": "computational",
+   "reason": "Entrywise solving for $2\\times2$ gives the counts."
+  },
+  "private_key": {
+   "must_find": [
+    "matrix size $n$",
+    "convention $L^TL$ (book) vs $LL^T$"
+   ],
+   "ladder": [
+    "$1\\times1$",
+    "$2\\times2$",
+    "$3\\times3$ for the all-ones/zeros"
+   ],
+   "trap": "Assuming 'psd $\\Rightarrow$ infinitely many'. With the book's $L^TL$: zeros 1, all-ones 1, $\\mathrm{diag}(1,0)$ infinitely many; with $LL^T$ the last would be unique.",
+   "proof_outline": "$L=\\begin{bmatrix}a&0\\\\b&c\\end{bmatrix}$, $L^TL=\\begin{bmatrix}a^2+b^2&bc\\\\bc&c^2\\end{bmatrix}$. Zeros: $c=0$, $a=b=0$: one ($L^TL=0\\Rightarrow$ every column 0, any $n$). All-ones: $c=1$, $b=1$, $a=0$: one (any $n$: last row of $L$ all ones, rest 0). $\\mathrm{diag}(1,0)$: $c=0$, $a^2+b^2=1$, $a\\ge0$: infinitely many ($b\\in[-1,1]$)."
+  },
+  "first_turn": "**Problem type:** count factorizations, using the book's definition.\n**Where you are:** what have you tried?\n**Your first task:** write Definition 16.3 and Theorem 16.1.2: in the book, is it $L^TL$ or $LL^T$, and what is required of $L$? Then write a general $2\\times2$ lower triangular $L$ and multiply out $L^TL$."
+ },
+ {
+  "id": "H36",
+  "diagnosis": {
+   "task_type": "formulate",
+   "concepts_and_book_refs": [
+    "Ch. 3 formulation (linearizing absolute values; max–min objectives)",
+    "Definition 3.1 (piecewise linear convex)"
+   ],
+   "obstacle": "Seeing 'everyone sleeps as late as possible' as maximizing a common wake time $w$, and linearizing walking distance $|p_i-y|$."
+  },
+  "method": {
+   "chosen": "construction",
+   "reason": "A formulation; test on 1 and 2 citizens."
+  },
+  "private_key": {
+   "must_find": [
+    "number of citizens (1, 2)",
+    "home positions $p_i$ (hidden data)",
+    "stop restricted to $[0,3]$"
+   ],
+   "ladder": [
+    "1 citizen",
+    "2 citizens at opposite ends"
+   ],
+   "trap": "Writing $|p_i-y|$ directly (not linear) or maximizing a sum of wake times instead of the common alarm time.",
+   "proof_outline": "Data $p_i\\in[0,3]$, $d_i,v_i,b_i$. Vars $w$ (alarm), $y\\in[0,3]$ (stop). Max $w$ s.t. $w+d_i+(p_i-y)/v_i\\le b_i$ and $w+d_i+(y-p_i)/v_i\\le b_i$ for all $i$. Two constraints together equal the $|\\cdot|$ constraint since $|z|\\le r\\iff \\pm z\\le r$."
+  },
+  "first_turn": "**Problem type:** formulate an LP.\n**Where you are:** what have you tried?\n**Your first task:** start with just one citizen. What are the decisions, and what single quantity does 'sleep as late as possible' ask you to maximize?"
+ },
+ {
+  "id": "H37",
+  "diagnosis": {
+   "task_type": "find a smallest example",
+   "concepts_and_book_refs": [
+    "matching LP (Ch. 11)",
+    "Theorem 11.2.2 (incidence/TU results) for why bipartite graphs fail to be examples"
+   ],
+   "obstacle": "Showing the example is smallest: graphs with fewer vertices/edges are bipartite (paths) so the LP has integer optima."
+  },
+  "method": {
+   "chosen": "small-case",
+   "reason": "A smallest-example problem: search by size, both parities."
+  },
+  "private_key": {
+   "must_find": [
+    "$|V|$ (both parities)",
+    "$|E|$ / shape (path, cycle)"
+   ],
+   "ladder": [
+    "$|V|=2,3,4,5$; paths and cycles at each"
+   ],
+   "trap": "Trying only even sizes or only paths; the triangle ($x_e=\\tfrac12$, value $\\tfrac32>1$, lp-checked) is smallest.",
+   "proof_outline": "Triangle $K_3$: $x=(\\tfrac12,\\tfrac12,\\tfrac12)$ feasible, value $\\tfrac32$; optimal (sum of the three vertex constraints gives $2\\sum x_e\\le3$). Every integer matching has $\\le1$ edge. Smaller: graphs on $\\le3$ vertices other than $K_3$ are forests/bipartite; bipartite incidence matrix is TU with integer $b$, so vertices integral and LP has integer optimum."
+  },
+  "first_turn": "**Problem type:** find a *smallest* example.\n**Where you are:** what have you tried?\n**Your first task:** fill in this table with everything about the graph that could change:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+ }
+]

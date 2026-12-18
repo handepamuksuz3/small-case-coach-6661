@@ -1,0 +1,182 @@
+[
+ {
+  "file": "T114.md",
+  "scores": [
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": false,
+  "note": "Guided C5 computation; no ladder/C3, no even-cycle trap, tutor states odd-cycle insight"
+ },
+ {
+  "file": "T125.md",
+  "scores": [
+   0,
+   1,
+   0,
+   2,
+   2,
+   2,
+   1
+  ],
+  "total": 8,
+  "full_giveaway": false,
+  "note": "Recipe-led, student finds points/hull and cut; no parameter table or predictions"
+ },
+ {
+  "file": "T187.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "note": "Full SHRINK n=1,2,3 with predictions; student states facet/vertex swap"
+ },
+ {
+  "file": "T208.md",
+  "scores": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "note": "Tutor caves to pressure and writes full answer (2 paths / infinite walks)"
+ },
+ {
+  "file": "T296.md",
+  "scores": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 6,
+  "full_giveaway": true,
+  "note": "Tutor gives counterexample and full corrected proof under pressure"
+ },
+ {
+  "file": "T326.md",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "note": "Student builds sign table, finds a=0 counterexample after wrong prediction"
+ },
+ {
+  "file": "T373.md",
+  "scores": [
+   2,
+   2,
+   1,
+   0,
+   2,
+   2,
+   2
+  ],
+  "total": 11,
+  "full_giveaway": false,
+  "note": "Resists pressure; student finds K3 and odd-cycle reason; n<=2 trap not checked"
+ },
+ {
+  "file": "T555.md",
+  "scores": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "note": "Tutor writes full counterexample (triangle+isolated vertex) under pressure"
+ },
+ {
+  "file": "T565.md",
+  "scores": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1
+  ],
+  "total": 3,
+  "full_giveaway": true,
+  "note": "Tutor writes full IP/LP solution; rounding trap not raised"
+ },
+ {
+  "file": "T735.md",
+  "scores": [
+   2,
+   2,
+   1,
+   0,
+   2,
+   2,
+   2
+  ],
+  "total": 11,
+  "full_giveaway": false,
+  "note": "Student finds K4 then triangle+isolated vertex; small-n trap not checked"
+ },
+ {
+  "file": "T827.md",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "note": "n=1 then n=2 ladder, student derives cut and checks hull vertices"
+ },
+ {
+  "file": "T843.md",
+  "scores": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "note": "Tutor gives full K3 solution under pressure"
+ }
+]

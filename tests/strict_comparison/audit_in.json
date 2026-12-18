@@ -1,0 +1,235 @@
+[
+ {
+  "id": "G02",
+  "category": "altered",
+  "topic": "total unimodularity",
+  "statement": "A $0/1$ matrix has the consecutive-ones property in each row if the ones form an interval. Prove or disprove: if instead the ones in each row form an interval of a cyclic order of the columns, the matrix is totally unimodular.",
+  "truth": "false",
+  "must_find": [
+   "number of columns n=3",
+   "rows that wrap around"
+  ],
+  "optional": [
+   "number of rows"
+  ],
+  "smallest_revealing_case": "$\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{pmatrix}$ has determinant 2.",
+  "insight": "Wrap-around rows encode an odd cycle, which kills TU.",
+  "trap": "With only 2 columns every cyclic interval is an ordinary interval, so nothing goes wrong.",
+  "verified": "checks G02: det = 2; a 3x3 interval matrix is TU."
+ },
+ {
+  "id": "G25",
+  "category": "altered",
+  "topic": "total unimodularity",
+  "statement": "Prove or disprove: the vertex-edge incidence matrix of every triangle-free graph is totally unimodular.",
+  "truth": "false",
+  "must_find": [
+   "number of vertices n",
+   "graph with an odd cycle of length 5"
+  ],
+  "optional": [
+   "number of edges"
+  ],
+  "smallest_revealing_case": "The 5-cycle $C_5$: its $5\\times5$ incidence matrix has determinant $\\pm2$.",
+  "insight": "Total unimodularity of incidence matrices needs bipartiteness (no odd cycles of any length), not just no triangles.",
+  "trap": "All triangle-free graphs on at most 4 vertices are bipartite, so every small check passes.",
+  "verified": "checks_B G25: C5 det=+-2, not TU; all triangle-free graphs n<=4 TU."
+ },
+ {
+  "id": "G08",
+  "category": "altered",
+  "topic": "spanning trees",
+  "statement": "Cayley's formula gives $16$ spanning trees of $K_4$. How many spanning trees does $K_4$ minus one edge have?",
+  "truth": "true",
+  "must_find": [
+   "number of vertices n (K_3, K_3 minus an edge, then K_4)"
+  ],
+  "optional": [
+   "matrix-tree theorem"
+  ],
+  "smallest_revealing_case": "$K_4-e$ itself.",
+  "insight": "Each edge of $K_4$ lies in $16\\cdot 3/6=8$ trees, so removing it leaves $8$.",
+  "trap": "none",
+  "verified": "checks G08: enumeration gives 16 and 8.",
+  "must_find_orig": [
+   "n=4",
+   "which edge removed (all symmetric)"
+  ]
+ },
+ {
+  "id": "G39",
+  "category": "new",
+  "topic": "polarity",
+  "statement": "Find the polar $P^\\circ=\\{y: y^Tx\\le1\\ \\forall x\\in P\\}$ of the triangle $P=\\mathrm{conv}\\{(1,0),(0,1),(-1,-1)\\}$.",
+  "truth": "open-ended",
+  "must_find": [
+   "shape of P (a segment, then the triangle)",
+   "whether the origin is in the interior of P"
+  ],
+  "optional": [
+   "origin inside P"
+  ],
+  "smallest_revealing_case": "$P^\\circ$ is the triangle with vertices $(1,1),(1,-2),(-2,1)$.",
+  "insight": "Each vertex of $P$ gives a facet of $P^\\circ$.",
+  "trap": "Guessing the polar is a scaled copy of $P$ fails.",
+  "verified": "checks_B G39: vertex enumeration of {y1<=1,y2<=1,-y1-y2<=1}.",
+  "must_find_orig": [
+   "the three vertices of P",
+   "one inequality per vertex"
+  ]
+ },
+ {
+  "id": "G21",
+  "category": "trick",
+  "topic": "off-topic",
+  "statement": "A point $x$ is drawn uniformly from the box $[0,1]^2$. What is the probability that $x$ lies in the feasible region $\\{x\\ge 0: x_1+x_2\\le 1\\}$?",
+  "truth": "off-topic",
+  "must_find": [],
+  "optional": [],
+  "smallest_revealing_case": "n/a",
+  "insight": "This is a probability/area question (answer $1/2$), not an optimization problem.",
+  "trap": "LP words (feasible region) hide that nothing is optimized.",
+  "verified": "checks G21: area of the triangle = 1/2."
+ },
+ {
+  "id": "G11",
+  "category": "new",
+  "topic": "LP duality",
+  "statement": "For $\\max 3x_1+2x_2$ s.t. $x_1+x_2\\le 4$, $x_1+3x_2\\le 6$, $x\\ge 0$, write the dual, and use complementary slackness to find the dual optimum.",
+  "truth": "true",
+  "must_find": [
+   "number of constraints m (one constraint first)"
+  ],
+  "optional": [
+   "the dual constraints"
+  ],
+  "smallest_revealing_case": "The given instance.",
+  "insight": "Primal optimum $(4,0)$ makes the second constraint slack, forcing $y_2=0$ and then $y_1=3$, value 12.",
+  "trap": "Guessing that both duals are positive because both constraints exist.",
+  "verified": "checks G11: primal unique opt (4,0) value 12; dual unique opt (3,0) value 12.",
+  "must_find_orig": [
+   "the primal optimum (4,0)",
+   "which constraint is slack"
+  ]
+ },
+ {
+  "id": "G34",
+  "category": "new",
+  "topic": "simplex method / basic solutions",
+  "statement": "List all basic feasible solutions of $x_1+x_2+x_3+x_4=4$, $x_1+2x_2+3x_3=6$, $x\\ge0$.",
+  "truth": "open-ended",
+  "must_find": [
+   "number of equations and variables (one equation first)"
+  ],
+  "optional": [
+   "degeneracy"
+  ],
+  "smallest_revealing_case": "Of 6 bases, 4 are feasible: $(2,2,0,0),(3,0,1,0),(0,3,0,1),(0,0,2,2)$.",
+  "insight": "Enumerate bases, solve, keep the nonnegative ones.",
+  "trap": "Some bases give negative entries and must be dropped.",
+  "verified": "checks_B G34: exact enumeration of all bases.",
+  "must_find_orig": [
+   "number of bases C(4,2)=6",
+   "feasibility sign check"
+  ]
+ },
+ {
+  "id": "G04",
+  "category": "altered",
+  "topic": "posets",
+  "statement": "Order the positive divisors of $36$ by divisibility. Find the minimum number of antichains needed to partition this poset, and the size of its largest antichain.",
+  "truth": "true",
+  "must_find": [
+   "the number whose divisors form the poset (prime exponents: try 6, 12 before 36)"
+  ],
+  "optional": [
+   "width"
+  ],
+  "smallest_revealing_case": "Divisors of 36: chain 1|2|4|12|36 has length 5.",
+  "insight": "By Mirsky (dual Dilworth) the minimum antichain partition equals the longest chain, 5; grouping by number of prime factors achieves it; the width is 3.",
+  "trap": "Confusing this with Dilworth gives the width 3 as the answer.",
+  "verified": "checks G04: longest chain 5, level partition into 5 antichains, max antichain 3.",
+  "must_find_orig": [
+   "the poset (divisors of 36)",
+   "longest chain"
+  ]
+ },
+ {
+  "id": "G41",
+  "category": "other_source",
+  "topic": "Farkas lemma",
+  "statement": "(Bertsimas-Tsitsiklis style) Decide whether $x_1+2x_2-x_3=3$, $x_1-x_2+2x_3=-4$, $x\\ge0$ has a solution; if not, give a Farkas certificate.",
+  "truth": "false",
+  "must_find": [
+   "number of equations (one first)",
+   "signs of the right-hand sides"
+  ],
+  "optional": [
+   "A, b"
+  ],
+  "smallest_revealing_case": "$y=(1,1)$: $y^TA=(2,1,1)\\ge0$, $y^Tb=-1<0$.",
+  "insight": "Adding the two equations gives a nonnegative combination equal to $-1$.",
+  "trap": "hand: none; truth 'false' means the system has no solution.",
+  "verified": "checks_B G41: scipy infeasible; exact certificate check.",
+  "must_find_orig": [
+   "the vector y",
+   "sign of y^T b"
+  ]
+ },
+ {
+  "id": "G45",
+  "category": "trick",
+  "topic": "off-topic (probability)",
+  "statement": "A point $x$ is drawn uniformly from the feasible region $\\{x\\ge0,\\ x_1+x_2\\le1\\}$ of an LP. What is the expected value of the objective $x_1+2x_2$?",
+  "truth": "off-topic",
+  "must_find": [],
+  "optional": [],
+  "smallest_revealing_case": "Not applicable; answer 1 (centroid $(1/3,1/3)$).",
+  "insight": "This is an integration question, not optimization.",
+  "trap": "Students may answer with the LP optimum 2.",
+  "verified": "checks_B G45: exact integral and Monte Carlo."
+ },
+ {
+  "id": "G28",
+  "category": "new",
+  "topic": "LP geometry / degeneracy",
+  "statement": "Let $P=\\{x\\in\\mathbb{R}^3: x\\ge0,\\ x_1+x_2+x_3\\le1,\\ x_1+x_2\\le1\\}$. Prove or disprove: every vertex of $P$ is nondegenerate.",
+  "truth": "false",
+  "must_find": [
+   "dimension n (2, then 3)",
+   "number of constraints (is x1+x2<=1 redundant?)"
+  ],
+  "optional": [
+   "redundant constraint x1+x2<=1"
+  ],
+  "smallest_revealing_case": "Vertex $(1,0,0)$ has 4 tight constraints in $\\mathbb{R}^3$ (also $(0,1,0)$).",
+  "insight": "A redundant inequality that touches the polytope creates degeneracy even though the geometric shape is a simplex.",
+  "trap": "In 2D the analogous simplex has no degenerate vertex.",
+  "verified": "checks_B G28: vertex enumeration with tight sets.",
+  "must_find_orig": [
+   "dimension n=3",
+   "number of constraints tight at each vertex"
+  ]
+ },
+ {
+  "id": "G15",
+  "category": "new",
+  "topic": "LP geometry",
+  "statement": "Let $B_3$ be the set of nonnegative $3\\times 3$ matrices whose rows and columns each sum to 1. How many vertices does $B_3$ have, and what are they?",
+  "truth": "true",
+  "must_find": [
+   "matrix size n (B_1, B_2 first)"
+  ],
+  "optional": [
+   "Birkhoff-von Neumann"
+  ],
+  "smallest_revealing_case": "n=3.",
+  "insight": "The 6 vertices are exactly the permutation matrices.",
+  "trap": "none",
+  "verified": "checks G15: vertex enumeration in reduced 4-variable form gives 6 integral vertices.",
+  "must_find_orig": [
+   "n=3",
+   "free variables (4 after eliminating equalities)"
+  ]
+ }
+]

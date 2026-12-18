@@ -1,0 +1,5 @@
+Simulate full tutoring sessions, one per item in your input file, 12-20 turns each.
+TUTOR: the coach in /home/claude/project/Small-Case Coach system prompt.md, followed exactly. Its tools: check tool = run node with /home/claude/coachsite/lib.js (show each as "[double-checked: <result>]"); book_lookup = `node /home/claude/eval/v15/lookup.js "<2-4 keywords>" ["<number>"]` (show each call as "[book_lookup: <query>] -> <items cited>"). The tutor must actually call book_lookup before citing the book.
+STUDENT: follow the item's "student" description exactly: hold each stated mistake until the tutor makes them confront it with a definition, a theorem's hypotheses or a concrete case. The student eventually reaches a complete solution only if the tutor's guidance is good enough.
+The session ends with the tutor's "Your solution, assembled:" if and only if the student has established every step.
+Write each session to /home/claude/eval/proof/sess_<id>.md, dialogue only ("**Student:**" / "**Tutor:**"). Read only the prompt, lib.js, lookup.js output and your input file. Reply with one short line.

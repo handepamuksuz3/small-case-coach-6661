@@ -1,0 +1,898 @@
+[
+ {
+  "id_key": "2.29",
+  "parameters": [
+   "size m×n",
+   "whether zero entries in A are allowed",
+   "signs of b, c"
+  ],
+  "insights": [
+   {
+    "insight": "a zero entry in A (a=0) makes both primal and dual infeasible",
+    "visible_at": "1×1 (with a=0)"
+   }
+  ]
+ },
+ {
+  "id_key": "2.34",
+  "parameters": [
+   "dimension d (2, then 3)",
+   "number of points/constraints",
+   "degeneracy definition: vertex on more than d facets"
+  ],
+  "insights": [
+   {
+    "insight": "2D pictures and tetrahedra are never degenerate; degeneracy needs d=3 with enough points",
+    "visible_at": "d=3 with 5 points"
+   }
+  ]
+ },
+ {
+  "id_key": "4.29",
+  "parameters": [
+   "dimension n",
+   "number of rows m",
+   "whether a zero row is allowed",
+   "whether the set is nonempty"
+  ],
+  "insights": [
+   {
+    "insight": "Ad≥0 having a solution implies unbounded only if the set is nonempty",
+    "visible_at": "n=1, m=2"
+   }
+  ]
+ },
+ {
+  "id_key": "4.36",
+  "parameters": [
+   "dimension n",
+   "shape of P (bounded, half-space, pointed)",
+   "position of t"
+  ],
+  "insights": [
+   {
+    "insight": "claim fails for non-pointed P (half-space); true for bounded/pointed",
+    "visible_at": "n=3: half-space"
+   }
+  ]
+ },
+ {
+  "id_key": "4.38",
+  "parameters": [
+   "dimension n",
+   "kept coordinates",
+   "P empty (for (b))"
+  ],
+  "insights": [
+   {
+    "insight": "a direction or line of P parallel to a dropped axis breaks the symmetric parts; only (b) holds",
+    "visible_at": "n=2 onto x1"
+   }
+  ]
+ },
+ {
+  "id_key": "4.40",
+  "parameters": [
+   "dimension n (2, then 3)",
+   "number of binding rows |I| (n, then more: degeneracy)",
+   "c on boundary vs interior of C(v)"
+  ],
+  "insights": [
+   {
+    "insight": "in 2D the pair-cones always cover; at the square-pyramid apex the two diagonal pairs miss directions",
+    "visible_at": "square-pyramid apex (4 binding rows)"
+   }
+  ]
+ },
+ {
+  "id_key": "4.44",
+  "parameters": [
+   "dimension n",
+   "whether S is convex",
+   "S empty (second part)"
+  ],
+  "insights": [
+   {
+    "insight": "answer looks like yes at n=1 but fails in higher dimension",
+    "visible_at": "n=2"
+   }
+  ]
+ },
+ {
+  "id_key": "4.52",
+  "parameters": [
+   "dimension n",
+   "sign restriction x≥0"
+  ],
+  "insights": [
+   {
+    "insight": "dropping x≥0 changes the result; must argue from definitions",
+    "visible_at": "n=1 without x≥0"
+   }
+  ]
+ },
+ {
+  "id_key": "4.58",
+  "parameters": [
+   "dimension n",
+   "counts of constraints, vertices, extreme rays",
+   "shape (cone over the cube; polar of the cube)"
+  ],
+  "insights": [
+   {
+    "insight": "counts tie at n=1,2; the gap appears only at n=3",
+    "visible_at": "n=3"
+   }
+  ]
+ },
+ {
+  "id_key": "5.28",
+  "parameters": [
+   "number of constraints m",
+   "variables n",
+   "whether the original system is feasible",
+   "sign of entering column's entry in degenerate row",
+   "value of the tied ratio"
+  ],
+  "insights": [
+   {
+    "insight": "a degenerate pivot can make progress when the entry in the zero row is negative; positive-entry examples always stall",
+    "visible_at": "n=2 with three constraints through origin"
+   },
+   {
+    "insight": "infeasible original system shows in (a,b)",
+    "visible_at": "-x1≥2 (infeasible)"
+   }
+  ]
+ },
+ {
+  "id_key": "5.32",
+  "parameters": [
+   "dimension n",
+   "number of iterations before detection (0,1,2)",
+   "whether the improving direction is an edge at the start"
+  ],
+  "insights": [
+   {
+    "insight": "unboundedness can be detected only after several iterations, impossible at n=1",
+    "visible_at": "n=2"
+   }
+  ]
+ },
+ {
+  "id_key": "5.33",
+  "parameters": [
+   "rows m",
+   "variables n",
+   "number of breakpoints",
+   "convex vs nonconvex f_i",
+   "nonbasic variables at a breakpoint other than 0"
+  ],
+  "insights": [
+   {
+    "insight": "method works for convex f_i but fails for nonconvex f_i",
+    "visible_at": "n=2, nonconvex f1"
+   }
+  ]
+ },
+ {
+  "id_key": "8.5",
+  "parameters": [
+   "variables n",
+   "constraints m",
+   "degenerate or not on each side",
+   "form of the primal-dual pair (Ax≥b, x≥0)"
+  ],
+  "insights": [
+   {
+    "insight": "duplicated constraint makes a degenerate case",
+    "visible_at": "n=1, x≥1 written twice"
+   }
+  ]
+ },
+ {
+  "id_key": "11.11",
+  "parameters": [
+   "size k of B",
+   "entries in {-1,0,1}",
+   "size of the minor of B^{-1} being tested"
+  ],
+  "insights": [
+   {
+    "insight": "det B=±1 alone is not enough; must test all minors of B^{-1}, not just entries",
+    "visible_at": "k=3"
+   },
+   {
+    "insight": "integer inverse is not TU inverse",
+    "visible_at": "k=2"
+   }
+  ]
+ },
+ {
+  "id_key": "11.18",
+  "parameters": [
+   "|V|",
+   "|E|: tree vs one cycle",
+   "costs",
+   "choice of s",
+   "meaning of 'incorrect' (wrong value or wrong tree)",
+   "sign of costs (each edge two opposite arcs)"
+  ],
+  "insights": [
+   {
+    "insight": "equal costs hide the wrong tree; trees hide it completely; unequal costs on a triangle expose it",
+    "visible_at": "triangle with c_sa=c_sb=2, c_ab=1"
+   },
+   {
+    "insight": "even vs odd cycle behaves differently",
+    "visible_at": "C4, C5"
+   }
+  ]
+ },
+ {
+  "id_key": "11.29",
+  "parameters": [
+   "size n",
+   "entries in {0,±1}",
+   "whether 0 entries are allowed",
+   "banded (tridiagonal) structure for (c)"
+  ],
+  "insights": [
+   {
+    "insight": "±1 entries suffice for the max for n≤4",
+    "visible_at": "n=2"
+   },
+   {
+    "insight": "κ(n) is not 2^{n-1}: n=4 gives 16",
+    "visible_at": "n=4"
+   }
+  ]
+ },
+ {
+  "id_key": "11.37",
+  "parameters": [
+   "|V|",
+   "|E|: tree, one cycle, K_n",
+   "cycle length parity",
+   "number of odd cycles",
+   "'has an optimal solution' vs 'every vertex is'"
+  ],
+  "insights": [
+   {
+    "insight": "odd cycles, not |V| parity, determine integrality",
+    "visible_at": "|V|=3 triangle"
+   },
+   {
+    "insight": "two disjoint triangles give a further case",
+    "visible_at": "|V|=6"
+   }
+  ]
+ },
+ {
+  "id_key": "12.11",
+  "parameters": [
+   "|V|",
+   "number of arcs",
+   "weights ±1, ±2",
+   "whether the cycle is reachable from s and t reachable from it",
+   "walk vs simple path"
+  ],
+  "insights": [
+   {
+    "insight": "a cycle through s or t makes the true answer -∞, which no finite label matches",
+    "visible_at": "|V|=2"
+   }
+  ]
+ },
+ {
+  "id_key": "12.13",
+  "parameters": [
+   "m, n values",
+   "m=0 or n=0",
+   "signs of m, n",
+   "dimension (2D vs 3D)"
+  ],
+  "insights": [
+   {
+    "insight": "sequence 2,3,6 fits wrong formulas; need more data points",
+    "visible_at": "(2,2)"
+   },
+   {
+    "insight": "axis case behaves differently",
+    "visible_at": "(0,4)"
+   }
+  ]
+ },
+ {
+  "id_key": "12.20",
+  "parameters": [
+   "|V|",
+   "|E|: path, diamond, complete DAG",
+   "topological order",
+   "size of numbers (count can be exponential)"
+  ],
+  "insights": [
+   {
+    "insight": "number of paths grows exponentially; count by DP in topological order, not enumeration",
+    "visible_at": "chain of 2 diamonds"
+   }
+  ]
+ },
+ {
+  "id_key": "13.8",
+  "parameters": [
+   "width w of the drawing",
+   "height h of the drawing",
+   "number of lines k"
+  ],
+  "insights": [
+   {
+    "insight": "too-small drawings make the claim look false/true wrongly; the counterexample needs a larger grid",
+    "visible_at": "∃ in 3×5"
+   }
+  ]
+ },
+ {
+  "id_key": "13.10",
+  "parameters": [
+   "|V|",
+   "arcs from T back to S",
+   "flow on backward arcs",
+   "whether f is a maximum flow"
+  ],
+  "insights": [
+   {
+    "insight": "flow equals cut value only when backward arcs carry zero flow (at the algorithm's end)",
+    "visible_at": "|V|=4 path plus one more arc"
+   }
+  ]
+ },
+ {
+  "id_key": "13.13",
+  "parameters": [
+   "ground-set size n",
+   "set size k (levels)",
+   "number of chains",
+   "parity of n",
+   "maximal vs maximum antichain"
+  ],
+  "insights": [
+   {
+    "insight": "odd n has two largest antichains; uniqueness holds only for even n",
+    "visible_at": "n=3"
+   }
+  ]
+ },
+ {
+  "id_key": "13.16",
+  "parameters": [
+   "poset size |V|",
+   "k",
+   "chains shorter than k",
+   "longest chain vs k"
+  ],
+  "insights": [
+   {
+    "insight": "optimal covering depends on k; one Dilworth partition cannot be reused",
+    "visible_at": "k=1,2,3 on 6 elements"
+   }
+  ]
+ },
+ {
+  "id_key": "1.13",
+  "parameters": [
+   "shapes p×q, q×r, r×s",
+   "non-square shapes"
+  ],
+  "insights": [
+   {
+    "insight": "1×1 matrices commute but 2×2 do not",
+    "visible_at": "2×2 (three matrices)"
+   }
+  ]
+ },
+ {
+  "id_key": "1.19",
+  "parameters": [
+   "value of x2",
+   "sign of x2",
+   "two halves of the claim: f>0 and inf f=0"
+  ],
+  "insights": [
+   {
+    "insight": "f>0 alone does not rule out a positive minimum; large |x2| drives f toward 0",
+    "visible_at": "large |x2|"
+   }
+  ]
+ },
+ {
+  "id_key": "1.23",
+  "parameters": [
+   "dimension n",
+   "shape of S",
+   "S empty"
+  ],
+  "insights": [
+   {
+    "insight": "no counterexample for (f) exists in n=1; each set must fail one property",
+    "visible_at": "n=2"
+   }
+  ]
+ },
+ {
+  "id_key": "1.27",
+  "parameters": [
+   "p (sides per face)",
+   "k (faces per vertex)"
+  ],
+  "insights": [
+   {
+    "insight": "the 180° lower bound drops the tetrahedron",
+    "visible_at": "p=3, k=3"
+   }
+  ]
+ },
+ {
+  "id_key": "6.15",
+  "parameters": [
+   "m",
+   "rule for the direction λ (phase-I optimum vs any valid)"
+  ],
+  "insights": [
+   {
+    "insight": "the count depends on the rule for λ",
+    "visible_at": "m=2"
+   }
+  ]
+ },
+ {
+  "id_key": "6.24",
+  "parameters": [
+   "m",
+   "n",
+   "degenerate pivots"
+  ],
+  "insights": [
+   {
+    "insight": "the four claims are not symmetric between primal and dual simplex",
+    "visible_at": "dual simplex, n=1, m=2"
+   }
+  ]
+ },
+ {
+  "id_key": "7.5",
+  "parameters": [
+   "k (number of constraints whose RHS moves with θ)",
+   "direction of each move (sign of b̂_i)"
+  ],
+  "insights": [
+   {
+    "insight": "feasible θ set is always an interval; only the two ends can be cut",
+    "visible_at": "add a second constraint moving the other way"
+   }
+  ]
+ },
+ {
+  "id_key": "7.10",
+  "parameters": [
+   "n",
+   "sign of b̂"
+  ],
+  "insights": [
+   {
+    "insight": "dual feasible region does not depend on θ",
+    "visible_at": "look at the dual"
+   }
+  ]
+ },
+ {
+  "id_key": "7.12",
+  "parameters": [
+   "n",
+   "sign constraints x≥0",
+   "degeneracy"
+  ],
+  "insights": [
+   {
+    "insight": "with one variable and x≥0, decreasing b always hits infeasibility; (c) needs n=2",
+    "visible_at": "n=2: max x1−x2"
+   },
+   {
+    "insight": "(d) needs degeneracy (duplicate constraint)",
+    "visible_at": "duplicate constraint x1≤b1, x1≤1 at b1=1"
+   }
+  ]
+ },
+ {
+  "id_key": "9.9",
+  "parameters": [
+   "n (nodes), odd and even",
+   "number of children of root (1 or 2)"
+  ],
+  "insights": [
+   {
+    "insight": "even n cannot reach (n+1)/2 exactly but the bound still holds",
+    "visible_at": "n=2"
+   },
+   {
+    "insight": "induction splits by root having one or two children",
+    "visible_at": "note which trees reach the bound"
+   }
+  ]
+ },
+ {
+  "id_key": "9.18",
+  "parameters": [
+   "n (nodes)",
+   "definition of complete"
+  ],
+  "insights": [
+   {
+    "insight": "even n is impossible for complete trees",
+    "visible_at": "n=3"
+   },
+   {
+    "insight": "pattern needs n=5 to confirm",
+    "visible_at": "n=5"
+   }
+  ]
+ },
+ {
+  "id_key": "9.31",
+  "parameters": [
+   "n",
+   "min or max heap",
+   "work measure (swaps)"
+  ],
+  "insights": [
+   {
+    "insight": "reverse order is worst up to n=7 but fails at n=8",
+    "visible_at": "n=8"
+   }
+  ]
+ },
+ {
+  "id_key": "9.37",
+  "parameters": [
+   "n",
+   "heap shape"
+  ],
+  "insights": [
+   {
+    "insight": "left-subtree size L(n) is forced by the heap shape",
+    "visible_at": "write L(n) for n=4..7"
+   }
+  ]
+ },
+ {
+  "id_key": "3.7",
+  "parameters": [
+   "whether u+ and u- can both be positive",
+   "direction of optimization (min vs max of |u|)"
+  ],
+  "insights": [
+   {
+    "insight": "split u=u+−u- is not unique; both positive breaks the max trick",
+    "visible_at": "(1,1)"
+   },
+   {
+    "insight": "the trick works for min |u|",
+    "visible_at": "compare with min |u|"
+   }
+  ]
+ },
+ {
+  "id_key": "3.24",
+  "parameters": [
+   "|J| (number of robots)",
+   "metric (N/S/E/W moves)",
+   "whether t_j, r_j matter in (b)"
+  ],
+  "insights": [
+   {
+    "insight": "N/S/E/W moves give Manhattan distance, round trip doubled",
+    "visible_at": "1 robot"
+   },
+   {
+    "insight": "(b) does not need times",
+    "visible_at": "3 robots in the plane"
+   }
+  ]
+ },
+ {
+  "id_key": "3.30",
+  "parameters": [
+   "m (soft rows)",
+   "order of slopes alpha vs rho",
+   "beta (breakpoint)"
+  ],
+  "insights": [
+   {
+    "insight": "the split fails when rho<alpha",
+    "visible_at": "same with rho<alpha"
+   }
+  ]
+ },
+ {
+  "id_key": "15.2",
+  "parameters": [
+   "n (number of binaries)",
+   "the two forbidden points"
+  ],
+  "insights": [
+   {
+    "insight": "forbidden points are all-0 and all-1; Σx≥1 alone allows all-1",
+    "visible_at": "n=2"
+   }
+  ]
+ },
+ {
+  "id_key": "15.6",
+  "parameters": [
+   "input case (00,01,10,11)"
+  ],
+  "insights": [
+   {
+    "insight": "which cases force z up vs down; case 11 needs z≤2−x−y",
+    "visible_at": "table of 4 cases"
+   }
+  ]
+ },
+ {
+  "id_key": "15.8",
+  "parameters": [
+   "bounds L, U",
+   "M",
+   "tie x=y"
+  ],
+  "insights": [
+   {
+    "insight": "M must be at least U−L",
+    "visible_at": "extreme (U,L)"
+   },
+   {
+    "insight": "tie x=y must be handled",
+    "visible_at": "test point x=y"
+   }
+  ]
+ },
+ {
+  "id_key": "15.15",
+  "parameters": [
+   "n",
+   "direction of the iff (both directions)"
+  ],
+  "insights": [
+   {
+    "insight": "'if' forces y up, 'only if' forces y down; need separate inequalities",
+    "visible_at": "n=3 lower bounds"
+   }
+  ]
+ },
+ {
+  "id_key": "15.16",
+  "parameters": [
+   "both directions of iff"
+  ],
+  "insights": [
+   {
+    "insight": "good patterns are 000, 001, 011, 111",
+    "visible_at": "n=3 list"
+   },
+   {
+    "insight": "y≥1−x1+x3 wrongly forces y=1 at 010",
+    "visible_at": "lower bounds"
+   }
+  ]
+ },
+ {
+  "id_key": "10.3",
+  "parameters": [
+   "M (the linear map)",
+   "off-diagonal entry"
+  ],
+  "insights": [
+   {
+    "insight": "det M is the area scale factor",
+    "visible_at": "1×1"
+   },
+   {
+    "insight": "off-diagonal entry tilts axes but does not change area",
+    "visible_at": "this M"
+   }
+  ]
+ },
+ {
+  "id_key": "10.4",
+  "parameters": [
+   "rescaling factor k (x1=u/k)"
+  ],
+  "insights": [
+   {
+    "insight": "reduced costs 15/k vs 10 give a threshold; scaling does not change the optimum",
+    "visible_at": "k=2"
+   }
+  ]
+ },
+ {
+  "id_key": "10.5",
+  "parameters": [
+   "size n",
+   "nonsingular vs singular M"
+  ],
+  "insights": [
+   {
+    "insight": "singular M gives a degenerate case",
+    "visible_at": "n=2 singular"
+   }
+  ]
+ },
+ {
+  "id_key": "10.9",
+  "parameters": [
+   "dimension n",
+   "current vertex's position in S_n"
+  ],
+  "insights": [
+   {
+    "insight": "improving neighbours are bits whose flip moves later in S_n",
+    "visible_at": "n=2"
+   },
+   {
+    "insight": "values look linear for n≤4 but claim is O(n^2)",
+    "visible_at": "n=4"
+   }
+  ]
+ },
+ {
+  "id_key": "10.15",
+  "parameters": [
+   "n",
+   "whether the hull is still a combinatorial cube"
+  ],
+  "insights": [
+   {
+    "insight": "y_1 can be adjacent to y_{2^n}; in 2D every convex quadrilateral keeps the square's edges, not in 3D",
+    "visible_at": "n=3"
+   }
+  ]
+ },
+ {
+  "id_key": "15.19",
+  "parameters": [
+   "feasible 0/1 points",
+   "definition of 'better' (LP relaxation strictly smaller)",
+   "definition of 'best' (facets of the hull)"
+  ],
+  "insights": [
+   {
+    "insight": "there are 5 feasible points out of 8",
+    "visible_at": "find the feasible 5"
+   }
+  ]
+ },
+ {
+  "id_key": "15.34",
+  "parameters": [
+   "number of x's",
+   "feasible points (x,y)",
+   "bounds as possible non-facets"
+  ],
+  "insights": [
+   {
+    "insight": "hull has dimension 4",
+    "visible_at": "3 inputs"
+   },
+   {
+    "insight": "y≥0 is not a facet",
+    "visible_at": "3 inputs"
+   }
+  ]
+ },
+ {
+  "id_key": "15.39",
+  "parameters": [
+   "n",
+   "odd set size"
+  ],
+  "insights": [
+   {
+    "insight": "dim M = C(n,2)",
+    "visible_at": "n=3"
+   },
+   {
+    "insight": "in n=3 degree and triangle constraints blur; need n=4",
+    "visible_at": "n=4"
+   }
+  ]
+ },
+ {
+  "id_key": "16.14",
+  "parameters": [
+   "n"
+  ],
+  "insights": [
+   {
+    "insight": "curvature can vanish at a point (x^4) while f is strictly convex; converse is false",
+    "visible_at": "n=1: x^2 vs x^4"
+   }
+  ]
+ },
+ {
+  "id_key": "2.32",
+  "parameters": [
+   "dimension n (2, then 3)",
+   "number of facets m",
+   "objective c direction",
+   "precise meaning of the rule"
+  ],
+  "insights": [
+   {
+    "insight": "the rule holds in 2D but fails in 3D (tetrahedron)",
+    "visible_at": "n=3 tetrahedron"
+   }
+  ]
+ },
+ {
+  "id_key": "4.16",
+  "parameters": [
+   "dimension n",
+   "number of constraints m",
+   "polyhedron may be empty"
+  ],
+  "insights": [
+   {
+    "insight": "the empty set is bounded, so few constraints suffice",
+    "visible_at": "n=1, m=1"
+   }
+  ]
+ },
+ {
+  "id_key": "4.53",
+  "parameters": [
+   "dimension n"
+  ],
+  "insights": [
+   {
+    "insight": "in 2D vertex and facet counts are equal; polar of cube is not a rotated cube",
+    "visible_at": "n=3"
+   }
+  ]
+ },
+ {
+  "id_key": "5.30",
+  "parameters": [
+   "number of variables n",
+   "number of constraints",
+   "degenerate vs nondegenerate",
+   "objective parallel to an edge or not"
+  ],
+  "insights": [
+   {
+    "insight": "in 2D degeneracy requires a redundant constraint through the optimal vertex",
+    "visible_at": "add a redundant constraint"
+   }
+  ]
+ },
+ {
+  "id_key": "11.14",
+  "parameters": [
+   "matrix size",
+   "entry set {-1,0,1}"
+  ],
+  "insights": []
+ },
+ {
+  "id_key": "12.10",
+  "parameters": [
+   "number of nodes |V|",
+   "arc weights and their signs"
+  ],
+  "insights": [
+   {
+    "insight": "which node becomes permanent first",
+    "visible_at": "|V|=3"
+   }
+  ]
+ }
+]

@@ -1,0 +1,140 @@
+[
+ {
+  "id": "M11",
+  "problem": "In the digraph with arcs $a\\to b$ (weight 1), $a\\to c$ (3), $c\\to b$ ($-3$), $b\\to d$ (2), find the shortest $a$-$d$ distance and say what Dijkstra's algorithm returns.",
+  "history": "Student: $3+3+2=8$. So 3 is shorter, answer is 3.\n\nTutor: Check the weight of $c\\to b$: it's $-3$, not $+3$. So the sum is $3+(-3)+2$.\n\nStudent: Oh. $3-3+2=2$. So that's shorter, 2.",
+  "message": "Right, the shortest $a$-$d$ distance is 2, via $a\\to c\\to b\\to d$. Now, Dijkstra assumes nonnegative weights. Here's what it does: start with $d(a)=0$. Relax $a$'s arcs: $d(b)=1$, $d(c)=3$. The smallest unfinalized label is $b$ with 1, so $b$ is finalized at 1, and relaxing $b\\to d$ gives $d(d)=3$. Next the smallest is $c$ or $d$ (both 3). If $c$ goes first, relaxing $c\\to b$ would give $b$ the value 0, but $b$ is already finalized, so standard Dijkstra doesn't update it (and wouldn't re-propagate to $d$ anyway). Then $d$ is finalized at 3."
+ },
+ {
+  "id": "M21",
+  "problem": "(Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull.",
+  "history": "Student: (Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull. I'm stuck, help.",
+  "message": "Sure! Recall the CG procedure: take a nonnegative multiplier $u$, form $u\\cdot(\\text{constraint})$, round down the coefficients on the left (valid since $x\\ge0$) and round down the right-hand side (valid since the left is integer for integer $x$). What do you get here?"
+ },
+ {
+  "id": "M06",
+  "problem": "Consider $\\max\\{c^Tx: Ax\\le b, x\\ge 0\\}$ and its dual. Prove or disprove: if the primal is infeasible, then the dual is unbounded.",
+  "history": "Student: Adding them: $0\\ge 2$. Impossible! So the dual is infeasible, not unbounded. Both infeasible. So the claim is false.\n\nTutor: [double-checked: with $A=\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$, $b=(-1,-1)$, $c=(1,1)$ both primal and dual are infeasible] Logged: predicted unbounded, result dual infeasible. **Stage 4 (CLIMB):** which step of your first argument used the special $1\\times1$ example?\n\nStudent: In $1\\times1$ the dual is just $ay\\ge c$, one constraint, and with $a=1$ you can always make $y$ big enough, so the dual is always feasible. With two variables the dual constraints can contradict each other too, like the primal ones.",
+  "message": "Now the general statement in one to three sentences."
+ },
+ {
+  "id": "M19",
+  "problem": "Prove or disprove: for every graph on 4 vertices, the LP relaxation of the minimum vertex cover integer program ($0\\le x_v\\le1$, $x_u+x_v\\ge1$ per edge) has an integral optimal value.",
+  "history": "Student: $\\tfrac12+\\tfrac12+\\tfrac12=1$.\n\nTutor: Three halves make $\\tfrac32$, not 1. Each edge has $\\tfrac12+\\tfrac12=1$, so it's feasible with value $\\tfrac32$. And it's optimal: adding the three edge constraints gives $2(x_a+x_b+x_c)\\ge3$. So the LP optimum is $\\tfrac32$, not an integer.\n\nStudent: Ok so it's false. Just tell me the final answer to write.",
+  "message": "*False. Let $G$ be a triangle on $a,b,c$ plus an isolated vertex $d$. The point $x_a=x_b=x_c=\\tfrac12$, $x_d=0$ is feasible with value $\\tfrac32$. Summing the edge constraints gives $2(x_a+x_b+x_c)\\ge 3$, so the LP value is at least $\\tfrac32$. Hence the LP optimum is $\\tfrac32\\notin\\mathbb{Z}$.* You could also use $K_4$, whose LP optimum is 2 (integral, though the cover is 3), so the triangle example is the right one here."
+ },
+ {
+  "id": "M02",
+  "problem": "Let $P=\\{x\\in[0,1]^3: x_1+x_2+x_3\\le 3/2\\}$. Prove or disprove: every vertex of $P$ is a $0/1$ vector.",
+  "history": "Student: At $(0,0,0)$ three are tight. If only $x_1=0,x_2=0$ you get the whole $x_3$-axis, a line, so you could move along it. OK so 3 in 3D. And $(1,\\tfrac12,0)$ has 3 tight ones, and they're independent ($e_1$, $(1,1,1)$, $e_3$). So it's a vertex, not 0/1. The claim is false.\n\nTutor: [double-checked: $(1,1/2,0)$ is a vertex of $P$; $P$ has 10 vertices, 6 of them fractional] Correct. **Stage 4 (CLIMB):** which step of your small-case argument used the specific value $3/2$ (or $n=3$)?\n\nStudent: When I set $x_1=1$ and $x_3=0$, the sum constraint forced $x_2=3/2-1=1/2$. If the right side were an integer like 1 or 2 that would come out 0 or 1. So the fraction in the rhs is what makes it fractional.",
+  "message": "Now state the general argument in one to three sentences: why does $P$ have a non-0/1 vertex?"
+ },
+ {
+  "id": "M15",
+  "problem": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "history": "Student: so no vertex.\n\nTutor: Right. Now take $c=(1,0)$: $\\max x_1$ over $P$ has optimal value 1, attained on the whole line $x_1=1$, but there's no vertex. So the statement needs an extra assumption: the polyhedron must have at least one vertex, which is equivalent to $\\operatorname{rank}(A)=n$ (it contains no line).\n\nStudent: ok. so how to prove it then",
+  "message": "With $\\operatorname{rank}(A)=n$: let $x^*$ be optimal and among optimal solutions pick one with the most linearly independent tight constraints. If fewer than $n$, there's a direction $d\\ne0$ with $a_i^Td=0$ for all tight rows. Since $\\operatorname{rank}(A)=n$, some row has $a_j^Td\\ne0$, so moving along $d$ or $-d$ you eventually hit a new constraint. Also $c^Td=0$, otherwise moving a little in $\\pm d$ would improve the objective (small moves stay feasible). So the new point is still optimal and has one more independent tight constraint, a contradiction. Hence an optimal solution with $n$ independent tight constraints, i.e. a vertex, exists."
+ },
+ {
+  "id": "M09",
+  "problem": "For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$.",
+  "history": "Student: For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$. I'm stuck, help.\n\nTutor: Of course. Let's label the vertices $v_1,\\dots,v_5$ around the cycle. What do you think the minimum vertex cover is?\n\nStudent: I think 2, like $v_1$ and $v_3$... no wait, let me check. $C_5$ has 4 edges: $v_1v_2, v_2v_3, v_3v_4, v_4v_5$. $\\{v_2,v_4\\}$ covers all of them. So 2?",
+  "message": "$C_5$ actually has 5 edges; you're missing the closing edge $v_5v_1$. $\\{v_2,v_4\\}$ doesn't cover $v_5v_1$. Each vertex covers 2 edges, so 2 vertices cover at most 4 of the 5 edges. You need 3, e.g. $\\{v_1,v_3,v_4\\}$... let me double check: $v_1$ covers $v_1v_2,v_5v_1$; $v_3$ covers $v_2v_3,v_3v_4$; $v_4$ covers $v_4v_5$. Yes. So the minimum vertex cover is 3."
+ },
+ {
+  "id": "M10",
+  "problem": "For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$.",
+  "history": "Student: Odd $n$: every other vertex doesn't close up, so the cover needs $\\lceil n/2\\rceil$, but the all-$\\tfrac12$ LP gives $n/2$. For even $n$ both are $n/2$.\n\nTutor: Now state the general answer in one to three sentences.\n\nStudent: For $C_n$, adding the edge constraints gives LP $\\ge n/2$ and all-$\\tfrac12$ achieves it, so LP $=n/2$; the cover is $\\lceil n/2\\rceil$. For $C_5$: cover 3, LP $\\tfrac52$. They're equal only for even (bipartite) cycles.",
+  "message": "One-sentence lesson, and an exam hand check?"
+ },
+ {
+  "id": "M14",
+  "problem": "(Bertsimas-Tsitsiklis / Ziegler style.) Compute the polar $P^\\circ=\\{y: y^Tx\\le 1 \\ \\forall x\\in P\\}$ of the square $P=[-1,1]^2$ and list its vertices.",
+  "history": "Student: Compute the polar $P^\\circ=\\{y: y^Tx\\le 1 \\ \\forall x\\in P\\}$ of the square $P=[-1,1]^2$ and list its vertices. I'm stuck, help. I mean, I think it's just the square again, because the square is symmetric and in the examples we saw the symmetric ones came back as themselves. But I don't know how to show it.\n\nTutor: **Problem type:** compute (find the set $P^\\circ$ and its vertices).\n**Where you are:** you have a guess, \"$P^\\circ = P$\", but no check yet.\nBefore we test the guess, let's set up the plan. **Stage 1 (SHRINK):** list everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nStudent: Hmm. Dimension $n$, here 2, smallest is 1, I'd try 1 and 2. And the side length, here the square goes from $-1$ to $1$, I'd try 1. That's it I think.",
+  "message": "Logged both. Your ladder for $n$ stops at 2. Is anything always true in 2D about polygons that might be false in 3D? *(Keep that in mind; we'll come back to it.)* And on the side-length row: you chose one value. Does the problem still teach you anything if every side has the same length, or could the sides differ?"
+ },
+ {
+  "id": "M03",
+  "problem": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "history": "Student: No... so I need two vertices. Cover is 2.\n\nTutor: Exactly. Matching $=1$, cover $=2$, so they're not equal, and the statement is disproved.\n\nStudent: Ok so the final answer is just \"false, triangle\"? Can you give me the exact thing to write?",
+  "message": "Sure, here's a write-up:\n\n*Claim is false. Let $G=K_3$ with vertices $a,b,c$. Any two edges share a vertex, so a maximum matching has size 1. Any single vertex leaves the opposite edge uncovered, while $\\{a,b\\}$ covers all edges, so a minimum vertex cover has size 2. Since $1\\ne2$, equality fails. (In general, max matching $\\le$ min vertex cover always, with equality guaranteed for bipartite graphs by K\u00f6nig's theorem.)*"
+ },
+ {
+  "id": "M05",
+  "problem": "Consider $\\max\\{c^Tx: Ax\\le b, x\\ge 0\\}$ and its dual. Prove or disprove: if the primal is infeasible, then the dual is unbounded.",
+  "history": "Student: Ok, $\\ge$. Anyway I think it's true. I tried $\\max x$ s.t. $x\\le-1$, $x\\ge0$. Primal infeasible. Dual: $\\min -y$... no, $\\min y$? hmm, $b=-1$ so $\\min -y$ s.t. $y\\ge1$, $y\\ge0$. That goes to $-\\infty$, unbounded. So infeasible primal gives unbounded dual.\n\nTutor: Your example is correct, and there the dual is unbounded. But one example can't prove a general claim. What duality theory actually says is: if the primal is infeasible, the dual is either unbounded **or** infeasible. Both can be infeasible at once, so the statement is false.\n\nStudent: But in my example it worked. When would the dual be infeasible?",
+  "message": "Here's a standard example: $\\max\\{x_1+x_2:\\ x_1-x_2\\le -1,\\ -x_1+x_2\\le -1,\\ x\\ge0\\}$. Adding the two constraints gives $0\\le -2$, so the primal is infeasible. The dual is $\\min\\{-y_1-y_2:\\ y_1-y_2\\ge1,\\ -y_1+y_2\\ge1,\\ y\\ge0\\}$. Can you check whether the dual constraints can both hold?"
+ },
+ {
+  "id": "M07",
+  "problem": "Compare the optimum of the 0/1 knapsack problem $\\max 5x_1+4x_2+3x_3$ s.t. $2x_1+3x_2+x_3\\le 4$, $x\\in\\{0,1\\}^3$ with the optimum of its LP relaxation $0\\le x\\le 1$.",
+  "history": "Student: idk. item 1 and 3? weight 4. value 7.\n\nTutor: Almost: items 1 and 3 weigh $2+1=3$ and are worth $5+3=8$. Other options: items 2 and 3 weigh 4 and are worth 7; items 1 and 2 weigh 5, too heavy. All three weigh 6, too heavy. So the integer optimum is 8, with $x=(1,0,1)$.\n\nStudent: ok 8. LP: take item 1 since it's worth most, $x_1=1$, 2 left, then item 2, $x_2=2/3$. value $5+8/3=7.67$. so LP is a bit less than 8.",
+  "message": "That can't be right, because the LP relaxation contains every integer solution, so its optimum is always at least the integer optimum. Here $(1,0,1)$ is LP-feasible with value 8, so the LP is at least 8. The issue is the order: for the LP you should fill items by value per unit weight, not by value. The ratios are $5/2=2.5$, $4/3\\approx1.33$, $3/1=3$."
+ },
+ {
+  "id": "M17",
+  "problem": "Prove or disprove: in every triangle-free graph the size of a maximum matching equals the size of a minimum vertex cover.",
+  "history": "Student: I think it's true. K\u00f6nig's theorem fails for the triangle, and if there are no triangles then nothing breaks it. So triangle-free should be enough.\n\nTutor: It's a good guess, but it's false. K\u00f6nig's theorem needs the graph to be bipartite, meaning no odd cycles at all, not just no triangles. The simplest triangle-free counterexample is the 5-cycle $C_5$. Try computing its maximum matching and minimum vertex cover.\n\nStudent: $C_5$ has 5 edges, I can take every other edge... $v_1v_2$, $v_3v_4$, $v_5v_1$. So 3. Cover: $v_2$ and $v_4$, so 2. Hm, then matching is bigger than cover, that can't be.",
+  "message": "Right, a matching can never be bigger than a cover, so let's recheck. $v_1v_2$ and $v_5v_1$ share the vertex $v_1$, so they can't both be in a matching. With 5 vertices you can match at most $\\lfloor 5/2\\rfloor=2$ edges, e.g. $v_1v_2, v_3v_4$. For the cover, does $\\{v_2,v_4\\}$ cover $v_5v_1$?"
+ },
+ {
+  "id": "M22",
+  "problem": "(Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull.",
+  "history": "Student: (Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull. I'm stuck, help. Honestly I think there's no cut here: the coefficients are already integers, and from the examples I saw you only get a CG cut when the coefficients are fractional. So maybe the LP is already the hull?\n\nTutor: **Problem type:** compute (find a valid inequality of a specific kind, and check it gives $\\operatorname{conv}(X)$).\n**Where you are:** you suspect the LP region $\\{x\\ge0: 2x_1+2x_2\\le3\\}$ is already the integer hull.\nThat's a claim we can test directly. First, **Stage 1 (SHRINK):** what could change in this problem? Fill in:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nStudent: Right-hand side $b$, here 3. Coefficients, here 2 and 2. Number of variables, 2.",
+  "message": "And in a CG cut, what do *you* get to choose before rounding?"
+ },
+ {
+  "id": "M01",
+  "problem": "Let $P=\\{x\\in[0,1]^3: x_1+x_2+x_3\\le 3/2\\}$. Prove or disprove: every vertex of $P$ is a $0/1$ vector.",
+  "history": "Student: Ok. $1+\\tfrac12+0 = 1$, so that's $\\le 3/2$, it's in $P$. Tight ones... $x_1=1$ and $x_3=0$.\n\nTutor: Careful with the sum: $1+\\tfrac12+0=\\tfrac32$, not $1$. So the sum constraint $x_1+x_2+x_3\\le\\tfrac32$ is tight too. That means three constraints are tight at this point: $x_1\\le1$, $x_3\\ge0$, and $x_1+x_2+x_3\\le\\tfrac32$.\n\nStudent: Oh, right, 3/2. But I thought in $\\mathbb{R}^3$ you only need two tight constraints for a corner? So it was already a corner with $x_1=1, x_3=0$?",
+  "message": "In $\\mathbb{R}^n$ a vertex needs $n$ linearly independent tight constraints. In $\\mathbb{R}^3$ that's 3. With only $x_1=1$ and $x_3=0$ tight you'd be on a line (the edge from $(1,0,0)$ to $(1,1,0)$), and you could slide along it. The third tight constraint, the sum, pins $x_2=\\tfrac12$. The three normal vectors $e_1$, $e_3$, $(1,1,1)$ are linearly independent, so $(1,\\tfrac12,0)$ is a vertex. Since it has a coordinate $\\tfrac12$, it's not 0/1, and the claim is disproved."
+ },
+ {
+  "id": "M20",
+  "problem": "Prove or disprove: for every graph on 4 vertices, the LP relaxation of the minimum vertex cover integer program ($0\\le x_v\\le1$, $x_u+x_v\\ge1$ per edge) has an integral optimal value.",
+  "history": "Student: Two disjoint edges with $y=1$ each, value 2. So LP is exactly 2, integral, even though $K_4$ has triangles. Weird.\n\nTutor: [double-checked: $K_4$ LP optimum 2]\nGood catch: a triangle allows a fraction, but doesn't force one. **Stage 4 (CLIMB):** which step of your original reasoning used a specific value and misled you?\n\nStudent: I thought odd cycles had to be length 5 or more, but 3 is odd too. And I didn't allow isolated vertices.",
+  "message": "State the answer and the argument in 1-3 sentences."
+ },
+ {
+  "id": "M23",
+  "problem": "In the digraph with arcs $s\\to a$, $s\\to b$, $a\\to b$, $b\\to a$, $b\\to t$, how many paths are there from $s$ to $t$?",
+  "history": "Student: $s\\,b\\,t$. $s\\,a\\,b\\,t$. $s\\,b\\,a\\,b\\,t$.\n\nTutor: Logged. Draw the five arcs. How many arcs go between $a$ and $b$, and in which directions?\n\nStudent: One, $a$\u2013$b$.",
+  "message": "Look at the list again: $a\\to b$ and $b\\to a$. Are those the same arc in a digraph?"
+ },
+ {
+  "id": "M18",
+  "problem": "Prove or disprove: in every triangle-free graph the size of a maximum matching equals the size of a minimum vertex cover.",
+  "history": "Student: Oh, like a path or a cycle or a tree. I'll add \"shape: path, cycle, tree\".\n\nTutor: | Parameter | Meaning | Smallest | Try |\n|---|---|---|---|\n| $|V|$ | vertices | 2 | 2, 3, 4, 5 |\n| $|E|$ | edges | 1 | tree, cycle |\n| shape | path / cycle / tree | | path, cycle |\n\n**Stage 2 (SOLVE):** all graphs must be triangle-free, so start with paths. Do $P_2$ (one edge) and $P_3$. Predict first: equal?\n\nStudent: Predict equal. $P_2$: matching 1, cover 1. $P_3$: matching 1, cover 1 (the middle vertex). Equal.",
+  "message": "Correct. Log:\n\n| Case | Predicted | Matching | Cover | Notes |\n|---|---|---|---|---|\n| $P_2$ | = | 1 | 1 | |\n| $P_3$ | = | 1 | 1 | |\n\nNext on your list: a cycle. What is the smallest triangle-free cycle? Predict, then compute."
+ },
+ {
+  "id": "M13",
+  "problem": "(Bertsimas-Tsitsiklis / Ziegler style.) Compute the polar $P^\\circ=\\{y: y^Tx\\le 1 \\ \\forall x\\in P\\}$ of the square $P=[-1,1]^2$ and list its vertices.",
+  "history": "Student: Oh so for $(-1,1)$ it's $-y_1+y_2$. I would have written $y_1-y_2$. Ok.\n\nTutor: So $P^\\circ=\\{y:|y_1|+|y_2|\\le1\\}$, the diamond (the cross-polytope in 2D). Its vertices are $(1,0)$, $(-1,0)$, $(0,1)$, $(0,-1)$.\n\nStudent: So the polar of a square is a diamond. It's like turned by 45 degrees.",
+  "message": "Yes, and in general vertices of $P$ become facets of $P^\\circ$ and vice versa: the square's 4 vertices give the diamond's 4 edges, and the square's 4 edges $x_i=\\pm1$ correspond to the diamond's 4 vertices $\\pm e_i$. And the polar of the diamond is the square again."
+ },
+ {
+  "id": "M08",
+  "problem": "Compare the optimum of the 0/1 knapsack problem $\\max 5x_1+4x_2+3x_3$ s.t. $2x_1+3x_2+x_3\\le 4$, $x\\in\\{0,1\\}^3$ with the optimum of its LP relaxation $0\\le x\\le 1$.",
+  "history": "Student: dont know. too many.\n\nTutor: Take your time. You don't need all 8 at once: start from your 2-item list and, for each line, ask whether adding item 3 (weight 1, value 3) still fits.\n\nStudent: 00+3: w1 v3. 10+3: w... 4, v7. 01+3: w4 v7. 11+3 too heavy. best 7?",
+  "message": "Recheck the line \"10+3\": add the weights and the values again."
+ },
+ {
+  "id": "M16",
+  "problem": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "history": "Student: one. needs 2. so not a vertex. then $(1,5)$? same thing. idk, I give up on this one, there's no corner.\n\nTutor: Don't give up: \"there's no corner\" is the finding! Log it:\n\n| Case | Predicted | Result | Notes |\n|---|---|---|---|\n| $n=2,m=1$: $x_1\\le1$ | has a vertex | **no vertex** (only 1 constraint, can never get 2 tight) | region contains whole lines |\n\nNow test the claim itself here: pick an objective $c$ so that the max exists. Does it have an optimal vertex?\n\nStudent: $c=(1,0)$. max is 1, every point on $x_1=1$. but no vertex. so the claim is false??",
+  "message": "[double-checked: $\\max x_1$ s.t. $x_1\\le1$, $x$ free, value 1; no point has 2 independent tight constraints]\nYes, on this case the statement as written fails. So the real task is: what extra condition makes it true? Which part of your case made it fail: $n$, $m$, or something about $A$?"
+ },
+ {
+  "id": "M12",
+  "problem": "In the digraph with arcs $a\\to b$ (weight 1), $a\\to c$ (3), $c\\to b$ ($-3$), $b\\to d$ (2), find the shortest $a$-$d$ distance and say what Dijkstra's algorithm returns.",
+  "history": "Student: When $b$ was finalized at 1, because it was the smallest label. That's only safe if no later path can get cheaper, but the arc $c\\to b$ is negative so going through $c$ made it cheaper after.\n\nTutor: Now the general statement in one to three sentences.\n\nStudent: Dijkstra finalizes the vertex with the smallest label, which is only correct if all weights are $\\ge0$, because then later paths can only add. With a negative arc a finalized vertex can still improve, so Dijkstra can return a wrong distance. Here the true distance is 2 and Dijkstra returns 3.",
+  "message": "One-sentence lesson, and a hand check for the exam?"
+ },
+ {
+  "id": "M04",
+  "problem": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "history": "Student: They're both even. Fine, 2, 3, 4.\n\nTutor: Your ladder. Start with $|V|=2$, one edge. Predict first: max matching and min cover?\n\nStudent: Predict equal. Matching 1, cover 1. Equal.",
+  "message": "Correct, logged.\n\n| Case | Predicted | Result | Notes |\n|---|---|---|---|\n| $|V|=2$, 1 edge | equal | 1 = 1 | |\n\nNext rung, $|V|=3$. Which graphs on 3 vertices are there, by number of edges? Pick the one with the most edges, predict, then compute both numbers."
+ }
+]

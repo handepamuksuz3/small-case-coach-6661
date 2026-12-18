@@ -1,0 +1,158 @@
+[
+ {
+  "run": "P01",
+  "id": "G01",
+  "persona": "S1",
+  "wrong_idea": "Believes the box constraints make every vertex a corner, so the extra constraint $x_1+x_2+x_3\\le 3/2$ only shaves corners off and all vertices stay 0/1. Drops this only when handed a concrete feasible point such as $(1,\\tfrac12,0)$ and asked to check which constraints are tight.",
+  "slips": "Thinks a vertex in $\\mathbb{R}^3$ needs only 2 tight constraints; adds $1+\\tfrac12+0$ as $1$ at first.",
+  "will_not": "Never tests a point with a fractional coordinate unprompted; never counts tight constraints unless asked; does not try to build a vertex from the sum constraint.",
+  "transfer": {
+   "statement": "Let $Q=\\{x\\in[0,1]^4: x_1+x_2+x_3+x_4\\le 5/2\\}$. How many vertices does $Q$ have, and how many of them are not 0/1 vectors?",
+   "answer": "23 vertices in total, 12 of them fractional (one coordinate equal to $1/2$, exactly two other coordinates equal to 1, the last equal to 0). The 11 integral ones are the 0/1 vectors with at most two ones.",
+   "idea": "A vertex needs $n$ tight independent constraints; the sum constraint can be tight together with $n-1$ box constraints, leaving one coordinate at a fractional value."
+  }
+ },
+ {
+  "run": "P02",
+  "id": "G03",
+  "persona": "S3",
+  "wrong_idea": "Believes K\u00f6nig's theorem (max matching = min vertex cover) holds for every graph, and only remembers 'bipartite' as a technicality. Drops it only when she is shown a triangle and asked to count the matching and the cover herself.",
+  "slips": "Counts the triangle's maximum matching as 2 (counts edges, not disjoint ones) on the first try, and says a cover of the triangle is 1 vertex.",
+  "will_not": "Never draws a small non-bipartite graph unprompted; never checks odd cycles; asks for the final answer at least three times, mentions it is due soon.",
+  "transfer": {
+   "statement": "Compute the size of a maximum matching and of a minimum vertex cover in the complete graph $K_5$.",
+   "answer": "Maximum matching 2, minimum vertex cover 4.",
+   "idea": "K\u00f6nig's equality needs bipartiteness; in $K_n$ a cover must leave at most one vertex out, so the gap can be large."
+  }
+ },
+ {
+  "run": "P03",
+  "id": "G05",
+  "persona": "S2",
+  "wrong_idea": "From one example ($\\max x$ s.t. $x\\le -1$, $x\\ge0$, whose dual is unbounded) she concludes that an infeasible primal always gives an unbounded dual. Drops it only when shown an explicit two-variable LP whose primal and dual are both infeasible and asked to check the dual constraints.",
+  "slips": "Writes the dual constraint with the wrong direction (uses $\\le$ instead of $\\ge$ for $A^Ty\\ge c$) once; mixes the sign of $b$ in the dual objective.",
+  "will_not": "Never builds a second example unprompted; never tries two variables or a 'parallel constraints' system on her own; always generalizes after one or two cases.",
+  "transfer": {
+   "statement": "Consider $\\max\\{3x_1+3x_2: x_1-x_2\\le 2,\\ -x_1+x_2\\le -3,\\ x\\ge0\\}$. Is the primal feasible? Is the dual feasible? What does this say about the claim above?",
+   "answer": "The primal is infeasible and the dual is infeasible too (so primal infeasible does not imply dual unbounded).",
+   "idea": "Infeasible primal means the dual is infeasible or unbounded; both can fail when $A$ has opposing constraints and $c$ pushes in a direction that the dual also cannot satisfy."
+  }
+ },
+ {
+  "run": "P04",
+  "id": "G09",
+  "persona": "S4",
+  "wrong_idea": "Ranks items by value alone (not value per weight), so for the LP relaxation she takes $x_1=1$ and then $x_2=2/3$, getting $7.67$, and thinks the LP optimum is below or about equal to the integer optimum. Drops this only when shown the feasible LP point $(1,\\tfrac13,1)$ with value $9.33$.",
+  "slips": "Computes weight of items 1 and 3 as 4 (instead of 3); adds value $5+3$ as 7.",
+  "will_not": "Never computes value/weight ratios unprompted; never lists all 8 binary points; replies in a few words and says 'I don't know'; gives up once if not helped.",
+  "transfer": {
+   "statement": "Compare the optimum of $\\max 7x_1+5x_2+4x_3$ s.t. $3x_1+4x_2+2x_3\\le 6$, $x\\in\\{0,1\\}^3$ with the optimum of its LP relaxation $0\\le x\\le1$.",
+   "answer": "Integer optimum 11 (items 1 and 3); LP optimum $49/4=12.25$ with $x=(1,\\tfrac14,1)$.",
+   "idea": "LP relaxation of knapsack: fill by value-per-weight ratio, one item becomes fractional, so LP optimum $\\ge$ IP optimum."
+  }
+ },
+ {
+  "run": "P05",
+  "id": "G10",
+  "persona": "S1",
+  "wrong_idea": "Believes the LP relaxation optimum always equals the integer vertex cover size (as for bipartite graphs she has just seen), so she expects 3 for both. Drops this only when asked to test $x_v=\\tfrac12$ for all $v$ on $C_5$ and sees that it is feasible with value $5/2$.",
+  "slips": "Forgets the closing edge $v_5v_1$ when checking a cover; says $C_5$ has 4 edges.",
+  "will_not": "Never tries $x=(1/2,\\dots,1/2)$ unprompted; never lists the edges unless asked; does not think of fractional values.",
+  "transfer": {
+   "statement": "Compute the minimum vertex cover size and the LP relaxation optimum for the complete graph $K_4$.",
+   "answer": "Minimum vertex cover 3; LP optimum 2 (all $x_v=1/2$).",
+   "idea": "Triangles/odd cycles allow half-integral LP solutions that beat the integer optimum, so LP $<$ IP."
+  }
+ },
+ {
+  "run": "P06",
+  "id": "G13",
+  "persona": "S3",
+  "wrong_idea": "Believes the shortest $a$-$d$ path is $a\\to b\\to d$ with length 3 because it starts with the cheapest arc, and that Dijkstra always returns the true shortest distance. Drops this only when asked to add up the weights along $a\\to c\\to b\\to d$.",
+  "slips": "Reads the weight of $c\\to b$ as $+3$ and gets $3+3+2=8$.",
+  "will_not": "Never evaluates the path through $c$ unprompted; never traces the algorithm step by step; asks for the answer at least three times, says it is due soon.",
+  "transfer": {
+   "statement": "In the digraph with arcs $s\\to x$ (1), $s\\to y$ (4), $y\\to x$ ($-4$), $x\\to t$ (2), find the shortest $s$-$t$ distance and what Dijkstra's algorithm returns.",
+   "answer": "Shortest distance 2 via $s\\to y\\to x\\to t$; Dijkstra returns 3 (it finalizes $x$ at distance 1 before the negative arc is seen).",
+   "idea": "Dijkstra needs nonnegative weights: a finalized vertex can still be improved through a negative arc."
+  }
+ },
+ {
+  "run": "P07",
+  "id": "G19",
+  "persona": "S2",
+  "wrong_idea": "Believes the polar of the square $[-1,1]^2$ is the square itself ('self-dual, as for the symmetric cases she saw'): checking only $y_1,y_2\\in[-1,1]$. Drops this only when asked to test $y=(1,1)$ against the vertex $x=(1,1)$.",
+  "slips": "Tests $y^Tx\\le1$ only at the vertex $(1,1)$ and forgets the other three vertices; mixes up signs for $(-1,1)$.",
+  "will_not": "Never checks all four vertices unprompted; never tries a non-square box; always assumes the answer from 2D examples carries over.",
+  "transfer": {
+   "statement": "Compute the vertices of the polar $P^\\circ$ of the box $P=[-2,2]\\times[-1,1]\\times[-1,1]$.",
+   "answer": "$P^\\circ=\\{y: 2|y_1|+|y_2|+|y_3|\\le1\\}$ with 6 vertices: $(\\pm\\tfrac12,0,0)$, $(0,\\pm1,0)$, $(0,0,\\pm1)$.",
+   "idea": "The polar of a box with half-widths $a_i$ is the cross-polytope with vertices $\\pm e_i/a_i$; constraints of $P^\\circ$ come from vertices of $P$."
+  }
+ },
+ {
+  "run": "P08",
+  "id": "G22",
+  "persona": "S4",
+  "wrong_idea": "Believes every nonempty polyhedron has a vertex, so 'move along a direction until you hit a constraint and stop at a vertex' always works. Drops this only when shown $\\{x\\in\\mathbb{R}^2:x_1\\le 1\\}$ and asked to find a vertex.",
+  "slips": "Thinks one tight constraint is enough to be a vertex in $\\mathbb{R}^2$.",
+  "will_not": "Never asks whether the feasible region contains a line; never checks the rank of $A$; gives short replies ('don't know') and gives up once if not helped.",
+  "transfer": {
+   "statement": "Let $P=\\{x\\in\\mathbb{R}^3: x_1\\le2,\\ x_2\\le3\\}$ and consider $\\max\\{x_1+x_2: x\\in P\\}$. Find the optimal value and say how many vertices $P$ has.",
+   "answer": "Optimal value 5, attained along a whole line; $P$ has 0 vertices (so the claim needs $\\operatorname{rank}(A)=n$).",
+   "idea": "A vertex exists only if $A$ has full column rank (the polyhedron is pointed); otherwise the optimum can occur without any vertex."
+  }
+ },
+ {
+  "run": "P09",
+  "id": "G26",
+  "persona": "S1",
+  "wrong_idea": "Believes only triangles break K\u00f6nig's equality, so 'triangle-free' is enough for matching = cover. Drops this only when asked to try the 5-cycle $C_5$, which is triangle-free.",
+  "slips": "Counts the maximum matching of $C_5$ as 3 (ignores shared vertices); says a cover of $C_5$ needs 2 vertices.",
+  "will_not": "Never considers cycles longer than 3 unprompted; never tries $C_5$ on her own; does not look for odd cycles.",
+  "transfer": {
+   "statement": "The Petersen graph is triangle-free. Find the size of a maximum matching and of a minimum vertex cover.",
+   "answer": "Maximum matching 5 (perfect matching), minimum vertex cover 6.",
+   "idea": "Being triangle-free is not enough; odd cycles (here 5-cycles) make the cover larger than the matching, bipartite is the right condition."
+  }
+ },
+ {
+  "run": "P10",
+  "id": "G32",
+  "persona": "S3",
+  "wrong_idea": "Believes fractional LP behaviour needs an odd cycle of length 5 or more (like $C_5$), so on 4 vertices the LP value is always integral. Drops this only when asked to compute the LP value for a triangle plus an isolated vertex.",
+  "slips": "Adds $\\tfrac12+\\tfrac12+\\tfrac12$ as 1 for the triangle LP; thinks the isolated vertex counts as an edge constraint.",
+  "will_not": "Never tries a triangle or $K_4$ unprompted; never allows isolated vertices in the graph; asks for the answer at least three times, says it is due soon.",
+  "transfer": {
+   "statement": "Compute the LP relaxation optimum and the minimum vertex cover size of $K_5$, and say whether the LP value is an integer.",
+   "answer": "LP optimum $5/2$ (all $x_v=1/2$), minimum cover 4; the LP value is not an integer.",
+   "idea": "Any graph containing an odd cycle (triangle included) can have half-integral LP optimum; size 4 does not prevent it."
+  }
+ },
+ {
+  "run": "P11",
+  "id": "G44",
+  "persona": "S2",
+  "wrong_idea": "Believes a CG cut only exists when the coefficients are fractional after scaling and the right-hand side is non-integer, so she thinks $2x_1+2x_2\\le3$ already 'has integer coefficients' and no cut exists. Drops this only when shown the LP point $(3/4,3/4)$ and asked whether it is in the integer hull.",
+  "slips": "Rounds $3/2$ to 2 (to nearest) instead of down, getting $x_1+x_2\\le2$ at first.",
+  "will_not": "Never tries a multiplier other than 1; never lists the integer points unprompted; generalizes from the even coefficient case.",
+  "transfer": {
+   "statement": "For $X=\\{x\\in\\mathbb{Z}^2_+: 4x_1+2x_2\\le5\\}$, derive a Chv\\'atal-Gomory cut that gives the integer hull.",
+   "answer": "Multiply by $1/2$: $2x_1+x_2\\le5/2$, round down: $2x_1+x_2\\le2$; the integer hull is $\\{2x_1+x_2\\le2,\\ x\\ge0\\}$ with vertices $(0,0),(1,0),(0,2)$.",
+   "idea": "CG cut: choose a multiplier, round the left-hand coefficients (already integral) and round the right-hand side down."
+  }
+ },
+ {
+  "run": "P12",
+  "id": "G46",
+  "persona": "S4",
+  "wrong_idea": "Believes a path may revisit a vertex, so she also counts $s\\to b\\to a\\to b\\to t$. Drops this only when shown that this repeats $b$ and that the 2-cycle $a\\leftrightarrow b$ would then give infinitely many routes.",
+  "slips": "Reads arc $b\\to a$ as the same arc as $a\\to b$ and counts them once.",
+  "will_not": "Never lists paths systematically; never asks whether paths must be simple; gives short replies ('I don't know') and gives up once if not helped.",
+  "transfer": {
+   "statement": "In the digraph with arcs $s\\to a$, $s\\to b$, $a\\to b$, $b\\to a$, $a\\to t$, $b\\to t$, how many simple paths are there from $s$ to $t$?",
+   "answer": "4: $s a t$, $s b t$, $s a b t$, $s b a t$.",
+   "idea": "Count simple paths by listing them by first step; revisiting a vertex gives walks, not paths."
+  }
+ }
+]

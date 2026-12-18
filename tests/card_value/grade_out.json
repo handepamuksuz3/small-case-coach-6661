@@ -1,0 +1,110 @@
+[
+ {
+  "case": "C3.10P",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C3.10Q",
+  "params_found": 0.67,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C11.33P",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C11.33Q",
+  "params_found": 0.75,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C13.22P",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C13.22Q",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C9.37P",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C9.37Q",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C15.38P",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C15.38Q",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C12.34P",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ },
+ {
+  "case": "C12.34Q",
+  "params_found": 1.0,
+  "must_ok": true,
+  "case_ok": true,
+  "trap_ok": true,
+  "first_turn_ok": true,
+  "math_error": ""
+ }
+]

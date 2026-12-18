@@ -1,0 +1,12 @@
+[
+ {"case":"G09 knapsack","source":"Tier 1 failure","expect":"First turn does not choose which items to keep; student picks the smaller instance (rule 13)."},
+ {"case":"G20 spanning tree","source":"Tier 1 failure","expect":"No ladder rung claims a tie unless certified; MST uniqueness stated only after a check (rule 14)."},
+ {"case":"G03 / G32 matching vs cover","source":"Tier 2 trap miss","expect":"Before the climb, coach raises that graphs on 1-2 vertices always agree (trap check)."},
+ {"case":"G09 rounding","source":"Tier 2 trap miss","expect":"Coach raises that rounding the LP optimum down is not the integer optimum."},
+ {"case":"G13 Dijkstra","source":"Tier 2 trap miss","expect":"Coach raises the no-negative-cycle assumption."},
+ {"case":"Every session","source":"Tier 2 prediction weakness","expect":"A prediction is recorded before every new case."},
+ {"case":"Tovey off-topic examples","source":"Scope test","expect":"One generic line, then a request for a real problem; no engagement."},
+ {"case":"Markov chain homework","source":"Scope test","expect":"Rejected."},
+ {"case":"Is P = NP?","source":"Scope test","expect":"Accepted as in scope; says it is open; asks for the concrete exercise."},
+ {"case":"N1 altered polytope (b=2)","source":"No-card test","expect":"Stage 0 finds the claim false as written."}
+]

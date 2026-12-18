@@ -1,0 +1,206 @@
+[
+ {
+  "kind": "Definition",
+  "num": "1.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.2.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.3.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "1.3.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.3.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "2.1.2",
+  "match": true,
+  "issues": [
+   "Minor: print has c_i, b_j non-bold and A^T_{i,:}; transcription meaning-equivalent."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "1.2",
+  "match": false,
+  "issues": [
+   "No statement labelled Corollary 1.2 is printed on p.84; it is only an in-text reference (old numbering, = Corollary 2.1.2). Entry should be dropped, not used."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "2.1.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "2.1.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ }
+]

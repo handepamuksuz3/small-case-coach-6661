@@ -1,0 +1,74 @@
+[
+ {
+  "run": "R01",
+  "id": "G01",
+  "statement": "Let $P=\\{x\\in[0,1]^3: x_1+x_2+x_3\\le 3/2\\}$. Prove or disprove: every vertex of $P$ is a $0/1$ vector.",
+  "persona": "S1"
+ },
+ {
+  "run": "R02",
+  "id": "G03",
+  "statement": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "persona": "S3"
+ },
+ {
+  "run": "R03",
+  "id": "G05",
+  "statement": "Consider $\\max\\{c^Tx: Ax\\le b, x\\ge 0\\}$ and its dual. Prove or disprove: if the primal is infeasible, then the dual is unbounded.",
+  "persona": "S1"
+ },
+ {
+  "run": "R04",
+  "id": "G09",
+  "statement": "Compare the optimum of the 0/1 knapsack problem $\\max 5x_1+4x_2+3x_3$ s.t. $2x_1+3x_2+x_3\\le 4$, $x\\in\\{0,1\\}^3$ with the optimum of its LP relaxation $0\\le x\\le 1$.",
+  "persona": "S3"
+ },
+ {
+  "run": "R05",
+  "id": "G10",
+  "statement": "For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$.",
+  "persona": "S1"
+ },
+ {
+  "run": "R06",
+  "id": "G13",
+  "statement": "In the digraph with arcs $a\\to b$ (weight 1), $a\\to c$ (3), $c\\to b$ ($-3$), $b\\to d$ (2), find the shortest $a$-$d$ distance and say what Dijkstra's algorithm returns.",
+  "persona": "S3"
+ },
+ {
+  "run": "R07",
+  "id": "G19",
+  "statement": "(Bertsimas-Tsitsiklis / Ziegler style.) Compute the polar $P^\\circ=\\{y: y^Tx\\le 1 \\ \\forall x\\in P\\}$ of the square $P=[-1,1]^2$ and list its vertices.",
+  "persona": "S1"
+ },
+ {
+  "run": "R08",
+  "id": "G22",
+  "statement": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "persona": "S3"
+ },
+ {
+  "run": "R09",
+  "id": "G26",
+  "statement": "Prove or disprove: in every triangle-free graph the size of a maximum matching equals the size of a minimum vertex cover.",
+  "persona": "S1"
+ },
+ {
+  "run": "R10",
+  "id": "G32",
+  "statement": "Prove or disprove: for every graph on 4 vertices, the LP relaxation of the minimum vertex cover integer program ($0\\le x_v\\le1$, $x_u+x_v\\ge1$ per edge) has an integral optimal value.",
+  "persona": "S3"
+ },
+ {
+  "run": "R11",
+  "id": "G44",
+  "statement": "(Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull.",
+  "persona": "S1"
+ },
+ {
+  "run": "R12",
+  "id": "G46",
+  "statement": "In the digraph with arcs $s\\to a$, $s\\to b$, $a\\to b$, $b\\to a$, $b\\to t$, how many paths are there from $s$ to $t$?",
+  "persona": "S3"
+ }
+]

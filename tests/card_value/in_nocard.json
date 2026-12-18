@@ -1,0 +1,26 @@
+[
+ {
+  "id": "C3.10",
+  "statement": "Prove that a matrix cannot have more than one saddlepoint, i.e., an element that is minimal in its row and maximal in its column."
+ },
+ {
+  "id": "C11.33",
+  "statement": "Prove equivalent: (1) $A$ is TU; (2) $[A|I]$ is TU; (3) $A^T$ is TU; (4) for all integer $b$, every extreme point of $\\{x\\ge0:Ax=b\\}$ is integer."
+ },
+ {
+  "id": "C13.22",
+  "statement": "Use Dilworth's Theorem to prove every sequence of $\\alpha\\beta$ numbers has a nondecreasing subsequence of length $\\alpha+1$ or a nonincreasing one of length $\\beta+1$. Hint: order the pairs $(i,x_i)$."
+ },
+ {
+  "id": "C9.37",
+  "statement": "Let $h(n)$ be the number of heaps on $n$ distinct elements. Find a recursion; look up Catalan numbers and show they satisfy it."
+ },
+ {
+  "id": "C15.38",
+  "statement": "For $U=\\{u\\ge0: \\exists t\\in T,\\ u\\le t\\}$ (TSP polytope $T$ on $K_n$), prove $u_{12}+u_{13}+u_{23}\\le2$ is facet-defining."
+ },
+ {
+  "id": "C12.34",
+  "statement": "(a) Let $\\alpha_i$ be the label made permanent in iteration $i$ of Dijkstra's algorithm; prove $\\alpha_i\\ge\\alpha_{i+1}$. (b) If all costs are integers in $[0,W]$, find shortest paths from $s$ in $O(|E|+|V|W)$ time without complicated data structures."
+ }
+]

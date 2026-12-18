@@ -1,0 +1,62 @@
+[
+ {
+  "id": "R1",
+  "problem": "Let $x$ be feasible for $\\min c^Tx$ s.t. $Ax\\ge b$, $x\\ge 0$, and let $\\pi$ be feasible for $\\max \\pi^Tb$ s.t. $\\pi^TA\\le c^T$, $\\pi\\ge 0$. Prove that $c^Tx \\ge \\pi^Tb$.",
+  "log_of_cases": "none",
+  "argument": "Since $x\\ge0$ and $\\pi^TA\\le c^T$ componentwise, $(c^T-\\pi^TA)x=\\sum_j (c_j-(\\pi^TA)_j)x_j\\ge0$, so $c^Tx\\ge\\pi^TAx$. Since $\\pi\\ge0$ and $Ax-b\\ge0$, $\\pi^T(Ax-b)\\ge0$, so $\\pi^TAx\\ge\\pi^Tb$. Combining, $c^Tx\\ge\\pi^TAx\\ge\\pi^Tb$ for every feasible pair, which is the claim."
+ },
+ {
+  "id": "R2",
+  "problem": "Claim: if $A\\in\\{0,1\\}^{m\\times n}$ and $b\\in\\mathbb{Z}^m$, then every vertex of $\\{x: Ax\\le b, x\\ge0\\}$ is integral. Prove or disprove.",
+  "log_of_cases": "n=1,2: all vertices integral; n=3 triangle: (1/2,1/2,1/2)",
+  "argument": "The claim is false. Take $A$ with rows $(1,1,0),(0,1,1),(1,0,1)$ and $b=(1,1,1)$, both meeting the hypotheses. The point $\\bar x=(1/2,1/2,1/2)$ satisfies $A\\bar x=b$ and $\\bar x\\ge0$, so it is feasible. The three constraints of $Ax\\le b$ are tight at $\\bar x$, and $\\det A=2\\ne0$, so they are linearly independent; hence $\\bar x$ is the unique solution of $n=3$ linearly independent tight constraints, i.e. a vertex. It is not integral, so the claim fails."
+ },
+ {
+  "id": "R3",
+  "problem": "Derive the dual of $\\min c^Tx$ s.t. $Ax=b$ ($x$ free), and prove weak duality for this pair.",
+  "log_of_cases": "none",
+  "argument": "For any $x$ with $Ax=b$ and any $\\pi$ with $\\pi^TA=c^T$: $c^Tx=(\\pi^TA)x=\\pi^T(Ax)=\\pi^Tb$. No sign conditions are needed because every constraint is an equation and every variable is free. Hence every feasible pair has equal objective values, which in particular gives weak duality $c^Tx\\ge\\pi^Tb$."
+ },
+ {
+  "id": "R4",
+  "problem": "Give a smallest directed graph with a negative arc but no negative cycle on which Dijkstra's algorithm returns a wrong shortest-path distance, and prove it is smallest.",
+  "log_of_cases": "3 nodes: s->a (2), s->b (1), a->b (-2): Dijkstra gives d(b)=1, true 0",
+  "argument": "The 3-node graph with arcs $s\\to a$ (2), $s\\to b$ (1), $a\\to b$ ($-2$) has no cycle, so no negative cycle. Dijkstra makes $b$ permanent with label 1, but the path $s\\to a\\to b$ has length 0. Minimality: with at most 2 nodes $\\{s,a\\}$, the only simple $s$\u2013$a$ path is the arc $(s,a)$ and, with no negative cycle, a shortest walk can be taken simple; Dijkstra sets $d(a)=w(s,a)$, which is correct. So 3 nodes is smallest."
+ },
+ {
+  "id": "S1",
+  "problem": "A student writes: 'Since $A$ is totally unimodular, every vertex of $P=\\{x: Ax\\le b\\}$ is integral, because each vertex is $B^{-1}b_B$ and $\\det B=\\pm1$.' Find every gap and fix the argument.",
+  "log_of_cases": "none",
+  "argument": "We need TU implies integral vertices. Suppose every vertex of $\\{x:Ax\\le b\\}$ is integral for every integral $b$. Then by Hoffman\u2013Kruskal $A$ is TU. So TU and integrality are equivalent, and the claim holds."
+ },
+ {
+  "id": "S2",
+  "problem": "A student writes: 'Since $A$ is totally unimodular, every vertex of $P=\\{x: Ax\\le b\\}$ is integral, because each vertex is $B^{-1}b_B$ and $\\det B=\\pm1$.' Find every gap and fix the argument.",
+  "log_of_cases": "none",
+  "argument": "Each vertex is $B^{-1}b_B$ for a nonsingular square submatrix $B$ of tight rows. Since $A$ is TU, $\\det B=\\pm1$, so $B^{-1}$ is integral by Cramer's rule. Hence every vertex is integral."
+ },
+ {
+  "id": "S3",
+  "problem": "For which $n\\ge3$ does the LP relaxation of maximum matching on the cycle $C_n$ ($\\max\\sum_e x_e$, $\\sum_{e\\ni v}x_e\\le1$, $x\\ge0$) have an integral optimal value? Prove your answer.",
+  "log_of_cases": "C4: LP 2, integer 2. C6: LP 3, integer 3.",
+  "argument": "For $C_4$ the LP optimum is 2, equal to the integer optimum, and the same holds for $C_6$. So for every even $n$ the LP value of $C_n$ is integral."
+ },
+ {
+  "id": "S4",
+  "problem": "Claim: if $A\\in\\{0,1\\}^{m\\times n}$ and $b\\in\\mathbb{Z}^m$, then every vertex of $\\{x: Ax\\le b, x\\ge0\\}$ is integral. Prove or disprove.",
+  "log_of_cases": "none",
+  "argument": "Every LP that is feasible and bounded attains its optimum at a vertex, so the vertices determine everything; since all vertices of a 0/1 system are 0/1 combinations, they are integral."
+ },
+ {
+  "id": "S5",
+  "problem": "For which $n\\ge3$ does the LP relaxation of maximum matching on the cycle $C_n$ ($\\max\\sum_e x_e$, $\\sum_{e\\ni v}x_e\\le1$, $x\\ge0$) have an integral optimal value? Prove your answer.",
+  "log_of_cases": "C3: LP 3/2; C4: LP 2; C5: LP 5/2",
+  "argument": "Setting all $x_e=1/2$ is feasible with value $n/2$, and this is clearly optimal. Hence the LP value is integral exactly when $n$ is even."
+ },
+ {
+  "id": "S6",
+  "problem": "Let $x$ be feasible for $\\min c^Tx$ s.t. $Ax\\ge b$, $x\\ge 0$, and let $\\pi$ be feasible for $\\max \\pi^Tb$ s.t. $\\pi^TA\\le c^T$, $\\pi\\ge 0$. Prove that $c^Tx \\ge \\pi^Tb$.",
+  "log_of_cases": "none",
+  "argument": "Since $\\pi^TA\\le c^T$, multiplying by $x$ gives $\\pi^TAx\\le c^Tx$. Since $Ax\\ge b$, multiplying by $\\pi^T$ gives $\\pi^TAx\\ge\\pi^Tb$. Hence $c^Tx\\ge\\pi^Tb$."
+ }
+]

@@ -1,0 +1,560 @@
+[
+ {
+  "id": "D49",
+  "checklist": {
+   "1": "PASS1: yes: 20 iterations; n, m unspecified || PASS2: yes: 20 iterations",
+   "2": "PASS1: yes: dimension of polyhedron and number of edges at initial BFS || PASS2: yes: n variables, number of edges at a vertex",
+   "3": "PASS1: yes: signs of c along each edge; zero reduced costs; degenerate initial BFS || PASS2: yes: objective coefficients signs; ties at zero",
+   "4": "PASS1: yes: unbounded feasible region (must be); shape: recession cone vs edges at x0 || PASS2: yes: unbounded polyhedron, recession cone extreme rays",
+   "5": "PASS1: yes: standard form Ax=b, x>=0; min or max || PASS2: yes: standard form, min",
+   "6": "PASS1: yes: degenerate vs nondegenerate initial BFS || PASS2: yes: degenerate initial BFS (more bases than edges)",
+   "7": "PASS1: yes: 'some ray from initial BFS' (exists) vs simplex sees only edge directions; answer is an explanation || PASS2: yes: exists a ray vs simplex test only checks basic directions",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: yes: pivot rule (Dantzig), basis representation at degenerate vertex || PASS2: yes: pivot rule; which basis represents a degenerate vertex",
+   "10": "PASS1: yes: Prop 4.4.3, 'direction', 'edge', 'detect' = reduced cost<0 with column <=0 || PASS2: yes: 'direction of feasible region', edge direction",
+   "11": "PASS1: yes: continuous || PASS2: no",
+   "12": "PASS1: yes: in 2D the ray from x0 tends to be an edge at x0; does that fail in 3D? || PASS2: yes: n=2 all directions improving lie between two edges\u2014is an improving edge always there?",
+   "13": "PASS1: yes: 'detect' = simplex unboundedness test vs any method; 'ray' edge vs arbitrary direction || PASS2: yes: 'detect' can mean see an improving unbounded edge",
+   "14": "PASS1: yes: initial BFS position relative to recession directions || PASS2: yes: initial basis; whether it is degenerate",
+   "15": "PASS1: yes: unbounded direction parallel to an edge at x0 or not || PASS2: yes: recession direction strictly inside cone of edges at x0",
+   "16": "PASS1: yes: dimension 2 vs 3; number of iterations 20 vs 1 || PASS2: yes: number of variables and constraints"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension/number of variables",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "m",
+    "meaning": "number of constraints",
+    "smallest": "2 (need unbounded region)",
+    "hidden": false
+   },
+   {
+    "name": "recession direction vs edges at x0",
+    "meaning": "whether the unbounded direction d is an edge direction at the initial BFS or only a combination of edges/not adjacent",
+    "smallest": "d parallel to an edge at x0",
+    "hidden": true
+   },
+   {
+    "name": "degeneracy of initial BFS",
+    "meaning": "several bases for x0, simplex sees only one basis's edge directions",
+    "smallest": "nondegenerate",
+    "hidden": true
+   },
+   {
+    "name": "objective along edges at x0",
+    "meaning": "signs of reduced costs; c^T d<0 while every edge direction at x0 has c>=0 or edges improve but are bounded",
+    "smallest": "one improving edge",
+    "hidden": true
+   },
+   {
+    "name": "pivot rule",
+    "meaning": "which improving column chosen",
+    "smallest": "Dantzig",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2 unbounded polyhedron, x0 with recession direction as edge",
+   "n=2 x0 a vertex whose edges are bounded segments but region unbounded elsewhere",
+   "n=3 polyhedron with x0 having 3 edges, recession direction not an edge at x0",
+   "n=3 degenerate x0 (4 constraints binding) with two bases",
+   "larger: compare with sequence of 20 vertices"
+  ],
+  "watch_for": [
+   "Whether a recession direction must be an edge direction at x0",
+   "Whether c^T d<0 implies some edge at x0 improving and unbounded",
+   "Effect of choosing one basis at a degenerate vertex",
+   "2D pictures where everything looks adjacent"
+  ],
+  "checks": [
+   "none run; geometry argued from construction"
+  ],
+  "uncertain": [
+   "exact wording of Prop. 4.4.3 in the book"
+  ]
+ },
+ {
+  "id": "D50",
+  "checklist": {
+   "1": "PASS1: yes: n variables, m constraints, number of breakpoints per f_i || PASS2: yes: n, m",
+   "2": "PASS1: yes: number of linear pieces per f_i || PASS2: yes: number of pieces",
+   "3": "PASS1: yes: slopes signs, breakpoints at 0, equal slopes || PASS2: yes: slope signs, decreasing slopes (concave), zero slope",
+   "4": "PASS1: yes: feasible set bounded/unbounded || PASS2: yes: bounded segment feasible set",
+   "5": "PASS1: yes: Ax=b, x>=0, min || PASS2: yes: equality form, min",
+   "6": "PASS1: yes: degenerate; breakpoints as extra 'binding' positions || PASS2: yes: degenerate BFS",
+   "7": "PASS1: yes: (b) exists example; (c) condition sufficient, proof; (d) yes/no with meaning; answers are algorithm, example, proof || PASS2: yes: 'a simple feasible example' exists; condition guarantees; four parts",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: yes: definition of basic solution (nonbasic at breakpoints?), pivot rule, ratio test stopping at breakpoints || PASS2: yes: whether nonbasic vars sit at 0 or at breakpoints; step length rule",
+   "10": "PASS1: yes: piecewise linear, convex vs nonconvex, BFS definition || PASS2: yes: convex piecewise linear; meaning of complementary slackness with subgradients",
+   "11": "PASS1: yes: continuous || PASS2: yes: continuous",
+   "12": "PASS1: yes: one piece per f_i = ordinary LP; does failure need 2 pieces? || PASS2: yes: n=1 m=0? does failure need nonconvex f?",
+   "13": "PASS1: yes: 'fails' = stops at local nonglobal optimum vs cycles; 'natural condition' || PASS2: yes: 'basic solution' readings: nonbasic at 0 only vs at any breakpoint",
+   "14": "PASS1: yes: starting BFS given || PASS2: yes: starting BFS",
+   "15": "PASS1: yes: x at a breakpoint vs inside a piece || PASS2: yes: breakpoints in ratio test",
+   "16": "PASS1: yes: number of pieces 1 vs 2; convexity relaxed || PASS2: yes: convexity of f_i, number of pieces"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "number of variables",
+    "smallest": "1 (or 2 with m=1)",
+    "hidden": false
+   },
+   {
+    "name": "m",
+    "meaning": "rows of A",
+    "smallest": "0 or 1",
+    "hidden": false
+   },
+   {
+    "name": "pieces per f_i",
+    "meaning": "number of linear pieces/breakpoints",
+    "smallest": "1 (ordinary LP), then 2",
+    "hidden": false
+   },
+   {
+    "name": "convexity of f_i",
+    "meaning": "slopes increasing vs decreasing",
+    "smallest": "convex vs one concave kink",
+    "hidden": true
+   },
+   {
+    "name": "breakpoint placement",
+    "meaning": "breakpoint inside feasible range or outside",
+    "smallest": "inside",
+    "hidden": true
+   },
+   {
+    "name": "definition of basic solution",
+    "meaning": "nonbasic variables at 0 only, or at breakpoints",
+    "smallest": "both readings",
+    "hidden": true
+   },
+   {
+    "name": "degeneracy",
+    "meaning": "BFS at a breakpoint with basic var",
+    "smallest": "nondegenerate",
+    "hidden": true
+   },
+   {
+    "name": "boundedness",
+    "meaning": "feasible region/objective bounded",
+    "smallest": "bounded segment",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1,m=0, f with 1 piece",
+   "n=1, f with 2 pieces convex then concave",
+   "n=2,m=1 (x1+x2=b), one concave f",
+   "n=2,m=1 both convex, 2-3 pieces",
+   "n=3,m=1 with breakpoints and ties in slopes"
+  ],
+  "watch_for": [
+   "local vs global optimum when slopes decrease",
+   "whether ratio test must stop at breakpoints",
+   "meaning of reduced cost with left/right slopes",
+   "complementary slackness as subgradient condition"
+  ],
+  "checks": [
+   "none run"
+  ],
+  "uncertain": [
+   "intended definition of BFS in the book's variant"
+  ]
+ },
+ {
+  "id": "D51",
+  "checklist": {
+   "1": "PASS1: yes: m constraints || PASS2: yes: m",
+   "2": "PASS1: yes: number of iterations || PASS2: yes: iterations count",
+   "3": "PASS1: yes: 0<beta_1<...<beta_m strictly increasing, positive || PASS2: yes: betas positive distinct",
+   "4": "PASS1: yes: feasible set [beta_m,inf), unbounded || PASS2: yes: unbounded primal set",
+   "5": "PASS1: yes: x0>=0 plus >= constraints; min; dual max sum beta_i pi_i, sum pi_i<=1, pi>=0 || PASS2: yes: dual form pi>=0 with sum<=1",
+   "6": "PASS1: yes: strict increase (no ties) || PASS2: yes: degenerate dual steps",
+   "7": "PASS1: yes: least and largest over what (tie-breaking choices); answer: description + two numbers || PASS2: yes: least vs largest number",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: yes: which restricted-primal/dual solution chosen; ties in step size || PASS2: yes: choice among optimal restricted dual solutions",
+   "10": "PASS1: yes: book's primal\u2013dual algorithm form, admissible set || PASS2: yes: primal\u2013dual method definitions",
+   "11": "PASS1: yes: distinct betas || PASS2: yes: distinct",
+   "12": "PASS1: yes: m=1 start is optimal\u2014test || PASS2: yes: m=1, m=2 trivial",
+   "13": "PASS1: yes: 'least/largest' over choices of algorithm's freedom vs over data || PASS2: yes: 'what does it do' = sequence of pi",
+   "14": "PASS1: yes: pi=e_1 start || PASS2: yes: pi=e1",
+   "15": "PASS1: yes: ties among beta excluded; equal beta_i would change || PASS2: yes: step lengths hitting several constraints",
+   "16": "PASS1: yes: m and strictness; allowing beta_1=0 or ties || PASS2: yes: m"
+  },
+  "params": [
+   {
+    "name": "m",
+    "meaning": "number of constraints",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "beta values/gaps",
+    "meaning": "spacing of betas, step-length ties",
+    "smallest": "1,2,3",
+    "hidden": true
+   },
+   {
+    "name": "choice in restricted dual",
+    "meaning": "which optimal restricted dual solution/admissible column used",
+    "smallest": "each possible choice",
+    "hidden": true
+   },
+   {
+    "name": "ties in beta",
+    "meaning": "distinct (fixed) vs equal, to see role of strictness",
+    "smallest": "distinct",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "m=1",
+   "m=2",
+   "m=3",
+   "m=4",
+   "m=5 (confirm least/largest formulas predicted)"
+  ],
+  "watch_for": [
+   "admissible set at each step",
+   "whether algorithm can jump directly to e_m",
+   "dependence on choice when restricted problem has multiple optima"
+  ],
+  "checks": [
+   "none run"
+  ],
+  "uncertain": [
+   "exact primal\u2013dual form used (which problem is 'primal')"
+  ]
+ },
+ {
+  "id": "D52",
+  "checklist": {
+   "1": "PASS1: no explicit sizes; n, m free || PASS2: no",
+   "2": "PASS1: yes: number of iterations (2 consecutive) || PASS2: yes: two iterations",
+   "3": "PASS1: yes: degenerate (zero RHS), ties in ratio test, zero reduced costs || PASS2: yes: zero RHS, negative pivot entries",
+   "4": "PASS1: yes: bounded/unbounded irrelevant mostly || PASS2: no",
+   "5": "PASS1: yes: standard form min; dual simplex form || PASS2: yes: primal vs dual simplex",
+   "6": "PASS1: yes: degenerate pivots crucial || PASS2: yes: degenerate vs nondegenerate",
+   "7": "PASS1: yes: four claims, each prove or disprove (counterexample) || PASS2: yes: four separate claims",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: yes: pivot rule, tie-breaking in ratio test || PASS2: yes: rule choice (Bland, Dantzig)",
+   "10": "PASS1: yes: entering/exiting definitions || PASS2: yes: dual simplex leaving rule",
+   "11": "PASS1: no || PASS2: no",
+   "12": "PASS1: yes: m=1 one pivot only\u2014test 2 pivots exist || PASS2: yes: small LP may terminate after one pivot",
+   "13": "PASS1: yes: 'cannot' = under any rule vs a specific rule || PASS2: yes: rule-free reading",
+   "14": "PASS1: yes: initial basis feasibility || PASS2: yes: starting basis",
+   "15": "PASS1: yes: degenerate step || PASS2: yes: ratio ties",
+   "16": "PASS1: yes: degeneracy allowed vs not || PASS2: yes: n,m"
+  },
+  "params": [
+   {
+    "name": "method",
+    "meaning": "primal vs dual simplex",
+    "smallest": "both",
+    "hidden": false
+   },
+   {
+    "name": "claim direction",
+    "meaning": "entering->exit next vs exit->enter next",
+    "smallest": "each",
+    "hidden": false
+   },
+   {
+    "name": "n,m",
+    "meaning": "variables and constraints",
+    "smallest": "n=2,m=1",
+    "hidden": false
+   },
+   {
+    "name": "degeneracy",
+    "meaning": "zero basic values/zero reduced costs",
+    "smallest": "nondegenerate then degenerate",
+    "hidden": true
+   },
+   {
+    "name": "pivot/tie rule",
+    "meaning": "entering and ratio-test tie-break",
+    "smallest": "any",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2,m=1",
+   "n=3,m=1",
+   "n=3,m=2 nondegenerate",
+   "n=3,m=2 degenerate",
+   "n=4,m=2"
+  ],
+  "watch_for": [
+   "sign of reduced cost of the just-left variable",
+   "degenerate pivots",
+   "dual simplex analogue"
+  ],
+  "checks": [
+   "none run"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D53",
+  "checklist": {
+   "1": "PASS1: no explicit; m, n || PASS2: no",
+   "2": "PASS1: no || PASS2: no",
+   "3": "PASS1: yes: signs of b-hat, zeros || PASS2: yes: signs of bhat, c",
+   "4": "PASS1: yes: feasible set in theta, unboundedness of primal || PASS2: yes: feasible theta set shape (interval?), dual feasibility independent of theta",
+   "5": "PASS1: yes: form of LP, min/max || PASS2: yes: min",
+   "6": "PASS1: yes: degenerate || PASS2: yes: degenerate",
+   "7": "PASS1: yes: (a)-(e) each exists? prove or disprove || PASS2: yes: five prove/disprove",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: no || PASS2: no",
+   "10": "PASS1: yes: what theta ranges over (increasing theta, or theta in R) || PASS2: yes: direction of theta",
+   "11": "PASS1: no || PASS2: no",
+   "12": "PASS1: yes: 1 variable: transitions possible? || PASS2: yes: n=1",
+   "13": "PASS1: yes: 'unbounded' as objective || PASS2: yes: arrow means as theta increases",
+   "14": "PASS1: yes: status at theta=0 || PASS2: yes: initial status",
+   "15": "PASS1: yes: breakpoints || PASS2: yes: endpoints",
+   "16": "PASS1: yes: n, m || PASS2: yes: m"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "variables",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "m",
+    "meaning": "constraints",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "sign of b-hat",
+    "meaning": "direction of RHS change",
+    "smallest": "+,0,-",
+    "hidden": true
+   },
+   {
+    "name": "objective c",
+    "meaning": "whether dual feasible (bounded) independent of theta",
+    "smallest": "both",
+    "hidden": true
+   },
+   {
+    "name": "range of theta",
+    "meaning": "theta>=0 only vs all real",
+    "smallest": "theta>=0",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1,m=1",
+   "n=1,m=2",
+   "n=2,m=2",
+   "n=2,m=3",
+   "n=3,m=3"
+  ],
+  "watch_for": [
+   "shape of set of theta giving feasibility",
+   "whether unboundedness depends on b",
+   "transitions (c)-(e)"
+  ],
+  "checks": [
+   "random 3x2 LPs, theta in [-3,3]: 0/300 had feasible-theta set with a gap (scipy)"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D54",
+  "checklist": {
+   "1": "PASS1: no explicit; m, n small || PASS2: no",
+   "2": "PASS1: no || PASS2: no",
+   "3": "PASS1: yes: signs of b, zero entries || PASS2: yes: b=0, coefficient zero",
+   "4": "PASS1: yes: bounded feasible set || PASS2: yes: bounded/unbounded after change",
+   "5": "PASS1: yes: max, Ax<=b, x>=0 presumably || PASS2: yes: x>=0 assumed?",
+   "6": "PASS1: yes: degenerate optimum || PASS2: yes: degenerate",
+   "7": "PASS1: yes: (c) give or prove impossible; 'any increase' = for all || PASS2: yes: four parts",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: yes: which dual solution when not unique || PASS2: yes: dual choice",
+   "10": "PASS1: yes: 'correctly predicts' = slope y_j || PASS2: yes: shadow price",
+   "11": "PASS1: no || PASS2: no",
+   "12": "PASS1: yes: 1x1: test whether (a),(b),(c),(d) || PASS2: yes: 1x1",
+   "13": "PASS1: yes: 'any increase' all sizes vs small || PASS2: yes: 'nonzero dual'",
+   "14": "PASS1: no || PASS2: no",
+   "15": "PASS1: yes: degenerate vertex, b at breakpoint || PASS2: yes: breakpoint",
+   "16": "PASS1: yes: m, n || PASS2: yes: sizes"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "variables",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "m",
+    "meaning": "constraints",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "degeneracy",
+    "meaning": "optimum at degenerate vertex/breakpoint of value function",
+    "smallest": "nondegenerate",
+    "hidden": true
+   },
+   {
+    "name": "data signs/zeros",
+    "meaning": "b=0, zero coefficients",
+    "smallest": "positive",
+    "hidden": true
+   },
+   {
+    "name": "sign restriction on x",
+    "meaning": "x>=0 assumed or free",
+    "smallest": "x>=0",
+    "hidden": true
+   },
+   {
+    "name": "dual uniqueness",
+    "meaning": "which dual used",
+    "smallest": "unique",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "1x1",
+   "1x2",
+   "2x1",
+   "2x2 degenerate",
+   "3x2"
+  ],
+  "watch_for": [
+   "value function concave piecewise linear in b_j",
+   "one-sided slopes",
+   "whether 'any increase' arbitrary large"
+  ],
+  "checks": [
+   "none run"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D55",
+  "checklist": {
+   "1": "PASS1: yes: one variable || PASS2: yes: 1 variable",
+   "2": "PASS1: no || PASS2: no",
+   "3": "PASS1: yes: signs of coefficients || PASS2: yes: zero coefficient",
+   "4": "PASS1: yes: empty set at 0 and 2 || PASS2: yes: feasible set intervals",
+   "5": "PASS1: yes: x>=0 or free || PASS2: yes: sign",
+   "6": "PASS1: yes: strict vs non-strict || PASS2: no",
+   "7": "PASS1: yes: exists example; answer an LP || PASS2: yes: construct",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: no || PASS2: no",
+   "10": "PASS1: yes: parametric in RHS vs in A || PASS2: yes: where theta allowed",
+   "11": "PASS1: no || PASS2: no",
+   "12": "PASS1: yes: one constraint enough? || PASS2: yes: number of constraints",
+   "13": "PASS1: yes: 'parametric' where theta appears || PASS2: yes: 'parametric'",
+   "14": "PASS1: yes: theta=0 infeasible || PASS2: yes: theta=0",
+   "15": "PASS1: yes: theta in coefficient matrix || PASS2: yes",
+   "16": "PASS1: yes: one variable || PASS2: yes"
+  },
+  "params": [
+   {
+    "name": "where theta enters",
+    "meaning": "RHS only vs coefficients/objective",
+    "smallest": "RHS",
+    "hidden": true
+   },
+   {
+    "name": "number of constraints",
+    "meaning": "m",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "sign restriction",
+    "meaning": "x>=0 or free",
+    "smallest": "x>=0",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "m=1 RHS",
+   "m=2 RHS",
+   "m=1 theta in coefficient",
+   "m=2 theta in coefficient",
+   "check at theta=0,0.5,1,1.5,2"
+  ],
+  "watch_for": [
+   "convexity of feasible theta set with RHS-only parameter",
+   "theta in matrix"
+  ],
+  "checks": [
+   "same RHS-convexity check as D53"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D56",
+  "checklist": {
+   "1": "PASS1: no explicit; n, m || PASS2: no",
+   "2": "PASS1: no || PASS2: no",
+   "3": "PASS1: yes: zeros in x and in reduced costs || PASS2: yes: zeros",
+   "4": "PASS1: yes: bounded || PASS2: no",
+   "5": "PASS1: yes: standard form min; dual || PASS2: yes: form",
+   "6": "PASS1: yes: nondegenerate primal and dual || PASS2: yes",
+   "7": "PASS1: yes: unique primal, unique dual, strict CS: three claims || PASS2: yes: uniqueness both; strict CS",
+   "8": "PASS1: no || PASS2: no",
+   "9": "PASS1: no || PASS2: no",
+   "10": "PASS1: yes: nondegenerate dual = all nonbasic reduced costs nonzero || PASS2: yes",
+   "11": "PASS1: no || PASS2: no",
+   "12": "PASS1: yes: m=1 trivial || PASS2: yes",
+   "13": "PASS1: yes: 'nondegenerate dual' || PASS2: yes",
+   "14": "PASS1: no || PASS2: no",
+   "15": "PASS1: no || PASS2: no",
+   "16": "PASS1: yes: drop one nondegeneracy || PASS2: yes"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "variables",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "m",
+    "meaning": "constraints",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "which side nondegenerate",
+    "meaning": "drop primal or dual nondegeneracy",
+    "smallest": "both, then one",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2,m=1",
+   "n=3,m=1",
+   "n=3,m=2",
+   "n=4,m=2",
+   "degenerate counterpart"
+  ],
+  "watch_for": [
+   "zero reduced cost nonbasic => alternative optima",
+   "zero basic => multiple duals"
+  ],
+  "checks": [
+   "none run"
+  ],
+  "uncertain": []
+ }
+]

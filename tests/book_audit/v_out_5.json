@@ -1,0 +1,202 @@
+[
+ {
+  "kind": "Definition",
+  "num": "9.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "9.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "9.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "9.3.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "9.3.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "10.1.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "10.1.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Lemma",
+  "num": "10.2.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "10.2.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Lemma",
+  "num": "10.2.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Lemma",
+  "num": "10.2.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Lemma",
+  "num": "10.2.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "10.2.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "10.2.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "10.2.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "10.2.9",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "10.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "11.2.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "11.2.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "11.2.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "11.2.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ }
+]

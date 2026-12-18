@@ -1,0 +1,172 @@
+{
+ "Theorem|7.1.1": {
+  "fix": [
+   [
+    "Then $\\left|z^{\\oplus}(\\epsilon)-z^*\\right|\\ge\\alpha\\epsilon$",
+    "Then $\\left|z^{\\ominus}(\\epsilon)-z^*\\right|\\ge\\alpha\\epsilon$"
+   ]
+  ],
+  "why": "The book prints $z^{\\oplus}$ in the second inequality, but $z^{\\oplus}$ is the relaxed value; the tightened value $z^{\\ominus}$ is meant (the proof treats the tightened case)."
+ },
+ "Definition|1.5": {
+  "fix": [
+   [
+    "\\le\\lambda f(\\mathbf{x})+(1-\\lambda)\\mathbf{y}$",
+    "\\le\\lambda f(\\mathbf{x})+(1-\\lambda)f(\\mathbf{y})$"
+   ]
+  ],
+  "why": "The right side must be $\\lambda f(\\mathbf{x})+(1-\\lambda)f(\\mathbf{y})$; as printed it adds a vector to a scalar."
+ },
+ "Theorem|4.5.3": {
+  "fix": [
+   [
+    "\\sum_{j=1}^{M}\\mu_i d^i",
+    "\\sum_{j=1}^{M}\\mu_j d^j"
+   ]
+  ],
+  "why": "Summation index mismatch: the sum over $j$ must use $\\mu_j d^j$."
+ },
+ "Definition|4.11": {
+  "fix": [
+   [
+    "$v\\mathbf{d}\\ne\\mathbf{0}$",
+    "$\\mathbf{d}\\ne\\mathbf{0}$"
+   ]
+  ],
+  "why": "The stray $v$ is a typesetting artifact; the condition is $\\mathbf{d}\\ne\\mathbf{0}$."
+ },
+ "Theorem|8.1.2": {
+  "fix": [
+   [
+    "\\pi^T\\ge\\pi^T ge0^T",
+    "\\pi^T\\ge 0^T"
+   ]
+  ],
+  "why": "The dual sign constraint of pair (1) is garbled in print; it is $\\pi^T\\ge 0^T$."
+ },
+ "Theorem|11.2.3": {
+  "fix": [
+   [
+    "$A^T\\boldsymbol{\\pi}+I\\iota",
+    "$(A^G)^T\\boldsymbol{\\pi}+I\\iota"
+   ]
+  ],
+  "why": "The dual system uses the transpose of the incidence matrix $A^G$ named in the theorem."
+ },
+ "Definition|12.2": {
+  "fix": [
+   [
+    "$P([k+1],P[k])\\in E$",
+    "$(P[k+1],P[k])\\in E$"
+   ]
+  ],
+  "why": "Misplaced parenthesis: the reverse arc is $(P[k+1],P[k])$."
+ },
+ "Theorem|13.1.2": {
+  "fix": [
+   [
+    "$S=v\\in V:\\exists s-v AP$",
+    "$S=\\{v\\in V:\\exists\\ s\\text{-}v \\text{ augmenting path}\\}$"
+   ]
+  ],
+  "why": "Set braces missing in print; AP means augmenting path."
+ },
+ "Lemma|13.2.6": {
+  "fix": [
+   [
+    "\\beta_1 \\ldots \\beta^{|E|}",
+    "\\beta_1 \\ldots \\beta_{|E|}"
+   ]
+  ],
+  "why": "Index mixes subscript and superscript; the scalars are $\\beta_1,\\ldots,\\beta_{|E|}$."
+ },
+ "Definition|16.4": {
+  "fix": [
+   [
+    "induced by $P$",
+    "induced by $J$"
+   ]
+  ],
+  "why": "The principal submatrix is induced by the index set $J$."
+ },
+ "Corollary|18.2.3": {
+  "fix": [
+   [
+    "such that $\\boldsymbol{\\pi}\\alpha$ is",
+    "such that $\\boldsymbol{\\pi}(\\alpha)$ is"
+   ],
+   [
+    "and $\\boldsymbol{\\pi}\\alpha$ converges",
+    "and $\\boldsymbol{\\pi}(\\alpha)$ converges"
+   ]
+  ],
+  "why": "$\\boldsymbol{\\pi}\\alpha$ is printed for $\\boldsymbol{\\pi}(\\alpha)$, the multiplier vector depending on $\\alpha$."
+ },
+ "Theorem|18.2.4": {
+  "fix": [
+   [
+    "f_\\alpha(vx)",
+    "f_\\alpha(\\mathbf{x})"
+   ]
+  ],
+  "why": "Typesetting error for $f_\\alpha(\\mathbf{x})$."
+ },
+ "Definition|19.4": {
+  "fix": [
+   [
+    "Equivalently, $f$ maps closed sets to closed sets, i.e., if $S$ is closed, then $f(S)$ is closed.",
+    "Equivalently, preimages of closed sets are closed, i.e., if $S\\subset\\mathscr{V}$ is closed, then $f^{-1}(S)$ is closed."
+   ]
+  ],
+  "why": "MATHEMATICAL ERROR IN THE BOOK: 'maps closed sets to closed sets' describes a closed map, not a continuous one. Continuity is equivalent to preimages of closed sets being closed."
+ },
+ "Definition|4.6": {
+  "fix": [
+   [
+    "\\exists x_{\\bar{I}} \\in \\Re^{\\bar{I}}",
+    "\\exists x_{\\bar{I}} \\in \\Re^{|\\bar{I}|}"
+   ]
+  ],
+  "why": "The exponent should be the size $|\\bar I|$ of the complement."
+ },
+ "Theorem|10.2.6": {
+  "fix": [
+   [
+    "$h=\\boldsymbol{\\pi}\\cdot\\mathbf{x}>\\boldsymbol{\\pi}_0$",
+    "$h=\\{\\mathbf{x}:\\boldsymbol{\\pi}\\cdot\\mathbf{x}>\\pi_0\\}$"
+   ]
+  ],
+  "why": "The halfspace is the set $\\{\\mathbf{x}:\\boldsymbol{\\pi}\\cdot\\mathbf{x}>\\pi_0\\}$ with scalar $\\pi_0$."
+ },
+ "Definition|10.1": {
+  "fix": [
+   [
+    "determine that $Ay\\le\\mathbf{b}$",
+    "determine that $A\\mathbf{y}\\le\\mathbf{b}$"
+   ]
+  ],
+  "why": "$y$ is the vector $\\mathbf{y}$."
+ },
+ "Theorem|15.3.1": {
+  "fix": [
+   [
+    "\\mathscr{Z}",
+    "\\mathbb{Z}"
+   ]
+  ],
+  "why": "The integers $\\mathbb{Z}$ are printed in script font."
+ },
+ "Theorem|12.6.3": {
+  "fix": [
+   [
+    "$\\theta(n)$",
+    "$\\Theta(n)$"
+   ],
+   [
+    "$\\theta(\\log n)$",
+    "$\\Theta(\\log n)$"
+   ]
+  ],
+  "why": "Lowercase $\\theta$ printed for $\\Theta$."
+ }
+}

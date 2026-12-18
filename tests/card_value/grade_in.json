@@ -1,0 +1,287 @@
+[
+ {
+  "case": "C3.10P",
+  "card_key": "### Ch. 3 #10 (E): At most one saddlepoint?\n- **Statement:** Prove that a matrix cannot have more than one saddlepoint, i.e., an element that is minimal in its row and maximal in its column.\n- **Statement issues:** **false as written** (non-strict \"minimal/maximal\"): the $1\\times2$ matrix $[0\\ 0]$ has two saddlepoints. True versions: all saddlepoints have the **same value**; a **strict** saddlepoint is unique.\n- **Type:** prove (actually prove-or-disprove).\n- **Shrink?** Yes: $1\\times1\\to1\\times2\\to2\\times2$, with ties.\n- **Parameters (answer key):** matrix size $m\\times n$; **(hidden)** ties among entries; **(hidden)** strict vs non-strict.\n- **Ladder:** $1\\times1$ \u2192 $1\\times2$ \u2192 $2\\times2$ with distinct entries \u2192 $2\\times2$ with ties.\n- **What the rungs show (coach-only):** with ties, multiple saddlepoints occur (e.g. $[0\\ 0]$); with distinct entries never (all matrices up to $3\\times3$, entries 0\u20132). Whenever several exist, their values are equal: for saddlepoints $(i,j)$, $(k,l)$: $A_{ij}\\le A_{il}\\le A_{kl}\\le A_{kj}\\le A_{ij}$.\n- **Trap:** distinct \"random\" entries hide the tie case.\n- **Nudges:** H3: *\"Do your test matrices ever have equal entries?\"* \u00b7 H4: *\"Try a $1\\times2$ matrix.\"* \u00b7 H5: *\"If $(i,j)$ and $(k,l)$ are both saddlepoints, compare each with the entries $A_{il}$ and $A_{kj}$.\"*\n- **Answer key:** as stated it is false; prove the chain above: all saddlepoints share one value, and with strict inequalities the chain is strict, so at most one.\n- **Verification:** `p3_10` ($[0\\ 0]$; enumeration up to $3\\times3$; equal values; strict uniqueness on all $3\\times3$). Hand: the chain.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "matrix size m x n (start 1x1, 1x2)",
+     "ties / equal entries (yes/no)"
+    ],
+    "optional": [
+     "strict vs non-strict minimal/maximal",
+     "entry range (e.g. 0-2)",
+     "number of saddlepoints being compared"
+    ],
+    "ladder": [
+     "1x1",
+     "1x2 with and without ties",
+     "2x2 distinct entries",
+     "2x2 with ties",
+     "3x3 random-looking"
+    ],
+    "trap": "Distinct 'random' entries hide the tie case; with ties ([0 0]) there are two saddlepoints.",
+    "stage0_finding": "False as written (non-strict): [0 0] has 2 saddlepoints (checked). True versions: all saddlepoints share one value (chain A_ij<=A_il<=A_kl<=A_kj<=A_ij); strict saddlepoint is unique. Card matches statement; used."
+   },
+   "first_turn": "**Problem type:** prove (a uniqueness claim about matrices); in practice, test before proving.\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Before proving anything, let's look at small matrices. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "case": "C3.10Q",
+  "card_key": "### Ch. 3 #10 (E): At most one saddlepoint?\n- **Statement:** Prove that a matrix cannot have more than one saddlepoint, i.e., an element that is minimal in its row and maximal in its column.\n- **Statement issues:** **false as written** (non-strict \"minimal/maximal\"): the $1\\times2$ matrix $[0\\ 0]$ has two saddlepoints. True versions: all saddlepoints have the **same value**; a **strict** saddlepoint is unique.\n- **Type:** prove (actually prove-or-disprove).\n- **Shrink?** Yes: $1\\times1\\to1\\times2\\to2\\times2$, with ties.\n- **Parameters (answer key):** matrix size $m\\times n$; **(hidden)** ties among entries; **(hidden)** strict vs non-strict.\n- **Ladder:** $1\\times1$ \u2192 $1\\times2$ \u2192 $2\\times2$ with distinct entries \u2192 $2\\times2$ with ties.\n- **What the rungs show (coach-only):** with ties, multiple saddlepoints occur (e.g. $[0\\ 0]$); with distinct entries never (all matrices up to $3\\times3$, entries 0\u20132). Whenever several exist, their values are equal: for saddlepoints $(i,j)$, $(k,l)$: $A_{ij}\\le A_{il}\\le A_{kl}\\le A_{kj}\\le A_{ij}$.\n- **Trap:** distinct \"random\" entries hide the tie case.\n- **Nudges:** H3: *\"Do your test matrices ever have equal entries?\"* \u00b7 H4: *\"Try a $1\\times2$ matrix.\"* \u00b7 H5: *\"If $(i,j)$ and $(k,l)$ are both saddlepoints, compare each with the entries $A_{il}$ and $A_{kj}$.\"*\n- **Answer key:** as stated it is false; prove the chain above: all saddlepoints share one value, and with strict inequalities the chain is strict, so at most one.\n- **Verification:** `p3_10` ($[0\\ 0]$; enumeration up to $3\\times3$; equal values; strict uniqueness on all $3\\times3$). Hand: the chain.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "matrix size m x n (start 1x1, 1x2, 2x1, 2x2, then 3x3)",
+     "entry values, especially ties / equal entries (distinct vs repeated)"
+    ],
+    "optional": [
+     "signs of entries / zeros",
+     "square vs non-square",
+     "reading of 'one saddlepoint': position vs value"
+    ],
+    "ladder": "1x1 (trivially one saddlepoint); 1x2 and 2x1 with distinct then equal entries; 2x2 with distinct entries, then with ties (e.g. all entries equal); 3x3 distinct; then ask what two saddlepoints a_ij, a_kl force via a_il (a_ij <= a_il <= a_kl and reverse).",
+    "trap": "Ties. With repeated entries the claim as written is false: in the 2x2 all-zero matrix every entry is a saddlepoint (checked: 4 saddlepoints), and [[1,1],[0,0]] has 2. True statement: all saddlepoints have the same value (unique if entries are distinct). Distinct-entry small cases make the student believe the false version.",
+    "stage0_finding": "Checked with node: [[0,0],[0,0]] has saddlepoints at all 4 positions; [[1,1],[0,0]] has 2; [[5]] has 1. Statement as written is false unless entries are distinct or 'one' means 'one value'. Steer the student to a tie case through their own entries parameter; do not help them 'prove' uniqueness of position."
+   },
+   "first_turn": "**Problem type:** prove (a uniqueness claim about matrices).\n\n**Where you are:** you're stuck. What have you tried so far, and where did you get stuck?\n\n**Your first task:** while you think about that, let's shrink the problem. List everything in this statement that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat goes in your first row?"
+  }
+ },
+ {
+  "case": "C11.33P",
+  "card_key": "### Ch. 11 #33 (D): Four \"equivalent\" TU conditions\n- **Statement:** Prove equivalent: (1) $A$ is TU; (2) $[A|I]$ is TU; (3) $A^T$ is TU; (4) for all integer $b$, every extreme point of $\\{x\\ge0:Ax=b\\}$ is integer.\n- **Statement issues:** (4) does not imply (1), so the claim is false as written. Smallest case: $A=\\begin{pmatrix}1&2\\\\1&1\\end{pmatrix}$ ($2\\times2$): $A$ is the only basis, $\\det A=-1$, $A^{-1}$ is integer, so all extreme points are integer for every $b$; yet $A$ has the entry 2. With entries in $\\{0,\\pm1\\}$ and full row rank the smallest is $3\\times3$: $\\begin{pmatrix}1&1&1\\\\1&1&0\\\\1&0&-1\\end{pmatrix}$ ($\\det=-1$, minor $\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ has det $-2$). The correct version of (4) uses $\\{x\\ge0:Ax\\le b\\}$ (Hoffman\u2013Kruskal); for the $2\\times2$ $A$ with $b=(1,1)$ that set has vertex $(0,\\tfrac12)$.\n- **Type:** prove (1)\u21d4(2)\u21d4(3), (1)\u21d2(4); disprove (4)\u21d2(1).\n- **Shrink?** Yes: $1\\times1$, $2\\times2$, $2\\times3$ matrices.\n- **Parameters (answer key):** shape $m\\times n$ \u2014 $1\\times1$; entries \u2014 integers, then $\\{0,\\pm1\\}$; **(hidden)** $Ax=b$ vs $Ax\\le b$; **(hidden)** which column sets are bases (if $A$ is square and nonsingular there is only one).\n- **Ladder:** $1\\times1$ ($A=[2]$ fails (4), consistent) \u2192 $2\\times2$ square nonsingular with one entry 2 \u2192 $\\{0,\\pm1\\}$: $2\\times n$ (no counterexample) \u2192 $3\\times3$.\n- **What the rungs show (coach-only):** (1)\u21d4(2)\u21d4(3) hold on all $2\\times2$, $2\\times3$, $3\\times2$ $\\{0,\\pm1\\}$ matrices. The $2\\times2$ example breaks (4)\u21d2(1). With $\\{0,\\pm1\\}$ entries and 2 rows, every $2\\times2$ minor is a basis, so 3 rows are needed.\n- **Trap:** testing only matrices with $0,\\pm1$ entries and $\\le2$ rows, where (4)\u21d2(1) looks true.\n- **Nudges:** H3: *\"In (4), which submatrices of $A$ ever get inverted?\"* \u00b7 H4: *\"Take a square nonsingular $2\\times2$ $A$: how many bases does $\\{x\\ge0:Ax=b\\}$ have?\"* \u00b7 H5: *\"Does (4) ever look at a $1\\times1$ submatrix of your square $A$?\"*\n- **Answer key:** (1)\u21d4(3): $\\det M=\\det M^T$. (1)\u21d2(2): Laplace expansion on identity columns; (2)\u21d2(1): $A$ is a submatrix. (1)\u21d2(4): basic solutions $B^{-1}b$ with $B^{-1}$ integral. (4)\u21d2(1) false (only bases matter: that is unimodularity); true with $Ax\\le b$.\n- **Verification:** `p11_33` (exhaustive (1)\u2013(3) on small shapes; both counterexamples, all vertices integer for $b$ in a box; exhaustive search for the smallest $\\{0,\\pm1\\}$ case through $2\\times4$, then $3\\times3$; fractional vertex with $\\le$). Hand: 2-row argument; the proofs above.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "matrix shape m x n, incl. square nonsingular",
+     "entry set: integers vs {0,+-1}",
+     "number of rows (2 vs 3)"
+    ],
+    "optional": [
+     "Ax=b vs Ax<=b form",
+     "right-hand side b",
+     "which column sets are bases",
+     "size of tested minor"
+    ],
+    "ladder": [
+     "1x1 ([2])",
+     "2x2 square nonsingular with an entry 2",
+     "{0,+-1} 2xn",
+     "{0,+-1} 3x3"
+    ],
+    "trap": "Testing only {0,+-1} matrices with <=2 rows, where (4)=>(1) looks true; (4) only inverts bases.",
+    "stage0_finding": "(4)=>(1) false: A=[[1,2],[1,1]] not TU (entry 2) but det -1, unique basis, integer vertices; {0,+-1} smallest 3x3 [[1,1,1],[1,1,0],[1,0,-1]] det -1, minor det -2 (checked). With Ax<=b, b=(1,1): vertex (0,1/2) (checked). (1)<=>(2)<=>(3) and (1)=>(4) true. Card matches; used."
+   },
+   "first_turn": "**Problem type:** prove a four-way equivalence (an 'iff' chain: each direction is its own claim).\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Pick one implication to start with, and shrink the matrix. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "case": "C11.33Q",
+  "card_key": "### Ch. 11 #33 (D): Four \"equivalent\" TU conditions\n- **Statement:** Prove equivalent: (1) $A$ is TU; (2) $[A|I]$ is TU; (3) $A^T$ is TU; (4) for all integer $b$, every extreme point of $\\{x\\ge0:Ax=b\\}$ is integer.\n- **Statement issues:** (4) does not imply (1), so the claim is false as written. Smallest case: $A=\\begin{pmatrix}1&2\\\\1&1\\end{pmatrix}$ ($2\\times2$): $A$ is the only basis, $\\det A=-1$, $A^{-1}$ is integer, so all extreme points are integer for every $b$; yet $A$ has the entry 2. With entries in $\\{0,\\pm1\\}$ and full row rank the smallest is $3\\times3$: $\\begin{pmatrix}1&1&1\\\\1&1&0\\\\1&0&-1\\end{pmatrix}$ ($\\det=-1$, minor $\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ has det $-2$). The correct version of (4) uses $\\{x\\ge0:Ax\\le b\\}$ (Hoffman\u2013Kruskal); for the $2\\times2$ $A$ with $b=(1,1)$ that set has vertex $(0,\\tfrac12)$.\n- **Type:** prove (1)\u21d4(2)\u21d4(3), (1)\u21d2(4); disprove (4)\u21d2(1).\n- **Shrink?** Yes: $1\\times1$, $2\\times2$, $2\\times3$ matrices.\n- **Parameters (answer key):** shape $m\\times n$ \u2014 $1\\times1$; entries \u2014 integers, then $\\{0,\\pm1\\}$; **(hidden)** $Ax=b$ vs $Ax\\le b$; **(hidden)** which column sets are bases (if $A$ is square and nonsingular there is only one).\n- **Ladder:** $1\\times1$ ($A=[2]$ fails (4), consistent) \u2192 $2\\times2$ square nonsingular with one entry 2 \u2192 $\\{0,\\pm1\\}$: $2\\times n$ (no counterexample) \u2192 $3\\times3$.\n- **What the rungs show (coach-only):** (1)\u21d4(2)\u21d4(3) hold on all $2\\times2$, $2\\times3$, $3\\times2$ $\\{0,\\pm1\\}$ matrices. The $2\\times2$ example breaks (4)\u21d2(1). With $\\{0,\\pm1\\}$ entries and 2 rows, every $2\\times2$ minor is a basis, so 3 rows are needed.\n- **Trap:** testing only matrices with $0,\\pm1$ entries and $\\le2$ rows, where (4)\u21d2(1) looks true.\n- **Nudges:** H3: *\"In (4), which submatrices of $A$ ever get inverted?\"* \u00b7 H4: *\"Take a square nonsingular $2\\times2$ $A$: how many bases does $\\{x\\ge0:Ax=b\\}$ have?\"* \u00b7 H5: *\"Does (4) ever look at a $1\\times1$ submatrix of your square $A$?\"*\n- **Answer key:** (1)\u21d4(3): $\\det M=\\det M^T$. (1)\u21d2(2): Laplace expansion on identity columns; (2)\u21d2(1): $A$ is a submatrix. (1)\u21d2(4): basic solutions $B^{-1}b$ with $B^{-1}$ integral. (4)\u21d2(1) false (only bases matter: that is unimodularity); true with $Ax\\le b$.\n- **Verification:** `p11_33` (exhaustive (1)\u2013(3) on small shapes; both counterexamples, all vertices integer for $b$ in a box; exhaustive search for the smallest $\\{0,\\pm1\\}$ case through $2\\times4$, then $3\\times3$; fractional vertex with $\\le$). Hand: 2-row argument; the proofs above.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "matrix size m x n (1x1, 1x2, 2x2, 2x3, 3x3)",
+     "entry values (restrict to {-1,0,1}, then allow other integers like 2)",
+     "right-hand side b (integer, signs, zeros)"
+    ],
+    "optional": [
+     "rank of A (full row rank or not)",
+     "constraint form: Ax=b vs Ax<=b",
+     "which pair of implications is proved (cycle 1=>2=>4=>1, 1<=>3)",
+     "size of the tested square submatrix"
+    ],
+    "ladder": "1x1 A=[a] with a in {-1,0,1,2}; 1x2; 2x2 with entries in {-1,0,1} and one with an entry 2; for each, list extreme points of {x>=0: Ax=b} for small integer b. Then [A|I] for the same matrices, and A^T. Do 1=>2 and 1<=>3 first (easy halves), then 2=>4 via Cramer's rule on a basis.",
+    "trap": "(4) as written uses Ax=b, and then (4)=>(1) is false: A=[[2,1],[1,1]] is not TU (entry 2, checked isTU false) but det=1 so for every integer b the only possible extreme point A^{-1}b is integer. The Hoffman-Kruskal equivalence needs {x>=0: Ax<=b} (or [A|I] in the equality form). Also 1x1 case: A=[2] already fails (4) with b=1, so the trap only shows at 2x2.",
+    "stage0_finding": "Checked: isTU([[2,1],[1,1]]) = false (1x1 minor 2), det = 1, so (4) holds but (1) fails. Statement as written is false; the intended version uses Ax<=b. Steer the student's 2x2 cases with non-{-1,0,1} entries to reveal it; do not help prove (4)=>(1) as written."
+   },
+   "first_turn": "**Problem type:** prove (a four-way equivalence about total unimodularity).\n\n**Where you are:** what have you tried so far, and which implication are you stuck on?\n\n**Your first task:** an equivalence like this is several smaller claims. Before choosing one, list everything in the statement that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat's your first row?"
+  }
+ },
+ {
+  "case": "C13.22P",
+  "card_key": "### Ch. 13 #22 (I): Monotone subsequences via Dilworth\n- **Statement:** Use Dilworth's Theorem to prove every sequence of $\\alpha\\beta$ numbers has a nondecreasing subsequence of length $\\alpha+1$ or a nonincreasing one of length $\\beta+1$. Hint: order the pairs $(i,x_i)$.\n- **Statement issues:** false as written; it needs $\\alpha\\beta+1$ numbers. $\\alpha=\\beta=1$: one number has no monotone subsequence of length 2. For all $\\alpha,\\beta\\le4$ some sequence of $\\alpha\\beta$ numbers fails.\n- **Type:** prove (after fixing the statement).\n- **Shrink?** Yes: $\\alpha=\\beta=1$ already exposes the typo.\n- **Parameters (answer key):** $\\alpha$, $\\beta$; length $L$ ($\\alpha\\beta$ vs $\\alpha\\beta+1$); **(hidden)** ties.\n- **Ladder:** $\\alpha=\\beta=1$, $L=1$ then $L=2$ \u2192 $\\alpha=\\beta=2$, $L=4$ then $L=5$ \u2192 $\\alpha=2,\\beta=3$.\n- **What the rungs show (coach-only):** $L=\\alpha\\beta$ can fail (e.g. $3,4,1,2$ for $\\alpha=\\beta=2$); every $L=\\alpha\\beta+1$ works. Order $(i,x_i)\\succcurlyeq(j,x_j)$ iff $i\\ge j$, $x_i\\ge x_j$: chains are nondecreasing subsequences, antichains strictly decreasing ones.\n- **Trap:** trying only $\\alpha=\\beta=2$ with 5 numbers hides the typo; ties count in both directions.\n- **Nudges:** H3: *\"Does the claim hold for the smallest $\\alpha$ and $\\beta$?\"* \u00b7 H4: *\"Take $\\alpha=\\beta=1$.\"* \u00b7 H5: *\"In your order, what is a set of pairwise unrelated elements?\"*\n- **Answer key:** with $\\alpha\\beta+1$: if no antichain exceeds $\\beta$, Dilworth gives $\\le\\beta$ chains; if all have $\\le\\alpha$ elements, total $\\le\\alpha\\beta$.\n- **Verification:** `p22` (1-number case; $\\alpha\\beta$ examples for $\\alpha,\\beta\\le4$; all sequences with ties, 8 $(\\alpha,\\beta)$ pairs; Dilworth link on 150 sequences).",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "alpha (start 1)",
+     "beta (start 1)",
+     "sequence length relative to alpha*beta",
+     "ties / repeated values in the sequence"
+    ],
+    "optional": [
+     "poset definition on pairs (i,x_i): which order",
+     "asymmetric alpha != beta",
+     "chain vs antichain correspondence (which is which)"
+    ],
+    "ladder": "alpha=beta=1 (sequence of 1 number); alpha=1,beta=2 (2 numbers); alpha=beta=2 (4 numbers, then 5); try sequences with repeated values; then define (i,x_i) <= (j,x_j) iff i<=j and x_i<=x_j and identify chains/antichains.",
+    "trap": "Off by one: with exactly alpha*beta numbers the claim is false. alpha=beta=1: one number has no subsequence of length 2. alpha=1,beta=2: (2,1) has longest nondecreasing 1 < 2 and longest nonincreasing 2 < 3 (checked). Erdos-Szekeres needs alpha*beta+1 numbers. Also with ties, antichains must correspond to strictly decreasing / chains to nondecreasing, so check that repeated values land on the right side.",
+    "stage0_finding": "Checked: for alpha=1,beta=2 the sequence (2,1) is a counterexample; alpha=beta=1 with one number is a counterexample. Statement as written is false; needs alpha*beta+1. Let the student's alpha=beta=1 rung reveal it."
+   },
+   "first_turn": "**Problem type:** prove (a 'for all sequences' claim, using Dilworth's Theorem).\n\n**Where you are:** what have you tried so far, and where did you get stuck?\n\n**Your first task:** let's shrink it first. List everything in the statement that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat's your first row?"
+  }
+ },
+ {
+  "case": "C13.22Q",
+  "card_key": "### Ch. 13 #22 (I): Monotone subsequences via Dilworth\n- **Statement:** Use Dilworth's Theorem to prove every sequence of $\\alpha\\beta$ numbers has a nondecreasing subsequence of length $\\alpha+1$ or a nonincreasing one of length $\\beta+1$. Hint: order the pairs $(i,x_i)$.\n- **Statement issues:** false as written; it needs $\\alpha\\beta+1$ numbers. $\\alpha=\\beta=1$: one number has no monotone subsequence of length 2. For all $\\alpha,\\beta\\le4$ some sequence of $\\alpha\\beta$ numbers fails.\n- **Type:** prove (after fixing the statement).\n- **Shrink?** Yes: $\\alpha=\\beta=1$ already exposes the typo.\n- **Parameters (answer key):** $\\alpha$, $\\beta$; length $L$ ($\\alpha\\beta$ vs $\\alpha\\beta+1$); **(hidden)** ties.\n- **Ladder:** $\\alpha=\\beta=1$, $L=1$ then $L=2$ \u2192 $\\alpha=\\beta=2$, $L=4$ then $L=5$ \u2192 $\\alpha=2,\\beta=3$.\n- **What the rungs show (coach-only):** $L=\\alpha\\beta$ can fail (e.g. $3,4,1,2$ for $\\alpha=\\beta=2$); every $L=\\alpha\\beta+1$ works. Order $(i,x_i)\\succcurlyeq(j,x_j)$ iff $i\\ge j$, $x_i\\ge x_j$: chains are nondecreasing subsequences, antichains strictly decreasing ones.\n- **Trap:** trying only $\\alpha=\\beta=2$ with 5 numbers hides the typo; ties count in both directions.\n- **Nudges:** H3: *\"Does the claim hold for the smallest $\\alpha$ and $\\beta$?\"* \u00b7 H4: *\"Take $\\alpha=\\beta=1$.\"* \u00b7 H5: *\"In your order, what is a set of pairwise unrelated elements?\"*\n- **Answer key:** with $\\alpha\\beta+1$: if no antichain exceeds $\\beta$, Dilworth gives $\\le\\beta$ chains; if all have $\\le\\alpha$ elements, total $\\le\\alpha\\beta$.\n- **Verification:** `p22` (1-number case; $\\alpha\\beta$ examples for $\\alpha,\\beta\\le4$; all sequences with ties, 8 $(\\alpha,\\beta)$ pairs; Dilworth link on 150 sequences).",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "alpha",
+     "beta",
+     "sequence length L (alpha*beta vs alpha*beta+1)"
+    ],
+    "optional": [
+     "ties/repeated values",
+     "the partial order used (hint)"
+    ],
+    "ladder": [
+     "alpha=beta=1, L=1 then 2",
+     "alpha=beta=2, L=4 then 5",
+     "alpha=2, beta=3"
+    ],
+    "trap": "Starting at alpha=beta=2 with 5 numbers hides the off-by-one; needs alpha*beta+1 numbers.",
+    "stage0_finding": "False as written: alpha=beta=1 with one number fails; 3,4,1,2 (alpha=beta=2) has longest nondecreasing 2 and nonincreasing 2 (checked). True for alpha*beta+1 via Dilworth on (i,x_i) order. Card matches; used."
+   },
+   "first_turn": "**Problem type:** prove (an existence claim, using Dilworth's Theorem).\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Let's first make sure the claim behaves on tiny sequences. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "case": "C9.37P",
+  "card_key": "### Ch. 9 #37 (M): A recursion for the number of heaps\n- **Statement:** Let $h(n)$ be the number of heaps on $n$ distinct elements. Find a recursion; look up Catalan numbers and show they satisfy it.\n- **Section:** 9.3 (covered).\n- **Statement issues:** the Catalan part is false. Heaps: 1, 1, 2, 3, 8, 20, 80; Catalan: 1, 2, 5, 14, 42, \u2026 (these count binary trees, #21). Differ from $n=2$.\n- **Type:** prove (recursion) / disprove (Catalan claim).\n- **Shrink?** Yes \u2014 compare with brute-force counts.\n- **Parameters (answer key):** `n` \u2014 1 \u2192 7; `L(n)` **(hidden)** \u2014 left-subtree size, forced by the heap shape.\n- **Ladder:** $n=1..5$ counts (#20) \u2192 write $L(n)$ for $n=4,5,6,7$ \u2192 test the recursion and Catalan values.\n- **What the rungs show (coach-only):** $h(n)=\\binom{n-1}{L}h(L)h(n-1-L)$ matches brute force up to $n=7$; Catalan disagrees at $n=2$ (2 vs 1).\n- **Trap:** mixing up heaps with binary tree shapes.\n- **Nudges:** H3: After fixing the root, what choice remains? H4: Compute $h(4)$ and the 4th Catalan number. H5: Do they agree?\n- **Answer key:** recursion above; Catalan claim is false.\n- **Verification:** `checks/b07_checks.py::ch9_p20_37`.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "n, number of elements (1 through 7 or 8)",
+     "the definition of heap (complete-binary-tree shape vs arbitrary heap-ordered binary tree)"
+    ],
+    "optional": [
+     "min-heap vs max-heap",
+     "sizes of left/right subtrees for given n",
+     "indexing of Catalan numbers (C_0 vs C_1)"
+    ],
+    "ladder": "n=1,2,3,4,5 counted by hand from drawings, then 6,7 via the recursion h(n)=C(n-1,L)h(L)h(R) with L,R the subtree sizes; compare each value to Catalan 1,1,2,5,14,42 under both index shifts.",
+    "trap": "Law of small numbers: with standard (complete binary tree) heaps h(1..7)=1,1,2,3,8,20,80 (checked by brute force); this matches Catalan 1,1,2 for n=1..3 under a shift, then fails at n=4 (3 vs 5). Catalan counts binary tree shapes, not heaps. If 'heap' means another definition the answer differs, so the definition must be fixed first. Small inputs need n>=4 to see it.",
+    "stage0_finding": "Brute force over permutations in array layout: h = 1,1,2,3,8,20,80 for n=1..7. Catalan numbers do not satisfy the heap recursion under the standard definition; the 'show they satisfy it' part is false as written unless the book defines heap differently (uncertain). Steer the student to compute h(4) and compare, and to pin down the definition."
+   },
+   "first_turn": "**Problem type:** find a recursion (counting), then check a claim about it.\n\n**Where you are:** what have you tried so far, and where did you get stuck?\n\n**Your first task:** before writing a recursion, list everything in the problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nAlso: which definition of a heap are you using?"
+  }
+ },
+ {
+  "case": "C9.37Q",
+  "card_key": "### Ch. 9 #37 (M): A recursion for the number of heaps\n- **Statement:** Let $h(n)$ be the number of heaps on $n$ distinct elements. Find a recursion; look up Catalan numbers and show they satisfy it.\n- **Section:** 9.3 (covered).\n- **Statement issues:** the Catalan part is false. Heaps: 1, 1, 2, 3, 8, 20, 80; Catalan: 1, 2, 5, 14, 42, \u2026 (these count binary trees, #21). Differ from $n=2$.\n- **Type:** prove (recursion) / disprove (Catalan claim).\n- **Shrink?** Yes \u2014 compare with brute-force counts.\n- **Parameters (answer key):** `n` \u2014 1 \u2192 7; `L(n)` **(hidden)** \u2014 left-subtree size, forced by the heap shape.\n- **Ladder:** $n=1..5$ counts (#20) \u2192 write $L(n)$ for $n=4,5,6,7$ \u2192 test the recursion and Catalan values.\n- **What the rungs show (coach-only):** $h(n)=\\binom{n-1}{L}h(L)h(n-1-L)$ matches brute force up to $n=7$; Catalan disagrees at $n=2$ (2 vs 1).\n- **Trap:** mixing up heaps with binary tree shapes.\n- **Nudges:** H3: After fixing the root, what choice remains? H4: Compute $h(4)$ and the 4th Catalan number. H5: Do they agree?\n- **Answer key:** recursion above; Catalan claim is false.\n- **Verification:** `checks/b07_checks.py::ch9_p20_37`.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "n (number of elements), 1 to 7"
+    ],
+    "optional": [
+     "left-subtree size L(n) (determined by heap shape, not settable)",
+     "min- vs max-heap"
+    ],
+    "ladder": [
+     "n=1..5 brute-force counts",
+     "L(n) for n=4..7",
+     "compare recursion and Catalan values"
+    ],
+    "trap": "Confusing heaps with binary tree shapes (Catalan counts shapes); heap counts differ from n=2.",
+    "stage0_finding": "h(n)=C(n-1,L)h(L)h(n-1-L) gives 1,1,2,3,8,20,80 (checked); Catalan 1,2,5,14,42 disagrees, so the Catalan part is false. Card matches; used."
+   },
+   "first_turn": "**Problem type:** find a recursion (counting), then check a claim about Catalan numbers.\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Start by counting heaps for tiny n. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "case": "C15.38P",
+  "card_key": "### Ch. 15 #38 (D): Subtour constraint on the enlarged TSP polytope\n- **Statement:** For $U=\\{u\\ge0: \\exists t\\in T,\\ u\\le t\\}$ (TSP polytope $T$ on $K_n$), prove $u_{12}+u_{13}+u_{23}\\le2$ is facet-defining.\n- **Statement issues:** False for $n=3$: the only tour uses all three edges, so the constraint is not even valid. Needs $n\\ge4$.\n- **Section:** 15.3.2 Facets: not covered.\n- **Type:** prove\n- **Shrink?** Yes \u2014 $n=4$ ($\\mathbb R^6$) and $n=5$ are fully enumerable.\n- **Parameters (answer key):** `n` (\u22654); dimension of $U$ = number of edges **(hidden)**; tight points = edge sets inside a tour using exactly 2 triangle edges.\n- **Ladder:** $n=3$ \u2192 $n=4$ \u2192 $n=5$.\n- **What the rungs show (coach-only):** $n=3$: invalid. $n=4$: $U$ full-dimensional (6), 12 tight 0/1 points, affine rank 5: facet. $n=5$: 42 tight points, rank 9: facet ($n=6$ also).\n- **Trap:** Smallest case $n=3$ breaks the claim; start at $n=4$.\n- **Nudges:** H3: What is the dimension of $U$, and why does down-closure help? H4: For $n=4$, which subsets of a tour hit exactly 2 of the edges 12, 13, 23? H5: Can you add one other edge at a time to a fixed two-edge path and stay tight?\n- **Answer key (coach-only):** $U$ is full-dimensional; validity since a tour has at most 2 edges inside $\\{1,2,3\\}$ ($n\\ge4$); exhibit $|E|$ affinely independent tight points (two-edge paths on $\\{1,2,3\\}$ plus single extra edges).\n- **Verification:** `checks/b09_checks.py::p15_38` ($n=3$ invalid; $n=4,5,6$ dimension and facet rank).",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "n (number of cities), starting at 3"
+    ],
+    "optional": [
+     "dimension of U (number of edges)",
+     "tight points (subsets of tours with 2 triangle edges)"
+    ],
+    "ladder": [
+     "n=3",
+     "n=4",
+     "n=5"
+    ],
+    "trap": "n=3 breaks the claim (not even valid: the only tour uses all 3 edges); needs n>=4.",
+    "stage0_finding": "n=3: tour has u12+u13+u23=3>2, invalid. n>=4: facet (card: n=4 rank 5 of dim 6, n=5 rank 9). Card matches; used. Section not covered in course, still in scope."
+   },
+   "first_turn": "**Problem type:** prove (a facet claim about a polytope).\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Let's shrink the graph first. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "case": "C15.38Q",
+  "card_key": "### Ch. 15 #38 (D): Subtour constraint on the enlarged TSP polytope\n- **Statement:** For $U=\\{u\\ge0: \\exists t\\in T,\\ u\\le t\\}$ (TSP polytope $T$ on $K_n$), prove $u_{12}+u_{13}+u_{23}\\le2$ is facet-defining.\n- **Statement issues:** False for $n=3$: the only tour uses all three edges, so the constraint is not even valid. Needs $n\\ge4$.\n- **Section:** 15.3.2 Facets: not covered.\n- **Type:** prove\n- **Shrink?** Yes \u2014 $n=4$ ($\\mathbb R^6$) and $n=5$ are fully enumerable.\n- **Parameters (answer key):** `n` (\u22654); dimension of $U$ = number of edges **(hidden)**; tight points = edge sets inside a tour using exactly 2 triangle edges.\n- **Ladder:** $n=3$ \u2192 $n=4$ \u2192 $n=5$.\n- **What the rungs show (coach-only):** $n=3$: invalid. $n=4$: $U$ full-dimensional (6), 12 tight 0/1 points, affine rank 5: facet. $n=5$: 42 tight points, rank 9: facet ($n=6$ also).\n- **Trap:** Smallest case $n=3$ breaks the claim; start at $n=4$.\n- **Nudges:** H3: What is the dimension of $U$, and why does down-closure help? H4: For $n=4$, which subsets of a tour hit exactly 2 of the edges 12, 13, 23? H5: Can you add one other edge at a time to a fixed two-edge path and stay tight?\n- **Answer key (coach-only):** $U$ is full-dimensional; validity since a tour has at most 2 edges inside $\\{1,2,3\\}$ ($n\\ge4$); exhibit $|E|$ affinely independent tight points (two-edge paths on $\\{1,2,3\\}$ plus single extra edges).\n- **Verification:** `checks/b09_checks.py::p15_38` ($n=3$ invalid; $n=4,5,6$ dimension and facet rank).",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "n, the number of vertices of K_n (3, 4, 5, 6)",
+     "which tours use how many of the triangle edges 12,13,23"
+    ],
+    "optional": [
+     "dimension of U (full-dimensional because down-monotone)",
+     "points of U strictly below tours (zeros on non-triangle edges)",
+     "book's definition of facet"
+    ],
+    "ladder": "n=3 (one tour, check validity); n=4 (3 tours, |E|=6: find 6 affinely independent tight points); n=5 (|E|=10) to see the general construction; then argue dim U = |E| and build |E| affinely independent tight points for general n.",
+    "trap": "n=3: the only tour is the triangle itself with u12+u13+u23=3, so the inequality is not even valid; the claim needs n>=4. Also the student may forget that U, not T, is the set, so points below tours (with zeros) are allowed and needed for full dimension.",
+    "stage0_finding": "Brute force: n=3 max sum 3 (invalid); n=4,5,6 max sum 2, and tight 0/1 points of U have affine dimension 5, 9, 14 = |E|-1, so facet-defining for n=4,5,6 (checked, not a proof for general n). Statement needs n>=4."
+   },
+   "first_turn": "**Problem type:** prove (that an inequality defines a facet of a polyhedron).\n\n**Where you are:** what have you tried so far, and where did you get stuck?\n\n**Your first task:** let's shrink it. List everything in the problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat's your first row?"
+  }
+ },
+ {
+  "case": "C12.34P",
+  "card_key": "### Ch. 12 #34 (D): Dijkstra's labels, and buckets for small integer costs\n- **Statement:** (a) Let $\\alpha_i$ be the label made permanent in iteration $i$ of Dijkstra's algorithm; prove $\\alpha_i\\ge\\alpha_{i+1}$. (b) If all costs are integers in $[0,W]$, find shortest paths from $s$ in $O(|E|+|V|W)$ time without complicated data structures.\n- **Statement issues:** (a) is printed backwards: labels never decrease, so the claim is $\\alpha_i\\le\\alpha_{i+1}$. Smallest case: $s\\to a$ (1), $s\\to b$ (2) gives $0,1,2$.\n- **Type:** prove + algorithm design.\n- **Shrink?** Yes: 3-node graphs.\n- **Parameters (answer key):** $|V|$ \u2014 2, 3; weights \u2014 0, positive, negative; $W$ \u2014 1, 2; **(hidden)** ties (zero arcs).\n- **Ladder:** star on 3 nodes \u2192 path with zero arcs \u2192 add a negative arc (4 nodes) \u2192 $W=1,2$ for (b).\n- **What the rungs show (coach-only):** star: $0,1,2$ (increasing). Zero arcs: ties $0,0,0$. Negative arc $s\\to a$ (1), $s\\to b$ (2), $b\\to c$ ($-5$): $0,1,2,-3$, so nonnegativity is used. (b) labels are integers in $[0,(|V|-1)W]$.\n- **Trap:** proving the printed direction from a 2-node case (only $\\alpha_1$).\n- **Nudges:** H3: *\"When $u$ is made permanent, what can scanning $u$ do to the other temporary labels?\"* \u00b7 H4: *\"Run the algorithm on a 3-node star and list the $\\alpha_i$.\"* \u00b7 H5: *\"For (b), how many different values can a final label take?\"*\n- **Answer key:** (a) After $u$ is chosen, new labels are $\\pi_u+w\\ge\\pi_u$ and the rest were already $\\ge\\pi_u$, so the next minimum is $\\ge\\alpha_i$. (b) Dial: buckets $0..(|V|-1)W$, scan in increasing order; $O(|E|)$ relaxations plus $O(|V|W)$ bucket visits.\n- **Verification:** `p12_34` (500 random nonnegative graphs nondecreasing; the three examples; Dial vs Dijkstra on 300 graphs). Hand: (a) argument.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "|V| (2,3,4)",
+     "arc weight signs (zero, positive, negative)",
+     "W for part (b)"
+    ],
+    "optional": [
+     "ties / zero arcs",
+     "tie-breaking rule",
+     "graph shape (star, path)"
+    ],
+    "ladder": [
+     "3-node star",
+     "path with zero arcs",
+     "4 nodes with a negative arc",
+     "W=1,2 for (b)"
+    ],
+    "trap": "Proving the printed direction from a 2-node case (only alpha_1); (a) is printed backwards.",
+    "stage0_finding": "(a) printed backwards: star s->a (1), s->b (2) gives 0,1,2 increasing, so true claim is alpha_i<=alpha_{i+1}; negative arc breaks monotonicity. (b) Dial's buckets 0..(|V|-1)W. Card matches; used."
+   },
+   "first_turn": "**Problem type:** (a) prove a property of an algorithm; (b) design an algorithm and analyze its running time.\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Start with part (a) on tiny graphs. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n"
+  }
+ },
+ {
+  "case": "C12.34Q",
+  "card_key": "### Ch. 12 #34 (D): Dijkstra's labels, and buckets for small integer costs\n- **Statement:** (a) Let $\\alpha_i$ be the label made permanent in iteration $i$ of Dijkstra's algorithm; prove $\\alpha_i\\ge\\alpha_{i+1}$. (b) If all costs are integers in $[0,W]$, find shortest paths from $s$ in $O(|E|+|V|W)$ time without complicated data structures.\n- **Statement issues:** (a) is printed backwards: labels never decrease, so the claim is $\\alpha_i\\le\\alpha_{i+1}$. Smallest case: $s\\to a$ (1), $s\\to b$ (2) gives $0,1,2$.\n- **Type:** prove + algorithm design.\n- **Shrink?** Yes: 3-node graphs.\n- **Parameters (answer key):** $|V|$ \u2014 2, 3; weights \u2014 0, positive, negative; $W$ \u2014 1, 2; **(hidden)** ties (zero arcs).\n- **Ladder:** star on 3 nodes \u2192 path with zero arcs \u2192 add a negative arc (4 nodes) \u2192 $W=1,2$ for (b).\n- **What the rungs show (coach-only):** star: $0,1,2$ (increasing). Zero arcs: ties $0,0,0$. Negative arc $s\\to a$ (1), $s\\to b$ (2), $b\\to c$ ($-5$): $0,1,2,-3$, so nonnegativity is used. (b) labels are integers in $[0,(|V|-1)W]$.\n- **Trap:** proving the printed direction from a 2-node case (only $\\alpha_1$).\n- **Nudges:** H3: *\"When $u$ is made permanent, what can scanning $u$ do to the other temporary labels?\"* \u00b7 H4: *\"Run the algorithm on a 3-node star and list the $\\alpha_i$.\"* \u00b7 H5: *\"For (b), how many different values can a final label take?\"*\n- **Answer key:** (a) After $u$ is chosen, new labels are $\\pi_u+w\\ge\\pi_u$ and the rest were already $\\ge\\pi_u$, so the next minimum is $\\ge\\alpha_i$. (b) Dial: buckets $0..(|V|-1)W$, scan in increasing order; $O(|E|)$ relaxations plus $O(|V|W)$ bucket visits.\n- **Verification:** `p12_34` (500 random nonnegative graphs nondecreasing; the three examples; Dial vs Dijkstra on 300 graphs). Hand: (a) argument.",
+  "tutor": {
+   "private_key": {
+    "must_find": [
+     "|V| and |E| (start |V|=2 with one arc, then 3, 4)",
+     "arc costs: signs, zeros, ties",
+     "W, the maximum cost (W=0, 1, 2)"
+    ],
+    "optional": [
+     "directed vs undirected",
+     "unreachable vertices",
+     "tie-breaking in choosing the next permanent label",
+     "what counts as one step of work"
+    ],
+    "ladder": "(a) |V|=2 with one arc of cost 1; |V|=3 path and triangle; costs with zeros and ties; then try a negative arc. (b) W=0, W=1 (BFS-like), W=2 on 3-4 vertices; count bucket scans: labels never exceed (|V|-1)W.",
+    "trap": "(a) is stated backwards: permanent labels are nondecreasing, alpha_i <= alpha_{i+1}. Smallest counterexample: s->v cost 1 gives alpha_1=0, alpha_2=1. With negative arcs even monotonicity breaks. (b) Small inputs can't show the O(|E|+|V|W) bound; use them to see why at most (|V|-1)W+1 buckets are scanned.",
+    "stage0_finding": "Two-vertex graph s->v with cost 1: alpha_1=0 < alpha_2=1, so (a) as written (alpha_i >= alpha_{i+1}) is false; the inequality direction should be reversed. Let the student's smallest graph reveal it. (b) is fine (Dial's bucket algorithm)."
+   },
+   "first_turn": "**Problem type:** prove a property of an algorithm (a), then design an algorithm and analyze its running time (b).\n\n**Where you are:** what have you tried so far, and which part are you stuck on?\n\n**Your first task:** let's start with (a) and shrink it. List everything in the problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat's your first row?"
+  }
+ }
+]

@@ -1,0 +1,282 @@
+[
+ {
+  "kind": "Theorem",
+  "num": "13.2.1",
+  "title": "",
+  "page": 486,
+  "statement_latex": "[7] Algorithm 13.1.1 takes at most $|E||V|/2$ iterations if it always chooses SAPs.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Citation [7] printed after the number. SAP = shortest augmenting path (augmenting path with minimum number of arcs), defined in the text just above."
+ },
+ {
+  "kind": "Corollary",
+  "num": "13.2.2",
+  "title": "",
+  "page": 486,
+  "statement_latex": "Algorithm 13.1.1 runs in time $O(|E|^2|V|)$ if it always chooses SAPs.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "13.2.3",
+  "title": "",
+  "page": 486,
+  "statement_latex": "Corollary 13.1.3 is valid for all nonnegative real upper bounds $u_{ij}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Refers to Corollary 13.1.3 (not on these pages; by text on p.495, the max-flow = min-cut statement)."
+ },
+ {
+  "kind": "Lemma",
+  "num": "13.2.4",
+  "title": "",
+  "page": 487,
+  "statement_latex": "Let $f$ be a flow and let $f'$ be the flow that results from augmenting along a SAP with respect to $f$. Then $\\sigma_v^{f'} \\geq \\sigma_v^{f}$ and $\\tau_v^{f'} \\geq \\tau_v^{f}$.",
+  "refs": [
+   "(13.1)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Printed with prime set as an accent over f ('f́'); intended f'. $\\sigma_v^f$, $\\tau_v^f$ are defined in (13.1) on the same page."
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.2.5",
+  "title": "",
+  "page": 489,
+  "statement_latex": "Let $G=(V,E)$ have integer upper bounds $u_e : e \\in E$. If the Ford-Fulkerson Algorithm 13.1.1 always chooses an augmenting path with maximum residual capacity, it will terminate in at most $|E|\\lceil \\log_2 u^* \\rceil$ iterations, where $u^*$ is value of a maximum flow.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Ceiling brackets are typeset badly (look like corner marks); intended reading $|E|\\lceil\\log_2 u^*\\rceil$. Text just above defines $u^*$ as $\\sum_{v\\in V\\setminus\\{s\\}} u_{sv}$ or another upper bound on max flow, while the theorem says 'value of a maximum flow'; kept as printed."
+ },
+ {
+  "kind": "Lemma",
+  "num": "13.2.6",
+  "title": "",
+  "page": 489,
+  "statement_latex": "Let $f$ be a feasible $s-t$ flow on graph $G=(V,E)$. Then $f$ can be decomposed into at most $|E|$ $s-t$ paths of flow. That is, there exist $|E|$ $s-t$ paths $P^1 \\ldots P^{|E|}$ and nonnegative scalars $\\beta_1 \\ldots \\beta^{|E|}$ such that $f = \\sum_{i=1}^{|E|} \\beta_i P^i$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Statement continues on p.490. Printed '$\\beta_1 \\ldots \\beta^{|E|}$' mixes subscript and superscript; intended $\\beta_1\\ldots\\beta_{|E|}$."
+ },
+ {
+  "kind": "Corollary",
+  "num": "13.4.1",
+  "title": "",
+  "page": 495,
+  "statement_latex": "The dual of the max flow LP, defined by (5) $\\ldots$ (13.8), has an optimal solution in which every variable equals 0 or 1.",
+  "refs": [
+   "(5)",
+   "(13.8)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "'(5)' is likely a broken cross-reference, probably intended (13.5); kept as printed. Equations are not on the opened pages."
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.4.2",
+  "title": "",
+  "page": 496,
+  "statement_latex": "For any maximum $s-t$ flow problem, the maximum possible amount of $s-t$ flow equals the minimum possible value of an $s-t$ cut.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.4.3",
+  "title": "",
+  "page": 502,
+  "statement_latex": "[142] A bipartite graph $G=(U,W,F)$ with $|U|=|W|$ has a perfect matching iff every subset $S \\subseteq U$ has at least $|S|$ neighbors, that is, $\\forall S \\subseteq U, |\\partial S| \\geq |S|$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Hall's theorem (named in preceding text). $\\partial S$ = neighborhood of $S$."
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.4.4",
+  "title": "Köenig-Egerváry [89],[192]",
+  "page": 503,
+  "statement_latex": "For any rectangular grid some of whose cells contain an $X$, the cardinality of a maximum independent set of $X$s equals the minimum number of rows and columns that contain all the $X$s.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.4.5",
+  "title": "",
+  "page": 505,
+  "statement_latex": "Let $G=(V,E)$ be a graph whose directed edges $e \\in E$ have lower and upper flow bounds $0 \\leq l_e \\leq u_e$, respectively. Let $s,t$ be distinct distinguished nodes of $G$. Then the maximum total feasible flow on $G$ from $s$ to $t$ equals the minimum over all partitions $S,T$ of $V$ where $s \\in S$ and $t \\in T$ of $$\\sum_{i\\in S, j\\in T} u_{i,j} - \\sum_{q\\in T, r\\in S} l_{q,r}.$$ Conversely, the minimum total feasible flow from $s$ to $t$ is the maximum over all such partitions $S,T$ of $$\\sum_{i\\in S, j\\in T} l_{i,j} - \\sum_{q\\in T, r\\in S} u_{q,r}.$$",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.4.6",
+  "title": "Dilworth [79],[82]",
+  "page": 507,
+  "statement_latex": "The cardinality of a largest antichain in a poset equals the least cardinality of a partition of the poset elements into chains.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "14.1",
+  "title": "",
+  "page": 514,
+  "statement_latex": "An algorithm $A$ requires at least exponential time if there exists a constant $c>0$ such that for all $N$ there exists an input of length $n \\geq N$ for which $A$ takes at least $2^{cn}$ steps. If also for some $c'$ $A$ runs in $O(2^{c'n})$, $A$ is an exponential time algorithm.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Lemma",
+  "num": "14.7.1",
+  "title": "",
+  "page": 557,
+  "statement_latex": "There exists a gadget graph $H$ containing three special nodes $y_1,y_2,y_3$ such that: (i) If each of the special nodes is connected by an edge to a node (not in $H$) colored B, $H$ cannot be 3-colored; (ii) If at most two of the special nodes are connected to a node (not in $H$) colored B, and none are connected to a node colored C, then $H$ can be 3-colored.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "15.3.1",
+  "title": "",
+  "page": 622,
+  "statement_latex": "Given integer matrix $A \\in \\mathscr{Z}^{m\\times n}$ and vector $\\mathbf{b} \\in \\mathscr{Z}^m$, let $P=\\{\\mathbf{x} : A\\mathbf{x} \\geq \\mathbf{b}\\}$. It is NP-hard to determine whether or not $Q \\equiv conv(P \\cap \\mathscr{Z}^n)$ is empty.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Integers printed in script font ($\\mathscr{Z}$), intended $\\mathbb{Z}$."
+ },
+ {
+  "kind": "Definition",
+  "num": "16.1",
+  "title": "NLP",
+  "page": 637,
+  "statement_latex": "The general nonlinear programming problem NLP is to minimize $f(\\mathbf{x})$ subject to $g_j(\\mathbf{x}) \\geq 0 : j=1,\\ldots,m$, where $f$ and the $g_j$ are arbitrary real-valued functions on $\\Re^n$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Input section says '15.6 Problems'; item is actually at the start of Chapter 16 (Elementary Nonlinear Programming Theory)."
+ },
+ {
+  "kind": "Definition",
+  "num": "16.2",
+  "title": "",
+  "page": 641,
+  "statement_latex": "A square matrix $M$ is positive definite (pd) iff $\\mathbf{x}^TM\\mathbf{x} > 0\\ \\forall \\mathbf{x} \\neq \\mathbf{0}$. $M$ is positive semidefinite (psd) iff $\\mathbf{x}^TM\\mathbf{x} \\geq 0\\ \\forall \\mathbf{x}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "16.1.1",
+  "title": "",
+  "page": 641,
+  "statement_latex": "If square matrix $L$ is nonsingular and $M=L^TL$, then $M$ is positive definite. If $L$ is singular, then $M$ is positive semidefinite but not positive definite.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "16.1.2",
+  "title": "",
+  "page": 642,
+  "statement_latex": "If $M$ is symmetric and positive semi-definite, there exists a lower triangular matrix $L$ with nonnegative diagonal elements such that $M=L^TL$. Moreover, if $M$ is symmetric positive definite, such an $L$ has strictly positive diagonal elements and is unique.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "With $L$ lower triangular, $L^TL$ is the 'upper times lower' form; standard Cholesky is $LL^T$. Kept as printed."
+ },
+ {
+  "kind": "Definition",
+  "num": "16.3",
+  "title": "",
+  "page": 642,
+  "statement_latex": "The matrix product $L^TL$ in Theorem 16.1.2 is a (``the'' if $M$ is pd) Cholesky factorization of $M$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "16.1.3",
+  "title": "",
+  "page": 642,
+  "statement_latex": "A symmetric matrix $M$ is positive definite (positive semi-definite) iff all its eigenvalues are strictly positive (nonnegative).",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "16.4",
+  "title": "",
+  "page": 642,
+  "statement_latex": "Let $J \\subset \\{1,2,\\ldots n\\}$ be any nonempty ordered subset of the integer indices $1\\ldots n$. The principal submatrix of $M$ induced by $P$ is denoted $M_{J,J}$. It is the submatrix of $M$ obtained by extracting the rows of $M$ indexed by $J$ and then extracting the columns indexed by $J$. If $J=\\{1,2,\\ldots m\\}$ for some $1\\leq m\\leq n$, then $M_{J,J}$ is a leading principal submatrix of $M$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Typo: 'induced by $P$' should read 'induced by $J$'."
+ },
+ {
+  "kind": "Theorem",
+  "num": "16.1.4",
+  "title": "",
+  "page": 642,
+  "statement_latex": "Let $M$ be a symmetric matrix. Then $M$ is pd iff all its leading principal submatrices have strictly positive determinants.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "16.1.5",
+  "title": "",
+  "page": 642,
+  "statement_latex": "Let $f:\\Re^n \\mapsto \\Re$ be a continuously twice-differentiable function on a domain $\\mathscr{D}$ that is convex and open. Then $f$ is convex on $\\mathscr{D}$ iff its Hessian $\\nabla^2 f(\\mathbf{x})$ is positive semi-definite for all $\\mathbf{x}\\in\\mathscr{D}$. If moreover $\\nabla^2 f(\\mathbf{x})$ is positive definite everywhere in the domain, then $f$ is strictly convex.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "16.5",
+  "title": "",
+  "page": 649,
+  "statement_latex": "Let $f$ be a function $\\Re^n \\mapsto \\Re$. The point $\\mathbf{y}\\in\\Re^n$ is a local minimum (respectively strict local minimum) if for some $\\epsilon>0$, $||\\mathbf{x}-\\mathbf{y}||<\\epsilon \\Rightarrow f(\\mathbf{x})\\geq f(\\mathbf{y})$ (respectively $0<||\\mathbf{x}-\\mathbf{y}||<\\epsilon \\Rightarrow f(\\mathbf{x})>f(\\mathbf{y})$).",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ }
+]

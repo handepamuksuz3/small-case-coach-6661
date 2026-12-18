@@ -1,0 +1,206 @@
+[
+ {
+  "kind": "Definition",
+  "num": "4.10",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.4.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.4.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.5.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.5.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "4.5.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.11",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "4.5.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "4.12",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.1.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.1.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.2.1",
+  "match": true,
+  "issues": [
+   "Statement matches p.55 exactly; note number/link concern in transcriber notes (text cites Theorem 1.2 meaning 5.1.2)."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.2.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.2.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "5.2.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "7.4.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.3",
+  "match": false,
+  "issues": [
+   "Stray literal backslash-n (\\n) between the display and \"are feasible\"; not printed. Content otherwise matches page 327."
+  ],
+  "corrected_latex": "If both primal (P) and dual (D)\n$$\\min\\ \\mathbf{c}\\cdot\\mathbf{x}\\ \\max\\ \\mathbf{b}\\cdot\\pi\\ (\\mathbf{P})\\ A\\mathbf{x}\\ge\\mathbf{b}\\ A^T\\pi\\le\\mathbf{c}\\ (\\mathrm{D})\\ \\mathbf{x}\\ge 0\\ \\pi\\ge 0$$ are feasible, there exist optimal solutions, $\\mathbf{x}^*$ and $\\pi^*$, respectively, that are mutually strictly complementary slack:\n$$\\text{For all } i\\text{, exactly one of } \\mathbf{x}^*_i,\\ \\left(\\mathbf{c}_i-(A^T)_{i,:}\\pi^*\\right)\\text{ equals zero;}\\quad(8.5)$$\n$$\\text{For all } j\\text{, exactly one of } \\pi^*_j,\\ \\left(A_{j,:}\\mathbf{x}^*-b_j\\right)\\text{ equals zero.}\\quad(8.6)$$",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.1.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.1.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "8.1.9",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ }
+]

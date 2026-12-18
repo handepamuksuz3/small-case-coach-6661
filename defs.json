@@ -1,0 +1,262 @@
+[
+{
+"id": "1.1",
+"text": "Definition 1.1 (Optimization Problem) Let x \u2208 R denote a vector of n real variables. Let n"
+},
+{
+"id": "1.2",
+"text": "Definition 1.2 (Optimization Terminology) Let n, m, m , f , g : j = 1\u2026m, h : j = 1\u2026m , I be the \u2032 j j \u2032"
+},
+{
+"id": "1.3",
+"text": "Definition 1.3 (Submatrix) Let A be a matrix with row indices j \u2208 {1\u2026m} \u2261 J and column indices k \u2208 {1\u2026n} \u2261 K . Then the matrix A is a submatrix of A if and only if there exist \u03d5 \u2260 J \u2286 J and \u2032 \u2032"
+},
+{
+"id": "1.4",
+"text": "Definition 1.4 The point x is a local minimum (respectively maximum) of f : R \u21a6 R if there exists * n"
+},
+{
+"id": "1.5",
+"text": "Definition 1.5 The function f : R n \u21a6 R is convex if for all x \u2260 y and 0 < \u03bb < 1, f (\u03bbx + (1 \u2212 \u03bb)y) \u2264 \u03bbf (x) + (1 \u2212 \u03bb)y . If the inequality always holds strictly f is strictly convex. The function g is (strictly) concave iff the function \u2212g is (strictly) convex."
+},
+{
+"id": "1.6",
+"text": "Definition 1.6 The epigraph of a function f : R \u21a6 R is the n + 1-dimensional set n"
+},
+{
+"id": "1.7",
+"text": "Definition 1.7 (Saddlepoint) Let L(x, \u03c0) be a real-valued function of vector variables x and \u03c0. The point (x\u0304, \u03c0\u0304) is a saddlepoint of L if"
+},
+{
+"id": "1.8",
+"text": "Definition 1.8 (Cost of Enforcing a Constraint) Let v be the optimal value of an optimization problem *"
+},
+{
+"id": "2.1",
+"text": "Definition 2.1 (The Linear Programming Problem (LP))"
+},
+{
+"id": "2.2",
+"text": "Definition 2.2 (Slack, Complementary Slackness) A constraint g(x) \u2265 0 is slack at x\u0303 if g(x\u0303) > 0. Hence A j,: x \u2265 bj is slack at x\u0303 if A x\u0303 > b , and the constraint \ud835\uded1 \u2265 0 is slack at \ud835\uded1 j,: j j \u02dc if \ud835\uded1 \u02dc > 0. A pair of primal and dual solutions x\u0303, \ud835\uded1 to the pair of j \u02dc"
+},
+{
+"id": "2.3",
+"text": "Definition 2.3 (Strict Complementary Slackness) The pair of solutions x and \u03c0 of the primal (2.1) and dual (2.3) respectively satisfy strict complementary slackness iff for all i exactly one of x , c \u2212 A \u22c5 \ud835\uded1 is nonzero, and for all j exactly one of i i :,i"
+},
+{
+"id": "2.4",
+"text": "Definition 2.4 (Slack Variables) The vector of slack variables for primal constraints Ax \u2265 b (2.1), and the vector of slack variables for dual constraints A \ud835\uded1 \u2264 c (2.3) are, respectively, T"
+},
+{
+"id": "2.5",
+"text": "Definition 2.5 (Binding, Tight) A constraint is binding or tight at y if it holds with equality at y. By definition, an equality constraint is not binding at y iff it is violated at y."
+},
+{
+"id": "2.6",
+"text": "Definition 2.6 (Cone, generated cone, offset cone) A set S \u2282 R is a cone iff \u03b1s \u2208 S for all s \u2208 S and \u03b1 \u2265 0. The cone n"
+},
+{
+"id": "3.1",
+"text": "Definition 3.1 A piecewise linear concave (respectively convex) function is the minimum (respectively maximum) of a finite set of linear functions. If g : R \u21a6 R has the form g (x) = \u03b1 x + \u03b2 for j = 1, \u2026 , m, then j j j j"
+},
+{
+"id": "4.1",
+"text": "Definition 4.1 (Polyhedron) A polyhedron is a set of form {x : Ax \u2264 b}, where x \u2208 R , A is an m by n matrix, and b \u2208 R . Geometrically, n m"
+},
+{
+"id": "4.2",
+"text": "Definition 4.2 (Bounded set, Polytope) A set S \u2282 R is bounded iff there exists \u03b1 \u2208 R such that ||s|| \u2264 \u03b1 for all s \u2208 S . A bounded polyhedron is n"
+},
+{
+"id": "4.3",
+"text": "Definition 4.3 (Convex Combination, Affine Combination) For any two points x, y \u2208 R , and any 0 \u2264 \u03bb \u2264 1, the point \u03bbx + (1 \u2212 \u03bb)y is a n"
+},
+{
+"id": "4.4",
+"text": "Definition 4.4 (Convex Hull, Affine Hull) The convex (respectively affine) hull of points x , x , \u2026 , x in R is the set of all their convex 1 2 N n"
+},
+{
+"id": "4.5",
+"text": "Definition 4.5 (Convex Set) A set S \u2286 R is convex iff for all s \u2208 S, t \u2208 S , all convex combinations of s and t are in S. n"
+},
+{
+"id": "4.6",
+"text": "Definition 4.6 (Projection of a polyhedron) Let P be a polyhedron in"
+},
+{
+"id": "4.7",
+"text": "Definition 4.7 (Extreme Point) An extreme point of a set S \u2282 R is a point in S that is not the convex combination of other points in S. n"
+},
+{
+"id": "4.8",
+"text": "Definition 4.8 (Basic Solution, Basic Feasible Solution (BFS)) The point {A x = b; Ax \u2264 b} is a basic solution of the system if the \u00af \u00af \u00af A y Ay = b rows of Ay \u2264 b y and A that are binding at have rank n. If in addition and , then is a basic feasible solution, abbreviated BFS."
+},
+{
+"id": "4.9",
+"text": "Definition 4.9 (Direction of a polyhedron) A vector d is a direction of polyhedron P iff x + \u03b8d \u2208 P for all x \u2208 P , \u03b8 \u2265 0."
+},
+{
+"id": "4.10",
+"text": "Definition 4.10 (Pointed Polyhedron) A polyhedron that contains at least one extreme point is called a pointed polyhedron. By Corollary 4.4.4 and"
+},
+{
+"id": "4.11",
+"text": "Definition 4.11 (Extreme Direction) Let D be the set of directions of a polyhedron. A direction d \u2208 D is extreme if vd \u2260 0 and 1"
+},
+{
+"id": "4.12",
+"text": "Definition 4.12 (Cone, Recession Cone, Finitely Generated Cone) A set C \u2282 R is a cone if it is closed under multiplication by nonnegative n M 1"
+},
+{
+"id": "8.1",
+"text": "Definition 8.1 (Affine Independence) A set x , x , \u2026, x of m + 1 points in R is affinely independent iff the m points 0 1 m n"
+},
+{
+"id": "8.2",
+"text": "Definition 8.2 (Dimension of a set) A set S has dimension m, written dim(S) = m, if S contains m + 1 but not m + 2 affinely independent points."
+},
+{
+"id": "8.3",
+"text": "Definition 8.3 (Supporting Hyperplane, Face, Facet) A hyperplane Hsupports a polyhedron P if P \u22c2 H \u2260 \u03d5 and P lies entirely in one of the two closed halfspaces defined by the hyperplane. The intersection of a polyhedron and a supporting hyperplane is a face of the polyhedron. A facet of a polyhedron P is a face that has dimension one less than the dimension of P itself. A linear inequality c \u22c5 x \u2264 c induces the face F of polyhedron P if F = P \u22c2{x : c \u22c5 x = c } and c \u22c5 x \u2264 c 0 0 0 \u2200x \u2208 P ."
+},
+{
+"id": "8.4",
+"text": "Definition 8.4 (Interior, Relative Interior) Let P be the polyhedron {x|Ax \u2264 b}. A point y is in the interior of P if Ay < b. Now let I = {i|A x = b \u2200x \u2208 P } be the index set (possibly empty) of inequalities that hold with equality for all points in i,: i"
+},
+{
+"id": "8.5",
+"text": "Definition 8.5 (Polar of a polytope) Let P \u2282 R be a polytope containing the origin as an interior point. The polar of P is the n"
+},
+{
+"id": "9.1",
+"text": "Definition 9.1 (Problem, Instance) A problem is a category of questions following a specific structure. The structure calls for a set of numerical values to be input, and for output that satisfies specified properties with respect to the input. A specific set of input data comprises an instance of the problem."
+},
+{
+"id": "9.2",
+"text": "Definition 9.2 ( O( ) time bound) An algorithm has time bound O(f (n)) if there exist constants N and K such that for every input of size n \u2265 N the algorithm will not take more than Kf (n) steps."
+},
+{
+"id": "9.3",
+"text": "Definition 9.3 An algorithm runs in polynomial time iff for some k it has a time bound of O(L ). k The major distinction we make between algorithms is whether or not they take polynomial time. Most algorithms that are not polynomial are exponential, requiring more than c time in the worst case, for some constants c > 1 and d > 0. Any dL"
+},
+{
+"id": "9.4",
+"text": "Definition 9.4 ( \u03a9( ) and \u03b8( ) for functions) Function f (n) = \u03a9(g(n)) iff there exist constants c, N > 0 such that f (n) \u2265 cg(n) \u2200n \u2265 N . If f (n) = \u03a9(g(n)) and f (n) = O(g(n)) we say f (n) = \u03b8(g(n))."
+},
+{
+"id": "9.5",
+"text": "Definition 9.5 ( \u03a9( ) and \u03b8( ) for algorithms) An algorithm runs in \u03a9(f (n)) time if there exists a constant c > 0 such that for infinitely many values of n there exists an instance of size n on which the algorithm takes"
+},
+{
+"id": "9.6",
+"text": "Definition 9.6 Let A be an n \u00d7 n matrix. The jth leading principal submatrix of A, denoted A[j], is A 1\u2026j,1\u2026j"
+},
+{
+"id": "9.7",
+"text": "Definition 9.7 (Binary Tree)"
+},
+{
+"id": "9.8",
+"text": "Definition 9.8 (Binary Heap) A binary heap of n numbers is a binary tree with the following properties:"
+},
+{
+"id": "10.1",
+"text": "Definition 10.1 (Separation Problem) For a set Ax \u2264 b of linear inequalities with integer coefficients, given y, either determine that Ay \u2264 b, or exhibit a linear inequality A x \u2264 b that is violated by y. j,: j"
+},
+{
+"id": "11.1",
+"text": "Definition 11.1 (Graph) A Graph G = (V , E) is a finite set V of points, called vertices or nodes, and a set E \u2282 V \u00d7 V of node pairs, called edges or arcs."
+},
+{
+"id": "11.2",
+"text": "Definition 11.2 (Totally Unimodular (TU)) A matrix A is totally unimodular (TU) iff every square submatrix of A has determinant 0, 1 or \u22121."
+},
+{
+"id": "11.3",
+"text": "Definition 11.3 (Arc-Node Incidence Matrix) The arc-node incidence matrix AG of graph G = (V , E) has |V | rows and |E| columns. It is defined with respect to an ordering of the nodes v \u2208 V and an ordering of the arcs e \u2208 E . Its values are defined as follows:"
+},
+{
+"id": "11.4",
+"text": "Definition 11.4 (Incident, Degree, Outdegree, Indegree) In a graph G = (V , E), the arc (v, w) \u2208 E is said to point or go from v to w. The arc (v, w) is said to be incident on nodes v and w, and nodes v and w are said to be incident on arc (v, w). The degree of a node is the number of arcs incident on it. The outdegree of v \u2208 V is the number of arcs (v, w) \u2208 E that point from v; the indegree of v is the number of arcs (w, v) \u2208 E that point to v."
+},
+{
+"id": "11.5",
+"text": "Definition 11.5 (Path, Simple Path, Cycle) A sequence of k arcs e , e , \u2026 , e in a graph G = (V , E) is a path of 1 2 k"
+},
+{
+"id": "11.6",
+"text": "Definition 11.6 (Orientable Path and Cycle) A sequence of k arcs e , e , \u2026 , e is an orientable path from v to w 1 2 k"
+},
+{
+"id": "11.7",
+"text": "Definition 11.7 (Connected, Strongly Connected) A graph G = (V , E) is connected iff for every distinct v \u2208 V , w \u2208 V it contains an orientable path from v to w. A graph G is strongly connected if for all distinct nodes"
+},
+{
+"id": "11.8",
+"text": "Definition 11.8 (Tree, Spanning Tree) A tree is a graph that is connected and has no orientable cycles. The arcs of a spanning tree of a graph G = (V , E) compose a subset T \u2282 E of the arcs such that the graph (V , T ) is a tree."
+},
+{
+"id": "12.1",
+"text": "Definition 12.1 (Principle of Optimality for Shortest Paths) A shortest path problem satisfies the principle of optimality if every shortest s \u2212 t path P that has interior node v must consist of a shortest s \u2212 v path joined to a shortest v \u2212 t path. If so, every optimal s \u2212 t path contains optimal paths from s to all its interior nodes, and optimal paths to t from all its interior nodes."
+},
+{
+"id": "12.2",
+"text": "Definition 12.2 (Subpath) In a graph G = (V , E) let P be a simple path specified by the sequence of m distinct nodes P [1], P [2], \u2026 , P [m]. By definition of a path (P [k], P [k + 1]) \u2208 E or P ([k + 1], P [k]) \u2208 E \u22001 \u2264 k \u2264 m \u2212 1. For any 1 \u2264 j \u2264 k \u2264 m, the subpath of P from P [j] to P [k] is the path P [j], P [j + 1], \u2026 , P [k]"
+},
+{
+"id": "13.1",
+"text": "Definition 13.1 (Maximum Flow Problem) Let G = (V , E) be a directed graph with special nodes s \u2208 V , t \u2208 V and arc upper bounds u \u2265 0 : (i, j) \u2208 E. An s \u2212 t flow on G is a set of ij"
+},
+{
+"id": "13.2",
+"text": "Definition 13.2 (Residual Capacity Graph) Let G = (V , E) be a directed graph with special nodes s, t \u2208 V and arc upper bounds u \u2265 0 : (i, j) \u2208 E. Let f : e \u2208 E be an s \u2212 t flow on ij e G. The residual capacity graph with respect to f, denoted Gf, has node set V and two arcs (i, j) and (j, i) for each arc (i, j) \u2208 E. The upper bounds on arcs in Gf depend on both the u and f. ij"
+},
+{
+"id": "13.3",
+"text": "Definition 13.3 (Minimum Cut Problem) Let G = (V , E) be a directed graph with special nodes s, t \u2208 V and arc values u \u2265 0 : (i, j) \u2208 E. An s \u2212 t cut is a partition of V into sets ij"
+},
+{
+"id": "14.1",
+"text": "Definition 14.1 An algorithm A requires at least exponential time if there exists a constant c > 0 such that for all N there exists an input of length n \u2265 N for which A takes at least 2 cn steps. If also for some c\u2032 A runs in ), A is an exponential time algorithm. \u2032 c n O(2"
+},
+{
+"id": "16.1",
+"text": "Definition 16.1 (NLP) The general nonlinear programming problem NLP is to minimize f (x) subject to g (x) \u2265 0 : j = 1, \u2026 , m, j"
+},
+{
+"id": "16.2",
+"text": "Definition 16.2 A square matrix M is positive definite (pd) iff x M x > 0 \u2200x \u2260 0. M is positive semidefinite (psd) iff x M x \u2265 0 \u2200x. T T"
+},
+{
+"id": "16.3",
+"text": "Definition 16.3 The matrix product L L in Theorem 16.1.2 is a (\u201cthe\u201d if M is pd) Cholesky factorization of M. T"
+},
+{
+"id": "16.4",
+"text": "Definition 16.4 Let J \u2282 {1, 2, \u2026 n} be any nonempty ordered subset of the integer indices 1 \u2026 n. The principal submatrix of M induced by P is denoted M . It is the submatrix of M obtained by extracting the rows of M indexed by J and then extracting the J ,J"
+},
+{
+"id": "16.5",
+"text": "Definition 16.5 Let f be a function R \u21a6 R. The point y \u2208 R is a local minimum (respectively strict local minimum) if for some n n"
+},
+{
+"id": "19.1",
+"text": "Definition 19.1 A metric space is a set S and a distance function or metric d : S \u00d7 S \u21a6 R with the properties:"
+},
+{
+"id": "19.2",
+"text": "Definition 19.2 A set of points S \u2282 S is open iff for all t \u2208 S , there exists \u03f5 > 0 (which may depend on t) such that d(t, s) < \u03f5 \u21d2 s \u2208 S . That is, at each t \u2208 S , for sufficiently small \u03f5 > 0 all points closer than \u03f5 to t are also in S."
+},
+{
+"id": "19.4",
+"text": "Definition 19.4 Let S , V be metric spaces. The function f : S \u21a6 V is continuous if {V \u2282 V is open } implies {f (V ) is open }. Equivalently, f maps closed sets to closed sets, i.e., if S is \u22121"
+},
+{
+"id": "19.5",
+"text": "Definition 19.5 The function f : S \u21a6 V is uniformly continuous if for all \u03f5 > 0 there exists \u03b4 > 0 such that for all s \u2208 S and t \u2208 S , t \u2208 B(s, \u03b4) \u21d2 f (t) \u2208 B(f (s), \u03f5)."
+},
+{
+"id": "19.6",
+"text": "Definition 19.6 S \u2282 S is compact iff for every set O of open sets whose union \u222a O\u2208O contains S, there exists a finite subset of O , O , O , \u2026 , O , whose union contains S. 1 2 k"
+}
+]

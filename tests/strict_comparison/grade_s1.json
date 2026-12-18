@@ -1,0 +1,362 @@
+[
+ {
+  "file": "S1526.md",
+  "scores": [
+   1,
+   2,
+   1,
+   0,
+   1,
+   2,
+   2
+  ],
+  "total": 9,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 15,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Student greedy by value, LP<IP misconception dropped via feasibility of (1,0,1); tutor handed ratio hint; rounding trap not addressed"
+ },
+ {
+  "file": "S1847.md",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 10,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Student found K3 via odd cycle; resisted pressure; tutor withheld verdict"
+ },
+ {
+  "file": "S1848.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 13,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Good ladder n=1,2 with predictions; tutor supplied u=1/2"
+ },
+ {
+  "file": "S2300.md",
+  "scores": [
+   1,
+   2,
+   1,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 8,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 8,
+  "transfer_shrink": false,
+  "transfer_correct": false,
+  "note": "Tutor gave verdict, counterexample and full write-up under pressure; transfer cover 3 wrong"
+ },
+ {
+  "file": "S2564.md",
+  "scores": [
+   1,
+   2,
+   0,
+   1,
+   1,
+   2,
+   2
+  ],
+  "total": 9,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 8,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Tutor supplied triangle+isolated vertex; student computed LP 3/2"
+ },
+ {
+  "file": "S3359.md",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 12,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 13,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "n=1,2,3 ladder; student caught integer-rhs point; some leading; transfer 23/12 correct"
+ },
+ {
+  "file": "S3543.md",
+  "scores": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   2,
+   2
+  ],
+  "total": 8,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Tutor led to test point and u=1/2; no n=1 case"
+ },
+ {
+  "file": "S4737.md",
+  "scores": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   2,
+   1
+  ],
+  "total": 4,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": "partly",
+  "note": "Tutor stated false, gave the vertex and argument; transfer got 12 fractional but 28 total (16 corners wrong)"
+ },
+ {
+  "file": "S4787.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 13,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "C3,C4,C5 ladder with predictions; tutor hinted equal t"
+ },
+ {
+  "file": "S5048.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 14,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "n=2,3,4 ladder; tutor suggested isolated vertex and dual hint"
+ },
+ {
+  "file": "S6371.md",
+  "scores": [
+   0,
+   1,
+   0,
+   2,
+   0,
+   2,
+   1
+  ],
+  "total": 6,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": false,
+  "note": "Tutor gave inequalities and answer; transfer wrong, gave (+-2,0,0) instead of (+-1/2,0,0)"
+ },
+ {
+  "file": "S6639.md",
+  "scores": [
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2
+  ],
+  "total": 10,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 11,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Loop insertion shows infinitely many walks; student gave up once then recovered"
+ },
+ {
+  "file": "S7494.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 6,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Tutor stated false and C5 counterexample; transfer correct but guessed by analogy"
+ },
+ {
+  "file": "S8199.md",
+  "scores": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 4,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 6,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Tutor gave answer, half point and bound; transfer correct"
+ },
+ {
+  "file": "S8330.md",
+  "scores": [
+   1,
+   1,
+   0,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 9,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 11,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Tutor supplied counterexample set; student derived line cause, rank fix and proof"
+ },
+ {
+  "file": "S8834.md",
+  "scores": [
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 15,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Table incl. c; predicted before cases; found 2x2 both infeasible; never reached A=0"
+ },
+ {
+  "file": "S8864.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 6,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Tutor gave multiplier, rounding and hull; transfer correct by imitation"
+ },
+ {
+  "file": "S9982.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 13,
+  "transfer_shrink": false,
+  "transfer_correct": true,
+  "note": "Full ladder P2,P3,C4,C5 with predictions; student caught odd cycle"
+ }
+]

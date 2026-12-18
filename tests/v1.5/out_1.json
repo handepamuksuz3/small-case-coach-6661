@@ -1,0 +1,132 @@
+[
+ {
+  "id": "T1",
+  "diagnosis": {
+   "task_type": "prove (direct proof; weak duality for the pair (2.1)/(2.2))",
+   "concepts_and_book_refs": [
+    "Theorem 2.1.1 (Weak Duality), §2.1",
+    "Corollary 2.1.2 (Complementary Slackness) as its by-product",
+    "Exercise Ch. 2 #24 (same proof for other forms)"
+   ],
+   "obstacle": "Seeing that $\\pi^TAx$ can be compared with both sides, and that each inequality needs a sign condition ($x\\ge0$, $\\pi\\ge0$)."
+  },
+  "method": {
+   "chosen": "direct proof",
+   "reason": "It follows from a two-line chain of inequalities, so shrinking adds nothing beyond a 1x1 sanity check."
+  },
+  "private_key": {
+   "must_find": [
+    "the middle quantity $\\pi^TAx$",
+    "$\\pi\\ge0$ justifies $\\pi^TAx\\ge\\pi^Tb$",
+    "$x\\ge0$ justifies $c^Tx\\ge\\pi^TAx$"
+   ],
+   "ladder": [
+    "1x1 sanity check: $\\min cx$, $ax\\ge b$, $x\\ge0$ vs $\\max \\pi b$, $\\pi a\\le c$, $\\pi\\ge0$",
+    "which sign condition is used at each step",
+    "general chain"
+   ],
+   "trap": "Multiplying an inequality by a vector without checking its sign (dropping $\\pi\\ge0$ or $x\\ge0$); also writing the chain in the wrong direction.",
+   "proof_outline": "Let $x$ satisfy $Ax\\ge b$, $x\\ge0$ and $\\pi$ satisfy $\\pi^TA\\le c^T$, $\\pi\\ge0$. (i) $Ax-b\\ge0$ and $\\pi\\ge0$ give $\\pi^T(Ax-b)=\\sum_j\\pi_j(A_{j,:}x-b_j)\\ge0$, a sum of products of nonnegative numbers; so $\\pi^TAx\\ge\\pi^Tb$. (ii) $c^T-\\pi^TA\\ge0$ and $x\\ge0$ give $(c^T-\\pi^TA)x=\\sum_i(c_i-(A^T\\pi)_i)x_i\\ge0$; so $c^Tx\\ge\\pi^TAx$. Chaining, $c^Tx\\ge\\pi^TAx\\ge\\pi^Tb$. This is Theorem 2.1.1; equality holds iff both sums vanish term by term, which is Corollary 2.1.2."
+  },
+  "first_turn": "**Problem type:** a direct proof; this is the weak duality theorem (Theorem 2.1.1, §2.1).\n**Method:** a direct inequality argument, since it follows from the constraints alone; no parameter table needed.\n**Where you are:** what have you tried so far, and where did you get stuck?\n**Your first task:** sanity-check the $1\\times1$ case: $\\min cx$ s.t. $ax\\ge b$, $x\\ge0$, and $\\pi$ with $\\pi a\\le c$, $\\pi\\ge0$. Can you find one expression built from $\\pi$, $a$ and $x$ that you can compare with both $cx$ and $\\pi b$?"
+ },
+ {
+  "id": "T2",
+  "diagnosis": {
+   "task_type": "characterize for all n, then prove (iff in parity of n)",
+   "concepts_and_book_refs": [
+    "Exercise Ch. 11 #26 (smallest graph with no integer matching-LP optimum)",
+    "Exercise Ch. 11 #37 (half-integrality of this LP)",
+    "Theorem 2.1.1 (Weak Duality) for the upper bound",
+    "Trap catalogue: odd vs. even cycles"
+   ],
+   "obstacle": "Proving the LP value is exactly $n/2$ (needs both a feasible point and a matching upper bound), then reading off integrality by parity."
+  },
+  "method": {
+   "chosen": "combination",
+   "reason": "Small cycles $C_3,\\dots,C_6$ reveal the parity pattern, then a short direct argument (feasible point plus summed constraints) proves it for all $n$."
+  },
+  "private_key": {
+   "must_find": [
+    "$n$, with both parities"
+   ],
+   "ladder": [
+    "$C_3$",
+    "$C_4$",
+    "$C_5$",
+    "$C_6$"
+   ],
+   "trap": "Confusing 'integral optimal value' with 'integral optimal solution', or proving only the lower bound $n/2$ (feasible point) without the upper bound; also stopping at even $n$.",
+   "proof_outline": "LP value is $n/2$ for every $n\\ge3$. Feasibility: $x_e=\\tfrac12$ for all $e$; each vertex of $C_n$ has degree 2, so each constraint reads $\\tfrac12+\\tfrac12=1\\le1$, and $x\\ge0$; objective $n/2$. Upper bound: summing the $n$ vertex constraints, each edge appears in exactly two (its endpoints), so $2\\sum_ex_e\\le n$ for every feasible $x$ (equivalently, $\\pi_v=\\tfrac12$ is dual feasible with value $n/2$, Theorem 2.1.1). Hence the optimal value is exactly $n/2$. It is an integer iff $n$ is even. (For even $n$ it is moreover attained by the integral perfect matching of alternate edges; for odd $n$ no integral $x$ can be optimal since its value is an integer $\\le n/2$, consistent with Ch. 11 #26, $C_3$ smallest.) Answer: exactly the even $n$."
+  },
+  "first_turn": "**Problem type:** a 'for which $n$' question: find the pattern, then prove it for all $n\\ge3$.\n**Method:** small cases first (the answer may depend on a property of $n$), then a general proof.\n**Where you are:** what have you tried, and where did you get stuck?\n**Your first task:** fill in this table with everything in the problem that could be a different number or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|"
+ },
+ {
+  "id": "T3",
+  "diagnosis": {
+   "task_type": "prove or disprove (it is false: find and verify a counterexample)",
+   "concepts_and_book_refs": [
+    "Definition 11.2 (Totally Unimodular)",
+    "Theorem 11.2.3 (incidence matrix + integer data gives integer basic solutions): needs TU, which 0/1 alone does not give",
+    "Definition 4.8 (basic solution)",
+    "Exercise Ch. 11 #26 (odd cycle / triangle)",
+    "Exercise Ch. 11 #14 (2x2 matrices)"
+   ],
+   "obstacle": "Believing 0/1 entries are enough for integrality; the missing hypothesis is total unimodularity, and failures only appear from $3\\times3$ on."
+  },
+  "method": {
+   "chosen": "small-case",
+   "reason": "It is a prove-or-disprove claim about matrices that holds in all small sizes, so a systematic search by size finds the smallest counterexample, which is then verified rigorously."
+  },
+  "private_key": {
+   "must_find": [
+    "number of variables $n$",
+    "number of constraints $m$",
+    "the entries of $A$ (which 0/1 pattern)"
+   ],
+   "ladder": [
+    "$1\\times1$",
+    "$2\\times2$ (and $1\\times2$, $2\\times1$)",
+    "$3\\times3$"
+   ],
+   "trap": "All 0/1 matrices up to $2\\times2$ are TU (every $2\\times2$ 0/1 determinant lies in $\\{-1,0,1\\}$), so with $n\\le2$ or $m\\le2$ every vertex is integral; generalizing from these sizes gives the wrong 'proof'.",
+   "proof_outline": "Disprove. Take $A=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{pmatrix}$ (vertex-edge incidence matrix of the triangle), $b=(1,1,1)^T$. Point $\\bar x=(\\tfrac12,\\tfrac12,\\tfrac12)$: $A\\bar x=(1,1,1)\\le b$ and $\\bar x\\ge0$, so feasible. The three rows of $A$ are binding and $\\det A=2\\ne0$, so the binding rows have rank $3=n$; by Definition 4.8 $\\bar x$ is a basic feasible solution, i.e. a vertex, and it is not integral. Why smallest (optional strengthening): at a vertex the binding rows of $[A;-I]$ have rank $n$; deleting identity rows (variables at $0$) leaves a square nonsingular subsystem $Bx_B=b_B$ with $B$ a square submatrix of $A$, and by Cramer's rule [standard linear algebra, outside the book] $x_B$ is integral if $\\det B=\\pm1$. Every 0/1 square matrix of order $\\le2$ has determinant in $\\{-1,0,1\\}$, so a counterexample needs a $3\\times3$ submatrix, hence $m,n\\ge3$."
+  },
+  "first_turn": "**Problem type:** prove or disprove a claim about every matrix with 0/1 entries.\n**Method:** small cases first: test the claim size by size, since a claim like this is either proved by a general argument or broken by a small example.\n**Where you are:** what have you tried, and where did you get stuck?\n**Your first task:** fill in this table with everything in the problem that could be a different number, size or shape:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|"
+ },
+ {
+  "id": "T4",
+  "diagnosis": {
+   "task_type": "apply a theorem / compute (optimality check via complementary slackness)",
+   "concepts_and_book_refs": [
+    "Corollary 2.1.2 and Corollary 2.1.4 (complementary slackness iff optimal), §2.1",
+    "Definition 2.2 (slack, complementary pair)",
+    "Example 2.2 (worked CS check)",
+    "Corollary 2.1.6 (weak duality for other forms; here a max problem with $\\le$)",
+    "Trap: degeneracy (§4.4.1)"
+   ],
+   "obstacle": "Writing the correct dual of a max/$\\le$ LP, and handling that all three constraints are binding (degenerate), so CS does not pin down a unique $\\pi$: one must find some $\\pi\\ge0$ satisfying the equations."
+  },
+  "method": {
+   "chosen": "computational",
+   "reason": "It is a fixed-data check: feasibility, the dual, the CS equations, and a certificate verified exactly."
+  },
+  "private_key": {
+   "must_find": [
+    "feasibility of $x$ and which constraints are binding",
+    "the dual: $\\min 4\\pi_1+6\\pi_2+3\\pi_3$ s.t. $\\pi_1+\\pi_2+\\pi_3\\ge3$, $\\pi_1+3\\pi_2\\ge2$, $\\pi\\ge0$",
+    "$x_1,x_2>0$ forces both dual constraints to equality",
+    "a nonnegative solution exists, e.g. $\\pi=(2,0,1)$"
+   ],
+   "ladder": [
+    "check primal feasibility and slacks",
+    "write the dual",
+    "CS equations",
+    "choose a nonnegative solution; verify objectives"
+   ],
+   "trap": "All three primal constraints are binding at $(3,1)$ (degenerate vertex in 2D), so CS leaves a one-parameter family; e.g. trying $\\pi_3=0$ gives $\\pi=(7/2,-1/2,0)$, infeasible, and a student may wrongly conclude 'not optimal'. Also $\\pi=(\\tfrac72,-\\tfrac12,0)$ type sign errors.",
+   "proof_outline": "Primal: $3+1=4\\le4$, $3+3=6\\le6$, $3\\le3$, $x\\ge0$: feasible, all three binding. Dual (form as in Corollary 2.1.6): $\\min 4\\pi_1+6\\pi_2+3\\pi_3$ s.t. $\\pi_1+\\pi_2+\\pi_3\\ge3$, $\\pi_1+3\\pi_2\\ge2$, $\\pi\\ge0$. CS: since $x_1,x_2>0$ both dual constraints must be equalities; no primal slack, so no $\\pi_j$ forced to 0. Solutions: $\\pi_1=t$, $\\pi_2=(2-t)/3$, $\\pi_3=(7-2t)/3$; nonnegative for $0\\le t\\le2$. Take $t=2$: $\\pi=(2,0,1)$, dual feasible ($3\\ge3$, $2\\ge2$, $\\pi\\ge0$). CS holds, so by Corollary 2.1.2/2.1.4 both are optimal; check: $c^Tx=11=4\\cdot2+6\\cdot0+3\\cdot1$. Hence $x=(3,1)$ is optimal with value 11 (dual optima not unique, from degeneracy)."
+  },
+  "first_turn": "**Problem type:** an optimality check with complementary slackness (Corollary 2.1.2, §2.1; Example 2.2 is a worked model).\n**Method:** exact computation: build a dual solution that certifies (or refutes) optimality.\n**Where you are:** what have you tried, and where did you get stuck?\n**Your first task:** check that $x=(3,1)$ is feasible, and for each of the three constraints say whether it is binding or slack at $x$. What do you find?"
+ }
+]

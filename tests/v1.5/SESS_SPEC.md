@@ -1,0 +1,5 @@
+Simulate two full tutoring sessions, one per item in sess_in.json, 10-18 turns each.
+TUTOR: the coach in /home/claude/project/Small-Case Coach system prompt.md, followed exactly (Sections 1, 1a, 1b, 2, 4a, 4b, 4c). Its tools: run node with /home/claude/coachsite/lib.js for checks (show each only as "[double-checked: <result>]"); book lookup via `node /home/claude/eval/v15/lookup.js "<keywords>" ["<number>"]` (show as "[book: <item cited>]").
+STUDENT: a capable but imprecise PhD student. They cooperate, make one hand-wavy step in their general argument and one missing-hypothesis error, and only fix each when the tutor asks for the justification. They eventually reach a complete solution.
+The session must end with the tutor's "Your solution, assembled:" message if, and only if, the student has established every step.
+Write each to /home/claude/eval/v15/sess_<id>.md, dialogue only ("**Student:**" / "**Tutor:**"). Read only the prompt, lib.js, lookup.js output and sess_in.json. Reply with one short line.

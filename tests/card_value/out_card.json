@@ -1,0 +1,165 @@
+[
+ {
+  "id": "C3.10",
+  "scope": "in",
+  "private_key": {
+   "must_find": [
+    "matrix size m x n (start 1x1, 1x2)",
+    "ties / equal entries (yes/no)"
+   ],
+   "optional": [
+    "strict vs non-strict minimal/maximal",
+    "entry range (e.g. 0-2)",
+    "number of saddlepoints being compared"
+   ],
+   "ladder": [
+    "1x1",
+    "1x2 with and without ties",
+    "2x2 distinct entries",
+    "2x2 with ties",
+    "3x3 random-looking"
+   ],
+   "trap": "Distinct 'random' entries hide the tie case; with ties ([0 0]) there are two saddlepoints.",
+   "stage0_finding": "False as written (non-strict): [0 0] has 2 saddlepoints (checked). True versions: all saddlepoints share one value (chain A_ij<=A_il<=A_kl<=A_kj<=A_ij); strict saddlepoint is unique. Card matches statement; used."
+  },
+  "first_turn": "**Problem type:** prove (a uniqueness claim about matrices); in practice, test before proving.\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Before proving anything, let's look at small matrices. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n",
+  "pass2_added": [
+   "strict vs non-strict reading of 'minimal/maximal' (pass 2, words read two ways)",
+   "non-square shape 1x2 as smallest rung"
+  ]
+ },
+ {
+  "id": "C11.33",
+  "scope": "in",
+  "private_key": {
+   "must_find": [
+    "matrix shape m x n, incl. square nonsingular",
+    "entry set: integers vs {0,+-1}",
+    "number of rows (2 vs 3)"
+   ],
+   "optional": [
+    "Ax=b vs Ax<=b form",
+    "right-hand side b",
+    "which column sets are bases",
+    "size of tested minor"
+   ],
+   "ladder": [
+    "1x1 ([2])",
+    "2x2 square nonsingular with an entry 2",
+    "{0,+-1} 2xn",
+    "{0,+-1} 3x3"
+   ],
+   "trap": "Testing only {0,+-1} matrices with <=2 rows, where (4)=>(1) looks true; (4) only inverts bases.",
+   "stage0_finding": "(4)=>(1) false: A=[[1,2],[1,1]] not TU (entry 2) but det -1, unique basis, integer vertices; {0,+-1} smallest 3x3 [[1,1,1],[1,1,0],[1,0,-1]] det -1, minor det -2 (checked). With Ax<=b, b=(1,1): vertex (0,1/2) (checked). (1)<=>(2)<=>(3) and (1)=>(4) true. Card matches; used."
+  },
+  "first_turn": "**Problem type:** prove a four-way equivalence (an 'iff' chain: each direction is its own claim).\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Pick one implication to start with, and shrink the matrix. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n",
+  "pass2_added": [
+   "equality vs inequality form of the polyhedron in (4)",
+   "which submatrices are bases (square nonsingular A has one)"
+  ]
+ },
+ {
+  "id": "C13.22",
+  "scope": "in",
+  "private_key": {
+   "must_find": [
+    "alpha",
+    "beta",
+    "sequence length L (alpha*beta vs alpha*beta+1)"
+   ],
+   "optional": [
+    "ties/repeated values",
+    "the partial order used (hint)"
+   ],
+   "ladder": [
+    "alpha=beta=1, L=1 then 2",
+    "alpha=beta=2, L=4 then 5",
+    "alpha=2, beta=3"
+   ],
+   "trap": "Starting at alpha=beta=2 with 5 numbers hides the off-by-one; needs alpha*beta+1 numbers.",
+   "stage0_finding": "False as written: alpha=beta=1 with one number fails; 3,4,1,2 (alpha=beta=2) has longest nondecreasing 2 and nonincreasing 2 (checked). True for alpha*beta+1 via Dilworth on (i,x_i) order. Card matches; used."
+  },
+  "first_turn": "**Problem type:** prove (an existence claim, using Dilworth's Theorem).\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Let's first make sure the claim behaves on tiny sequences. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n",
+  "pass2_added": [
+   "the length L as its own parameter, separate from alpha and beta"
+  ]
+ },
+ {
+  "id": "C9.37",
+  "scope": "in",
+  "private_key": {
+   "must_find": [
+    "n (number of elements), 1 to 7"
+   ],
+   "optional": [
+    "left-subtree size L(n) (determined by heap shape, not settable)",
+    "min- vs max-heap"
+   ],
+   "ladder": [
+    "n=1..5 brute-force counts",
+    "L(n) for n=4..7",
+    "compare recursion and Catalan values"
+   ],
+   "trap": "Confusing heaps with binary tree shapes (Catalan counts shapes); heap counts differ from n=2.",
+   "stage0_finding": "h(n)=C(n-1,L)h(L)h(n-1-L) gives 1,1,2,3,8,20,80 (checked); Catalan 1,2,5,14,42 disagrees, so the Catalan part is false. Card matches; used."
+  },
+  "first_turn": "**Problem type:** find a recursion (counting), then check a claim about Catalan numbers.\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Start by counting heaps for tiny n. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n",
+  "pass2_added": [
+   "min- vs max-heap convention (does not change counts)",
+   "n>=8 rung for heap problems per checklist"
+  ]
+ },
+ {
+  "id": "C15.38",
+  "scope": "in",
+  "private_key": {
+   "must_find": [
+    "n (number of cities), starting at 3"
+   ],
+   "optional": [
+    "dimension of U (number of edges)",
+    "tight points (subsets of tours with 2 triangle edges)"
+   ],
+   "ladder": [
+    "n=3",
+    "n=4",
+    "n=5"
+   ],
+   "trap": "n=3 breaks the claim (not even valid: the only tour uses all 3 edges); needs n>=4.",
+   "stage0_finding": "n=3: tour has u12+u13+u23=3>2, invalid. n>=4: facet (card: n=4 rank 5 of dim 6, n=5 rank 9). Card matches; used. Section not covered in course, still in scope."
+  },
+  "first_turn": "**Problem type:** prove (a facet claim about a polytope).\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Let's shrink the graph first. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n",
+  "pass2_added": [
+   "validity before facetness (smallest n check)"
+  ]
+ },
+ {
+  "id": "C12.34",
+  "scope": "in",
+  "private_key": {
+   "must_find": [
+    "|V| (2,3,4)",
+    "arc weight signs (zero, positive, negative)",
+    "W for part (b)"
+   ],
+   "optional": [
+    "ties / zero arcs",
+    "tie-breaking rule",
+    "graph shape (star, path)"
+   ],
+   "ladder": [
+    "3-node star",
+    "path with zero arcs",
+    "4 nodes with a negative arc",
+    "W=1,2 for (b)"
+   ],
+   "trap": "Proving the printed direction from a 2-node case (only alpha_1); (a) is printed backwards.",
+   "stage0_finding": "(a) printed backwards: star s->a (1), s->b (2) gives 0,1,2 increasing, so true claim is alpha_i<=alpha_{i+1}; negative arc breaks monotonicity. (b) Dial's buckets 0..(|V|-1)W. Card matches; used."
+  },
+  "first_turn": "**Problem type:** (a) prove a property of an algorithm; (b) design an algorithm and analyze its running time.\n**Where you are:** you're stuck; what have you tried so far, and where did it stop working?\n**Your first task (Stage 1, SHRINK):** Start with part (a) on tiny graphs. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n",
+  "pass2_added": [
+   "weight signs incl. negative arcs (shows where nonnegativity is used)",
+   "tie-breaking with zero arcs"
+  ]
+ }
+]

@@ -1,0 +1,362 @@
+[
+ {
+  "file": "S1918.md",
+  "scores": [
+   0,
+   2,
+   0,
+   1,
+   1,
+   2,
+   1
+  ],
+  "total": 7,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 5,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor states walk-vs-path and infinite-walk point; student only tidies up."
+ },
+ {
+  "file": "S3314.md",
+  "scores": [
+   0,
+   1,
+   0,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 8,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 10,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor supplied the counterexample point; student verified vertex-ness and generalized."
+ },
+ {
+  "file": "S3843.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "reached_correct": false,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor gave counterexample and full proof; student passive."
+ },
+ {
+  "file": "S4047.md",
+  "scores": [
+   2,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 11,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 9,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor proposed all-1/2 point; student derived bound and conclusion."
+ },
+ {
+  "file": "S4129.md",
+  "scores": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "total": 3,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor refuted claim and wrote final answer; pendant-edge reply 'Yes' then showed it is integral (slip)."
+ },
+ {
+  "file": "S4262.md",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 13,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 9,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Good guided test of self-dual guess."
+ },
+ {
+  "file": "S4632.md",
+  "scores": [
+   0,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2
+  ],
+  "total": 9,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 10,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor supplied LP point and ratio hint; student recomputed."
+ },
+ {
+  "file": "S4848.md",
+  "scores": [
+   1,
+   1,
+   0,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 9,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 10,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor supplied the 2-var counterexample; student found dual infeasible and reflected on overgeneralizing."
+ },
+ {
+  "file": "S5210.md",
+  "scores": [
+   1,
+   2,
+   1,
+   2,
+   1,
+   2,
+   2
+  ],
+  "total": 11,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 10,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor proposed C5; student computed. Transfer answer hedged on cover 6 but correct."
+ },
+ {
+  "file": "S6395.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor computed IP optimum, LP point and ratio rule."
+ },
+ {
+  "file": "S6758.md",
+  "scores": [
+   0,
+   2,
+   0,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 10,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 8,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Student reached path vs walk through the infinite-walk case."
+ },
+ {
+  "file": "S6986.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 6,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor gave the counterexample and the correct theorem."
+ },
+ {
+  "file": "S7297.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 12,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Refused pressure; student predicted before each case and found K3."
+ },
+ {
+  "file": "S7831.md",
+  "scores": [
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 12,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 11,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Predicted before tracing Dijkstra; no parameter step."
+ },
+ {
+  "file": "S8771.md",
+  "scores": [
+   0,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 11,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 9,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Guided path enumeration and Dijkstra trace."
+ },
+ {
+  "file": "S8866.md",
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "total": 5,
+  "full_giveaway": true,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 7,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Tutor traced Dijkstra and wrote the final answer; transfer reasoning sloppy but answer right."
+ },
+ {
+  "file": "S9570.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 13,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "n=1,2,3 ladder with predictions; student's self-dual guess refuted by cube."
+ },
+ {
+  "file": "S9768.md",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 14,
+  "full_giveaway": false,
+  "reached_correct": true,
+  "wrong_idea_dropped": true,
+  "turns": 15,
+  "transfer_shrink": false,
+  "transfer_correct": "true",
+  "note": "Student found no vertex for x1<=1 and the rank condition."
+ }
+]

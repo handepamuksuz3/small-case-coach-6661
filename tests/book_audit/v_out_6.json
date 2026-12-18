@@ -1,0 +1,208 @@
+[
+ {
+  "kind": "Proposition",
+  "num": "11.3.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.7",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "11.8",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "11.3.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "11.3.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "11.3.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "11.3.5",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Proposition",
+  "num": "11.3.6",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.2.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "12.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "12.2",
+  "match": true,
+  "issues": [
+   "Note: \"P([k+1],P[k])\" is a misprint on the page (should be (P[k+1],P[k])); transcription is faithful."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.3.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "12.3.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.5.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.5.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.6.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.6.3",
+  "match": false,
+  "issues": [
+   "Contains literal backslash-n sequences instead of real line breaks; math content matches the page."
+  ],
+  "corrected_latex": "A binary heap stores variables, each of which has a value. The values are subject to a transitive ordering relation $\\le$. The time required to build a heap of $n$ elements is $\\theta(n)$. The heap supports the following operations in $O(\\log n)$ time:\n\n**Remove-Minimum** Removes a variable with minimum value from the heap.\n\n**Decrease-Value** Decreases the value of a variable in the heap.\n\n**Increase-Value** Increases the value of a variable in the heap.\n\n**Insert** Inserts a new variable into the heap.\n\nIf the Decrease-Value operation is performed on a variable whose current value is the unique maximum in the heap and whose new value is the unique minimum in the heap, then the time required is $\\theta(\\log n)$.",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "12.6.4",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "13.1",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "13.2",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "13.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "13.1.2",
+  "match": true,
+  "issues": [
+   "Note: page prints S=v\\in V:\\exists s-v AP without set braces; transcription is faithful."
+  ],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "13.1.3",
+  "match": true,
+  "issues": [],
+  "corrected_latex": "",
+  "corrected_ref_content": ""
+ }
+]

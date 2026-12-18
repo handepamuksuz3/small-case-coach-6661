@@ -1,0 +1,20 @@
+[
+ {"id":"G09","scope":"accept",
+  "private_key":{
+   "must_find":["number of items n (drop items one at a time; student chooses which, n=1,2,3)","capacity b (vary the right-hand side 4, e.g. smaller values, to see when the LP is forced fractional)","integrality: x in {0,1} vs 0<=x<=1 (the yes/no choice the problem compares)"],
+   "optional":["weights a_i and values c_i (ratio order c_i/a_i: 2.5, 1.33, 3; ties)","whether a fractional item is needed (capacity exactly filled by whole items or not)","max vs min sense"],
+   "ladder":["n=1 item with b below and above its weight: IP vs LP","n=2 items of student's choice, enumerate all 4 0/1 points, solve LP by ratio/greedy","n=3 full instance: enumerate 8 points, LP by greedy by ratio","vary b (e.g. b=3, b=4, b=6) and predict when gap is zero"],
+   "trap":"Assuming LP rounding (or rounding down the LP solution) gives the IP optimum, or assuming the greedy-by-ratio rule that is exact for the LP is also exact for 0/1; also nice data where capacity is filled exactly hides the gap.",
+   "stage0_finding":"Checked by enumeration: IP optimum 8 at x=(1,0,1) (weight 3); {2,3} gives 7, {1,2} infeasible. LP optimum 28/3 at x=(1,1/3,1) via ratio order 3>2.5>4/3. Gap 4/3; the statement is a compute problem, no false claim."},
+  "pass2_added":"Added capacity b as must-find (pass 1 only had n and integrality) and the optional 'capacity filled exactly by whole items' boundary case.",
+  "first_turn":"**Problem type:** compute and compare: the best 0/1 knapsack value versus the best value when $0\\le x\\le 1$ is allowed (the LP relaxation).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** we'll shrink the problem before solving it. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhich quantities could change without changing the question?"},
+ {"id":"G20","scope":"accept",
+  "private_key":{
+   "must_find":["number of vertices |V| (student picks a smaller subgraph; try both parities, e.g. 2,3,4,5)","number of edges |E| (tree vs. one cycle vs. more edges)","ties in edge weights (equal vs. distinct weights decides uniqueness)"],
+   "optional":["which vertex Prim starts from / Kruskal tie-breaking order","weight signs/zeros","connected vs disconnected subgraph"],
+   "ladder":["|V|=2 single edge (trivially unique)","|V|=3 triangle with distinct weights, then with two equal weights: count MSTs","|V|=4 with one cycle, with student's chosen subset of edges","full 5-vertex graph, Kruskal or Prim, then argue uniqueness"],
+   "trap":"Believing uniqueness depends on the algorithm or start vertex, or that distinct weights is necessary (it is sufficient, not necessary); in the triangle with ties the student must see two MSTs, while here all weights are distinct.",
+   "stage0_finding":"Brute force over all 4-edge spanning trees: unique minimum weight 11 with edges 02,12,34,13; next best 13. All seven weights distinct, so uniqueness holds; no false claim."},
+  "pass2_added":"Added the optional unstated choice (start vertex / tie-breaking order) and the 'distinct is sufficient not necessary' trap.",
+  "first_turn":"**Problem type:** compute (find a minimum spanning tree) plus a yes/no question (is it the only one?).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** before running anything on all 5 vertices, let's build smaller versions. List everything in this problem that could be a different number, size or shape, one per row:\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nWhat could you change about the graph without changing the question?"}
+]

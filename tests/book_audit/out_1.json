@@ -1,0 +1,327 @@
+[
+ {
+  "kind": "Definition",
+  "num": "1.1",
+  "title": "Optimization Problem",
+  "page": 38,
+  "statement_latex": "Let $\\mathbf{x}\\in\\Re^n$ denote a vector of $n$ real variables. Let $f:\\Re^n\\mapsto\\Re$, $g_j:\\Re^n\\mapsto\\Re, j=1\\ldots m$ and $h_j:\\Re^n\\mapsto\\Re, j=1\\ldots m'$ be real-valued functions on the domain $\\Re^n$. Let $I\\subseteq\\{1,2,\\ldots,n\\}$ be a subset of the variable indices. The general optimization problem is\n$$\\text{minimize or maximize } f(x) \\quad \\text{subject to} \\qquad (1.4)$$\n$$g_i(x)\\ge 0:\\ 1\\le i\\le m \\qquad (1.5)$$\n$$h_i(x)=0:\\ 1\\le i\\le m' \\qquad (1.6)$$\n$$x_i \\text{ integer}:\\ i\\in I. \\qquad (1.7)$$\nFunctions $g_j,h_j$ need not be defined on the entire domain $\\Re^n$, as long as they are defined to take real values for all $\\mathbf{x}\\in\\Re^n$ that satisfy (1.7). Function $f$ does not need to be defined on the entire domain $\\Re^n$, as long as it is defined to take real values for all $\\mathbf{x}\\in\\Re^n$ that satisfy (1.5),(1.6) and (1.7).",
+  "refs": [
+   "(1.4)",
+   "(1.5)",
+   "(1.6)",
+   "(1.7)"
+  ],
+  "ref_content": "(1.4)-(1.7) are displayed inside the definition itself.",
+  "confidence": "high",
+  "notes": "Book uses fraktur R for reals; written as \\Re. Index mismatch as printed: functions indexed by j, constraints (1.5),(1.6) indexed by i."
+ },
+ {
+  "kind": "Definition",
+  "num": "1.2",
+  "title": "Optimization Terminology",
+  "page": 39,
+  "statement_latex": "Let $n,m,m',f,g_j:j=1\\ldots m,h_j:j=1\\ldots m',I$ be the components of an optimization problem as in Definition 1.1. Then the following terminology applies.\nVariable: Each $\\mathbf{x}_i: i=1,\\ldots,n$ is a variable.\nSolution: Any $\\mathbf{x}\\in\\Re^n$, that is, any set of values assigned to the variables.\nConstraint: Any of the statements from (5),(6),(7). For example, \"$g_6(\\mathbf{x})\\ge 0$,\" \"$h_5(\\mathbf{x})=0$,\" and \"$x_2$ integer\" could all be constraints.\nSatisfy, Violate: A solution $\\mathbf{x}$ satisfies a constraint if the constraint is true for $\\mathbf{x}$; otherwise $\\mathbf{x}$ violates the constraint.\nFeasible Solution: A solution that satisfies all of the constraints.\nInfeasible Solution: A solution that does not satisfy one or more of the constraints.\nFeasible Region: The set of all feasible solutions. It may be empty.\nFeasible Problem, Infeasible Problem: The optimization problem is feasible if its feasible region is not empty. Otherwise, it is infeasible.\nBetter: If minimizing, \"better\" means \"$<$\", i.e., \"strictly less than.\" If maximizing, \"better\" means \"$>$\", i.e., \"strictly greater than.\"\nWorse: If minimizing, \"$>$.\" If maximizing, \"$<$.\"\nAt least as good: Not worse.\nOptimal Solution: A solution $\\mathbf{x}^*$ is optimal if it is feasible and if $f(\\mathbf{x}^*)$ is at least as good as $f(\\mathbf{x})$ for all feasible solutions $\\mathbf{x}$.\nSuboptimal Solution: Solution $\\mathbf{x}$ is suboptimal iff there exists a feasible solution $\\mathbf{y}$ that has better objective value than $f(\\mathbf{x})$.\nObjective Function: The function $f$. For every feasible solution $\\mathbf{x}$, $f(\\mathbf{x})$ must be a real number.\nProblem Value: If an optimal solution $\\mathbf{x}^*$ exists, the value of the problem is $f(\\mathbf{x}^*)$.\nUnbounded Optimum, Unbounded Problem: A problem has unbounded optimum if for all $M\\in\\Re$ there exists a feasible solution $\\mathbf{y}$ such that $f(\\mathbf{y})$ is better than $M$. If this is the case we say the problem is unbounded. It would be more accurate but less concise to say that the problem value is unbounded.\nBounded: The problem is bounded iff it is not unbounded. Infeasible problems are by definition bounded, but are rarely called so because the term \"infeasible\" conveys more information.",
+  "refs": [
+   "(5)",
+   "(6)",
+   "(7)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Continues onto p.40. '(5),(6),(7)' printed as such; evidently means (1.5),(1.6),(1.7) of Definition 1.1."
+ },
+ {
+  "kind": "Definition",
+  "num": "1.3",
+  "title": "Submatrix",
+  "page": 52,
+  "statement_latex": "Let $A$ be a matrix with row indices $j\\in\\{1\\ldots m\\}\\equiv J$ and column indices $k\\in\\{1\\ldots n\\}\\equiv K$. Then the matrix $A'$ is a submatrix of $A$ if and only if there exist $\\phi\\ne J'\\subseteq J$ and $\\phi\\ne K'\\subseteq K$, such that $A'=A_{J',K'}$. That is, the rows of $A'$ are the rows of $A$ that have indices in $J'$, restricted to elements in columns that have indices in $K'$. Equivalently, the columns of $A'$ are the columns of $A$ that have indices in $K'$, restricted to elements in rows that have indices in $J'$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.2.1",
+  "title": "",
+  "page": 55,
+  "statement_latex": "For any matrix $M$, the dimension of the space spanned by the rows of $M$ equals the dimension of the space spanned by the columns of $M$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.4",
+  "title": "",
+  "page": 58,
+  "statement_latex": "The point $\\mathbf{x}^*$ is a local minimum (respectively maximum) of $f:\\Re^n\\mapsto\\Re$ if there exists $\\epsilon>0$ such that $||\\mathbf{x}^*-\\mathbf{x}||<\\epsilon\\Rightarrow f(\\mathbf{x}^*)\\le f(\\mathbf{x})$ (respectively $f(\\mathbf{x}^*)\\ge f(\\mathbf{x})$). A local minimum (maximum) in a minimization (maximization) problem is called a local optimum.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.5",
+  "title": "",
+  "page": 58,
+  "statement_latex": "The function $f:\\Re^n\\mapsto\\Re$ is convex if for all $\\mathbf{x}\\ne\\mathbf{y}$ and $0<\\lambda<1$, $f(\\lambda\\mathbf{x}+(1-\\lambda)\\mathbf{y})\\le\\lambda f(\\mathbf{x})+(1-\\lambda)\\mathbf{y}$. If the inequality always holds strictly $f$ is strictly convex. The function $g$ is (strictly) concave iff the function $-g$ is (strictly) convex.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "medium",
+  "notes": "As printed the right side ends in $(1-\\lambda)\\mathbf{y}$, not $(1-\\lambda)f(\\mathbf{y})$ - apparent typo in the book; transcribed as printed."
+ },
+ {
+  "kind": "Definition",
+  "num": "1.6",
+  "title": "",
+  "page": 59,
+  "statement_latex": "The epigraph of a function $f:\\Re^n\\mapsto\\Re$ is the $n+1$-dimensional set $epi(f)\\equiv\\{(\\mathbf{x},y): y\\ge f(\\mathbf{x})\\}$. Geometrically the epigraph is the set of points on or above the graph of the function $f$. Then $f$ is a convex function iff $epi(f)$ is a convex set.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.3.1",
+  "title": "",
+  "page": 61,
+  "statement_latex": "If $\\mathbf{x}^*$ is a local minimum of a convex function $f:\\Re^n\\mapsto\\Re$ and $x^*\\in S\\subseteq\\Re^n$ then $\\mathbf{x}^*$ is an optimal solution to the problem $$\\min_{x\\in S} f(x).$$",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed. S is not required to be convex (book's Reading Tip on p.62 confirms this is intentional)."
+ },
+ {
+  "kind": "Corollary",
+  "num": "1.3.2",
+  "title": "",
+  "page": 62,
+  "statement_latex": "If the function $f$ in Theorem 1.3.1 is strictly convex, then $\\mathbf{x}^*$ is the unique optimal solution.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.7",
+  "title": "Saddlepoint",
+  "page": 63,
+  "statement_latex": "Let $L(\\mathbf{x},\\boldsymbol{\\pi})$ be a real-valued function of vector variables $\\mathbf{x}$ and $\\boldsymbol{\\pi}$. The point $(\\bar{\\mathbf{x}},\\bar{\\boldsymbol{\\pi}})$ is a saddlepoint of $L$ if\n$$\\forall x,\\forall\\pi\\quad L(\\bar{x},\\pi)\\le L(\\bar{x},\\bar{\\pi})\\le L(x,\\bar{\\pi}). \\qquad (1.11)$$",
+  "refs": [
+   "(1.11)"
+  ],
+  "ref_content": "(1.11) is displayed inside the definition.",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "1.8",
+  "title": "Cost of Enforcing a Constraint",
+  "page": 67,
+  "statement_latex": "Let $v^*$ be the optimal value of an optimization problem of form (1.4),(1.5),(1.6). Select a constraint $g_j(\\mathbf{x})\\ge 0$ (or $h_j(\\mathbf{x})=0$). For $\\epsilon<0$ let $v^*(\\epsilon)$ be the optimal value of the same optimization problem except that the selected constraint is changed to $g_j(\\mathbf{x})\\ge\\epsilon$ (or $h_j(\\mathbf{x})=\\epsilon$). (The value of an infeasible problem is treated as $\\infty$.) The cost of enforcing the selected constraint is\n$$\\lim_{\\epsilon\\to 0}\\frac{v^*(\\epsilon)-v^*}{\\epsilon}$$\nif the limit exists.",
+  "refs": [
+   "(1.4)",
+   "(1.5)",
+   "(1.6)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "'For $\\epsilon<0$' as printed."
+ },
+ {
+  "kind": "Theorem",
+  "num": "1.3.4",
+  "title": "",
+  "page": 67,
+  "statement_latex": "If Algorithm 1.3.3 finds a saddlepoint $(\\bar{\\mathbf{x}},\\bar{\\pi})$ of $L$, then $\\bar{\\mathbf{x}}$ is an optimum solution and the values $\\bar{\\pi}$ equal the costs of enforcing the constraints $h_j(\\mathbf{x})=0$ at $\\bar{\\mathbf{x}}$.",
+  "refs": [
+   "Algorithm 1.3.3"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.1",
+  "title": "The Linear Programming Problem (LP)",
+  "page": 80,
+  "statement_latex": "$$\\min\\mathbf{c}\\cdot\\mathbf{x}\\ \\text{subject to}\\ A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}. \\qquad (2.1)$$",
+  "refs": [
+   "(2.1)"
+  ],
+  "ref_content": "Displayed inside the definition. Next text: $\\mathbf{x}$ is an $n$-vector, $A$ is $m\\times n$, $\\mathbf{c}$ an $n$-vector, $\\mathbf{b}$ an $m$-vector.",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.1",
+  "title": "Weak Duality",
+  "page": 82,
+  "statement_latex": "If $\\tilde{\\mathbf{x}}$ satisfies the constraints of (2.1) and $\\tilde{\\boldsymbol{\\pi}}$ satisfies the constraints of (2.2) then $$\\mathbf{c}\\cdot\\tilde{\\mathbf{x}}\\ge\\mathbf{b}\\cdot\\tilde{\\boldsymbol{\\pi}}.$$",
+  "refs": [
+   "(2.1)",
+   "(2.2)"
+  ],
+  "ref_content": "$\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.2): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $\\boldsymbol{\\pi}^T A\\le c^T;\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "2.1.2",
+  "title": "Complementary Slackness",
+  "page": 83,
+  "statement_latex": "If $\\tilde{\\mathbf{x}}$ and $\\tilde{\\boldsymbol{\\pi}}$ satisfy the conditions of Theorem 1.1, then the following two statements are equivalent:\n1. $\\mathbf{c}\\cdot\\tilde{\\mathbf{x}}=\\mathbf{b}\\cdot\\tilde{\\boldsymbol{\\pi}}$;\n2. Complementary slackness:\n$$\\text{for all } i:\\ \\tilde{\\mathbf{x}}_i(\\mathbf{c}_i-A_{i,:}^T\\tilde{\\boldsymbol{\\pi}})=0, \\quad \\text{and} \\quad \\text{for all } j,\\ (\\mathbf{b}_j-A_{j,:}\\tilde{\\mathbf{x}})\\tilde{\\boldsymbol{\\pi}}_j=0, \\qquad (2.13)$$\nand either of these statements implies that $\\tilde{\\mathbf{x}}$ and $\\tilde{\\boldsymbol{\\pi}}$ are optimal.",
+  "refs": [
+   "Theorem 1.1",
+   "(2.13)"
+  ],
+  "ref_content": "(2.13) is displayed inside the corollary.",
+  "confidence": "high",
+  "notes": "'Theorem 1.1' as printed; refers to Weak Duality (Theorem 2.1.1) under old numbering. Bold/plain on c_i, b_j hard to distinguish at this resolution."
+ },
+ {
+  "kind": "Definition",
+  "num": "2.2",
+  "title": "Slack, Complementary Slackness",
+  "page": 83,
+  "statement_latex": "A constraint $g(\\mathbf{x})\\ge 0$ is slack at $\\tilde{\\mathbf{x}}$ if $g(\\tilde{\\mathbf{x}})>0$. Hence $A_{j,:}\\mathbf{x}\\ge\\mathbf{b}_j$ is slack at $\\tilde{\\mathbf{x}}$ if $A_{j,:}\\tilde{\\mathbf{x}}>\\mathbf{b}_j$, and the constraint $\\boldsymbol{\\pi}_j\\ge 0$ is slack at $\\tilde{\\boldsymbol{\\pi}}$ if $\\tilde{\\boldsymbol{\\pi}}_j>0$. A pair of primal and dual solutions $\\tilde{\\mathbf{x}},\\tilde{\\boldsymbol{\\pi}}$ to the pair of LPs (2.1),(2.2) satisfies complementary slackness if\n$$\\forall j\\,\\{A_{j,:}\\tilde{x}=\\mathbf{b}_j \\text{ or } \\tilde{\\pi}_j=0\\}$$\n$$\\text{and } \\forall i\\,\\{\\tilde{x}_i=0 \\text{ or } (A^T)i,:\\tilde{\\pi}=c_i\\}.$$",
+  "refs": [
+   "(2.1)",
+   "(2.2)"
+  ],
+  "ref_content": "$\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.2): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $\\boldsymbol{\\pi}^T A\\le c^T;\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "medium",
+  "notes": "Printed as '$A_j,:\\tilde x$' and '$(A^T)i,:\\tilde\\pi$' with misplaced subscripts; kept close to print. Small font."
+ },
+ {
+  "kind": "Corollary",
+  "num": "1.2",
+  "title": "",
+  "page": 84,
+  "statement_latex": "[unreadable]",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "low",
+  "notes": "No labelled 'Corollary 1.2' statement appears on p.84 (or pp.83, 85). p.84 only refers to 'Corollary 1.2' in text (Example 2.2, and 'Combining Theorem 1.3 with Corollary 1.2...'); this is old numbering, apparently for Corollary 2.1.2 (Complementary Slackness). Not transcribed; do not use."
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.3",
+  "title": "Strong Duality",
+  "page": 84,
+  "statement_latex": "If the primal (2.1) and dual (2.2) both have feasible solutions, then they have optimal solutions $\\tilde{\\mathbf{x}}$ and $\\tilde{\\boldsymbol{\\pi}}$ with equal objective function values $\\mathbf{c}\\cdot\\tilde{\\mathbf{x}}=\\mathbf{b}\\cdot\\tilde{\\boldsymbol{\\pi}}$.",
+  "refs": [
+   "(2.1)",
+   "(2.2)"
+  ],
+  "ref_content": "$\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.2): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $\\boldsymbol{\\pi}^T A\\le c^T;\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "2.1.4",
+  "title": "Strong Duality and Complementary Slackness",
+  "page": 84,
+  "statement_latex": "If $\\tilde{\\mathbf{x}}$ satisfies the constraints of (2.1) and $\\tilde{\\boldsymbol{\\pi}}$ satisfies the constraints of (2.2) then the following three statements are equivalent:\n1. $\\tilde{\\mathbf{x}}$ and $\\tilde{\\boldsymbol{\\pi}}$ are optimal in the primal and dual, respectively.\n2. $\\mathbf{c}\\cdot\\tilde{\\mathbf{x}}=\\mathbf{b}\\cdot\\tilde{\\boldsymbol{\\pi}}$.\n3. The pair $\\tilde{\\mathbf{x}},\\tilde{\\boldsymbol{\\pi}}$ satisfies complementary slackness.",
+  "refs": [
+   "(2.1)",
+   "(2.2)"
+  ],
+  "ref_content": "$\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.2): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $\\boldsymbol{\\pi}^T A\\le c^T;\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "2.3",
+  "title": "Strict Complementary Slackness",
+  "page": 86,
+  "statement_latex": "The pair of solutions $\\mathbf{x}$ and $\\boldsymbol{\\pi}$ of the primal (2.1) and dual (2.3) respectively satisfy strict complementary slackness iff for all $i$ exactly one of $\\mathbf{x}_i,\\ \\mathbf{c}_i-A_{:,i}\\cdot\\boldsymbol{\\pi}$ is nonzero, and for all $j$ exactly one of $A_{j,:}\\mathbf{x}-\\mathbf{b}_j,\\ \\boldsymbol{\\pi}_j$ is nonzero.",
+  "refs": [
+   "(2.1)",
+   "(2.3)"
+  ],
+  "ref_content": "$\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.3): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $A^T\\boldsymbol{\\pi}\\le\\mathbf{c};\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "high",
+  "notes": "Small font."
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.5",
+  "title": "",
+  "page": 86,
+  "statement_latex": "If primal (2.1) and dual (2.3) are both feasible, there exists a pair $\\mathbf{x}^*,\\boldsymbol{\\pi}^*$ of optimal solutions to the primal and dual respectively that satisfies strict complementary slackness.",
+  "refs": [
+   "(2.1)",
+   "(2.3)"
+  ],
+  "ref_content": "$\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.3): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $A^T\\boldsymbol{\\pi}\\le\\mathbf{c};\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "2.1.6",
+  "title": "",
+  "page": 88,
+  "statement_latex": "The weak duality Theorem 1.1 applies to the primal-dual pair (2.15),(2.16).",
+  "refs": [
+   "Theorem 1.1",
+   "(2.15)",
+   "(2.16)"
+  ],
+  "ref_content": "(2.16): $\\max\\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $A^T\\boldsymbol{\\pi}=\\mathbf{c};\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$. (2.15) not on opened pages; it is the primal whose transformed form is shown at top of p.88 (free-variable form, $\\mathbf{x}=\\mathbf{x}^+-\\mathbf{x}^-$).",
+  "confidence": "high",
+  "notes": "'Theorem 1.1' = Weak Duality (Theorem 2.1.1) under old numbering. Unboxed."
+ },
+ {
+  "kind": "Theorem",
+  "num": "2.1.7",
+  "title": "",
+  "page": 88,
+  "statement_latex": "Let (P) denote a minimization primal LP and let (D) denote its maximization dual. Then the objective function value of any feasible solution to (P) is greater than or equal to the objective function value of any feasible solution to (D).",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed."
+ },
+ {
+  "kind": "Definition",
+  "num": "2.4",
+  "title": "Slack Variables",
+  "page": 88,
+  "statement_latex": "The vector of slack variables for primal constraints $A\\mathbf{x}\\ge\\mathbf{b}$ (2.1), and the vector of slack variables for dual constraints $A^T\\boldsymbol{\\pi}\\le\\mathbf{c}$ (2.3) are, respectively,\n$$\\mathbf{x}\\equiv A\\mathbf{x}-\\mathbf{b},\\ \\text{making } \\mathbf{x}\\ge 0 \\text{ equivalent to } A\\mathbf{x}\\ge\\mathbf{b}. \\qquad (2.17)$$\n$$\\hat{\\pi}\\equiv\\mathbf{c}-A^T\\pi,\\ \\text{making } \\hat{\\pi}\\ge 0 \\text{ equivalent to } A^T\\pi\\le\\mathbf{c}. \\qquad (2.18)$$\nIn these terms, complementary slackness (2.13) is\n$$x_i\\hat{\\pi}_i=0 \\quad \\text{for all } i \\quad \\text{and} \\quad \\hat{x}_j\\pi_j=0 \\quad \\text{for all } j.$$",
+  "refs": [
+   "(2.1)",
+   "(2.3)",
+   "(2.13)",
+   "(2.17)",
+   "(2.18)"
+  ],
+  "ref_content": "(2.17),(2.18) displayed inside. $\\min \\mathbf{c}\\cdot\\mathbf{x}$ subject to $A\\mathbf{x}\\ge\\mathbf{b};\\ \\mathbf{x}\\ge\\mathbf{0}$. (2.1) (2.3): $\\max \\mathbf{b}\\cdot\\boldsymbol{\\pi}$ subject to $A^T\\boldsymbol{\\pi}\\le\\mathbf{c};\\ \\boldsymbol{\\pi}\\ge\\mathbf{0}$",
+  "confidence": "medium",
+  "notes": "In (2.17) the left-hand slack vector is printed without a visible hat ($\\mathbf{x}\\equiv A\\mathbf{x}-\\mathbf{b}$, 'making $\\mathbf{x}\\ge0$'); the later line uses $\\hat{x}_j$, so the hat is likely lost in print/rendering. Transcribed as printed; tutor should read it as $\\hat{\\mathbf{x}}$."
+ },
+ {
+  "kind": "Definition",
+  "num": "2.5",
+  "title": "Binding, Tight",
+  "page": 92,
+  "statement_latex": "A constraint is binding or tight at $\\mathbf{y}$ if it holds with equality at $\\mathbf{y}$. By definition, an equality constraint is not binding at $\\mathbf{y}$ iff it is violated at $\\mathbf{y}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ }
+]

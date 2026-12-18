@@ -1,0 +1,1172 @@
+[
+{
+"kind": "Definition",
+"num": "1.1",
+"section": "1.1 Optimization Problems",
+"page": 38
+},
+{
+"kind": "Definition",
+"num": "1.2",
+"section": "1.1 Optimization Problems",
+"page": 39
+},
+{
+"kind": "Definition",
+"num": "1.3",
+"section": "1.2.4 Duality in Sudoku",
+"page": 52
+},
+{
+"kind": "Theorem",
+"num": "1.2.1",
+"section": "1.2.5 Duality in Matrices",
+"page": 55
+},
+{
+"kind": "Definition",
+"num": "1.4",
+"section": "1.3 General Approaches to Solving Optimization Problems",
+"page": 58
+},
+{
+"kind": "Definition",
+"num": "1.5",
+"section": "1.3 General Approaches to Solving Optimization Problems",
+"page": 58
+},
+{
+"kind": "Definition",
+"num": "1.6",
+"section": "1.3 General Approaches to Solving Optimization Problems",
+"page": 59
+},
+{
+"kind": "Theorem",
+"num": "1.3.1",
+"section": "1.3 General Approaches to Solving Optimization Problems",
+"page": 61
+},
+{
+"kind": "Corollary",
+"num": "1.3.2",
+"section": "1.3 General Approaches to Solving Optimization Problems",
+"page": 62
+},
+{
+"kind": "Definition",
+"num": "1.7",
+"section": "1.3.1 Saddlepoints and Lagrange\u2019s Method",
+"page": 63
+},
+{
+"kind": "Definition",
+"num": "1.8",
+"section": "1.3.1 Saddlepoints and Lagrange\u2019s Method",
+"page": 67
+},
+{
+"kind": "Theorem",
+"num": "1.3.4",
+"section": "1.3.1 Saddlepoints and Lagrange\u2019s Method",
+"page": 67
+},
+{
+"kind": "Definition",
+"num": "2.1",
+"section": "2.1 What is Linear Programming?",
+"page": 80
+},
+{
+"kind": "Theorem",
+"num": "2.1.1",
+"section": "2.1 What is Linear Programming?",
+"page": 82
+},
+{
+"kind": "Corollary",
+"num": "2.1.2",
+"section": "2.1 What is Linear Programming?",
+"page": 83
+},
+{
+"kind": "Definition",
+"num": "2.2",
+"section": "2.1 What is Linear Programming?",
+"page": 83
+},
+{
+"kind": "Corollary",
+"num": "1.2",
+"section": "2.1 What is Linear Programming?",
+"page": 84
+},
+{
+"kind": "Theorem",
+"num": "2.1.3",
+"section": "2.1 What is Linear Programming?",
+"page": 84
+},
+{
+"kind": "Corollary",
+"num": "2.1.4",
+"section": "2.1 What is Linear Programming?",
+"page": 84
+},
+{
+"kind": "Definition",
+"num": "2.3",
+"section": "2.1 What is Linear Programming?",
+"page": 86
+},
+{
+"kind": "Theorem",
+"num": "2.1.5",
+"section": "2.1 What is Linear Programming?",
+"page": 86
+},
+{
+"kind": "Corollary",
+"num": "2.1.6",
+"section": "2.1.1 Symmetry and Alternative Forms",
+"page": 88
+},
+{
+"kind": "Theorem",
+"num": "2.1.7",
+"section": "2.1.1 Symmetry and Alternative Forms",
+"page": 88
+},
+{
+"kind": "Definition",
+"num": "2.4",
+"section": "2.1.1 Symmetry and Alternative Forms",
+"page": 88
+},
+{
+"kind": "Definition",
+"num": "2.5",
+"section": "2.2 Visualizing LP",
+"page": 92
+},
+{
+"kind": "Definition",
+"num": "2.6",
+"section": "2.2 Visualizing LP",
+"page": 93
+},
+{
+"kind": "Definition",
+"num": "3.1",
+"section": "3.4 More Examples of LP Formulation",
+"page": 137
+},
+{
+"kind": "Theorem",
+"num": "7.1.1",
+"section": "3.6 Shadow Prices",
+"page": 152
+},
+{
+"kind": "Definition",
+"num": "4.1",
+"section": "3.8 Problems",
+"page": 166
+},
+{
+"kind": "Definition",
+"num": "4.2",
+"section": "3.8 Problems",
+"page": 166
+},
+{
+"kind": "Definition",
+"num": "4.3",
+"section": "3.8 Problems",
+"page": 166
+},
+{
+"kind": "Definition",
+"num": "4.4",
+"section": "3.8 Problems",
+"page": 167
+},
+{
+"kind": "Definition",
+"num": "4.5",
+"section": "3.8 Problems",
+"page": 167
+},
+{
+"kind": "Proposition",
+"num": "4.0.1",
+"section": "3.8 Problems",
+"page": 167
+},
+{
+"kind": "Theorem",
+"num": "4.1.1",
+"section": "4.1 Separation",
+"page": 168
+},
+{
+"kind": "Theorem",
+"num": "4.2.1",
+"section": "4.2 Fourier-Motzkin Elimination",
+"page": 172
+},
+{
+"kind": "Definition",
+"num": "4.6",
+"section": "4.2 Fourier-Motzkin Elimination",
+"page": 174
+},
+{
+"kind": "Theorem",
+"num": "4.2.2",
+"section": "4.2 Fourier-Motzkin Elimination",
+"page": 174
+},
+{
+"kind": "Corollary",
+"num": "4.2",
+"section": "4.2 Fourier-Motzkin Elimination",
+"page": 174
+},
+{
+"kind": "Theorem",
+"num": "4.3.1",
+"section": "4.3 Theorems of the Alternative",
+"page": 175
+},
+{
+"kind": "Theorem",
+"num": "4.3.2",
+"section": "4.3 Theorems of the Alternative",
+"page": 176
+},
+{
+"kind": "Corollary",
+"num": "4.3",
+"section": "4.3 Theorems of the Alternative",
+"page": 176
+},
+{
+"kind": "Definition",
+"num": "4.7",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 177
+},
+{
+"kind": "Proposition",
+"num": "4.4.1",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 177
+},
+{
+"kind": "Definition",
+"num": "4.8",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 179
+},
+{
+"kind": "Proposition",
+"num": "4.4.2",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 179
+},
+{
+"kind": "Definition",
+"num": "4.9",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 179
+},
+{
+"kind": "Proposition",
+"num": "4.4.3",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 179
+},
+{
+"kind": "Corollary",
+"num": "4.4",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 179
+},
+{
+"kind": "Theorem",
+"num": "4.4.5",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 180
+},
+{
+"kind": "Definition",
+"num": "4.10",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 180
+},
+{
+"kind": "Theorem",
+"num": "4.4.7",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 181
+},
+{
+"kind": "Theorem",
+"num": "4.4.8",
+"section": "4.4 Extreme Points and Optimal Solutions",
+"page": 181
+},
+{
+"kind": "Theorem",
+"num": "4.5.1",
+"section": "4.5 Two Ways to Represent Polyhedra",
+"page": 183
+},
+{
+"kind": "Theorem",
+"num": "4.5.2",
+"section": "4.5 Two Ways to Represent Polyhedra",
+"page": 184
+},
+{
+"kind": "Theorem",
+"num": "4.5.3",
+"section": "4.5 Two Ways to Represent Polyhedra",
+"page": 184
+},
+{
+"kind": "Definition",
+"num": "4.11",
+"section": "4.5 Two Ways to Represent Polyhedra",
+"page": 185
+},
+{
+"kind": "Corollary",
+"num": "4.5.4",
+"section": "4.5 Two Ways to Represent Polyhedra",
+"page": 185
+},
+{
+"kind": "Definition",
+"num": "4.12",
+"section": "4.5 Two Ways to Represent Polyhedra",
+"page": 185
+},
+{
+"kind": "Theorem",
+"num": "5.1.1",
+"section": "5.1 The Simplex Method",
+"page": 204
+},
+{
+"kind": "Theorem",
+"num": "5.1.2",
+"section": "5.1 The Simplex Method",
+"page": 206
+},
+{
+"kind": "Theorem",
+"num": "1.2",
+"section": "5.1 The Simplex Method",
+"page": 55
+},
+{
+"kind": "Theorem",
+"num": "5.2.1",
+"section": "5.2.1 The Perturbation/Lexicographic Method",
+"page": 210
+},
+{
+"kind": "Theorem",
+"num": "5.2.2",
+"section": "5.2.1 The Perturbation/Lexicographic Method",
+"page": 211
+},
+{
+"kind": "Theorem",
+"num": "5.2.3",
+"section": "5.2.2 Bland\u2019s Rule",
+"page": 212
+},
+{
+"kind": "Theorem",
+"num": "7.4.1",
+"section": "7.4 Parametric Programming",
+"page": 304
+},
+{
+"kind": "Theorem",
+"num": "8.1.1",
+"section": "8.1.1 Variants of Theorems of the Alternative and Strong Duality",
+"page": 322
+},
+{
+"kind": "Theorem",
+"num": "8.1.2",
+"section": "8.1.1 Variants of Theorems of the Alternative and Strong Duality",
+"page": 323
+},
+{
+"kind": "Theorem",
+"num": "8.1.3",
+"section": "8.1.1 Variants of Theorems of the Alternative and Strong Duality",
+"page": 327
+},
+{
+"kind": "Theorem",
+"num": "8.1.4",
+"section": "8.1.4 Helly\u2019s Theorem \u2013 A Hiking Trail on Mount Duality",
+"page": 330
+},
+{
+"kind": "Corollary",
+"num": "8.1.5",
+"section": "8.1.4 Helly\u2019s Theorem \u2013 A Hiking Trail on Mount Duality",
+"page": 330
+},
+{
+"kind": "Theorem",
+"num": "8.1.6",
+"section": "8.1.4 Helly\u2019s Theorem \u2013 A Hiking Trail on Mount Duality",
+"page": 331
+},
+{
+"kind": "Corollary",
+"num": "8.1.7",
+"section": "8.1.4 Helly\u2019s Theorem \u2013 A Hiking Trail on Mount Duality",
+"page": 331
+},
+{
+"kind": "Theorem",
+"num": "8.1.8",
+"section": "8.1.4 Helly\u2019s Theorem \u2013 A Hiking Trail on Mount Duality",
+"page": 332
+},
+{
+"kind": "Proposition",
+"num": "8.1.9",
+"section": "8.1.5 Separation Characterization of Convexity",
+"page": 332
+},
+{
+"kind": "Theorem",
+"num": "8.1.10",
+"section": "8.1.5 Separation Characterization of Convexity",
+"page": 332
+},
+{
+"kind": "Theorem",
+"num": "8.1.11",
+"section": "8.1.5 Separation Characterization of Convexity",
+"page": 333
+},
+{
+"kind": "Definition",
+"num": "8.1",
+"section": "8.2.1 Affine Independence and Dimension",
+"page": 336
+},
+{
+"kind": "Definition",
+"num": "8.2",
+"section": "8.2.1 Affine Independence and Dimension",
+"page": 336
+},
+{
+"kind": "Lemma",
+"num": "8.2.1",
+"section": "8.2.1 Affine Independence and Dimension",
+"page": 337
+},
+{
+"kind": "Definition",
+"num": "8.3",
+"section": "8.2.2 Faces and Facets",
+"page": 337
+},
+{
+"kind": "Theorem",
+"num": "8.2.2",
+"section": "8.2.2 Faces and Facets",
+"page": 338
+},
+{
+"kind": "Corollary",
+"num": "8.2.3",
+"section": "8.2.2 Faces and Facets",
+"page": 338
+},
+{
+"kind": "Definition",
+"num": "8.4",
+"section": "8.2.2 Faces and Facets",
+"page": 339
+},
+{
+"kind": "Lemma",
+"num": "8.2.4",
+"section": "8.2.2 Faces and Facets",
+"page": 339
+},
+{
+"kind": "Theorem",
+"num": "8.2.5",
+"section": "8.2.2 Faces and Facets",
+"page": 339
+},
+{
+"kind": "Corollary",
+"num": "8.2.6",
+"section": "8.2.2 Faces and Facets",
+"page": 339
+},
+{
+"kind": "Theorem",
+"num": "8.2.7",
+"section": "8.2.2 Faces and Facets",
+"page": 340
+},
+{
+"kind": "Definition",
+"num": "8.5",
+"section": "8.4 Polarity",
+"page": 346
+},
+{
+"kind": "Theorem",
+"num": "8.4.1",
+"section": "8.4 Polarity",
+"page": 346
+},
+{
+"kind": "Corollary",
+"num": "8.4.2",
+"section": "8.4 Polarity",
+"page": 346
+},
+{
+"kind": "Corollary",
+"num": "8.4.3",
+"section": "8.4 Polarity",
+"page": 347
+},
+{
+"kind": "Definition",
+"num": "9.1",
+"section": "8.5 Problems",
+"page": 353
+},
+{
+"kind": "Definition",
+"num": "9.2",
+"section": "9.1 Running Time of Algorithms",
+"page": 355
+},
+{
+"kind": "Definition",
+"num": "9.3",
+"section": "9.1 Running Time of Algorithms",
+"page": 358
+},
+{
+"kind": "Definition",
+"num": "9.4",
+"section": "9.1 Running Time of Algorithms",
+"page": 359
+},
+{
+"kind": "Definition",
+"num": "9.5",
+"section": "9.1 Running Time of Algorithms",
+"page": 360
+},
+{
+"kind": "Theorem",
+"num": "9.2.2",
+"section": "9.2.1 The Euclidean Algorithm for Greatest Common Divisor",
+"page": 361
+},
+{
+"kind": "Theorem",
+"num": "9.2.3",
+"section": "9.2.4 Linear Equations and Matrices",
+"page": 364
+},
+{
+"kind": "Lemma",
+"num": "9.2.4",
+"section": "9.2.4 Linear Equations and Matrices",
+"page": 366
+},
+{
+"kind": "Definition",
+"num": "9.6",
+"section": "9.2.4 Linear Equations and Matrices",
+"page": 367
+},
+{
+"kind": "Definition",
+"num": "9.7",
+"section": "9.3 Heaps",
+"page": 372
+},
+{
+"kind": "Definition",
+"num": "9.8",
+"section": "9.3 Heaps",
+"page": 374
+},
+{
+"kind": "Theorem",
+"num": "9.3.1",
+"section": "9.3 Heaps",
+"page": 375
+},
+{
+"kind": "Theorem",
+"num": "9.3.2",
+"section": "9.3 Heaps",
+"page": 376
+},
+{
+"kind": "Theorem",
+"num": "10.1.1",
+"section": "10.1.1 Derivation of the Klee-Minty Example",
+"page": 392
+},
+{
+"kind": "Corollary",
+"num": "10.1.2",
+"section": "10.1.1 Derivation of the Klee-Minty Example",
+"page": 392
+},
+{
+"kind": "Lemma",
+"num": "10.2.1",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 395
+},
+{
+"kind": "Corollary",
+"num": "10.2.2",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 395
+},
+{
+"kind": "Lemma",
+"num": "10.2.3",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 395
+},
+{
+"kind": "Lemma",
+"num": "10.2.4",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 396
+},
+{
+"kind": "Lemma",
+"num": "10.2.5",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 396
+},
+{
+"kind": "Theorem",
+"num": "10.2.6",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 397
+},
+{
+"kind": "Theorem",
+"num": "10.2.7",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 399
+},
+{
+"kind": "Theorem",
+"num": "10.2.8",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 401
+},
+{
+"kind": "Corollary",
+"num": "10.2.9",
+"section": "10.2 Complexity of Linear Programming: The Ellipsoid",
+"page": 401
+},
+{
+"kind": "Definition",
+"num": "10.1",
+"section": "10.2.1 Polynomial Equivalence of Separation and Optimization",
+"page": 402
+},
+{
+"kind": "Definition",
+"num": "11.1",
+"section": "10.3 Problems",
+"page": 409
+},
+{
+"kind": "Definition",
+"num": "11.2",
+"section": "11.2 Integrality and Duality",
+"page": 420
+},
+{
+"kind": "Proposition",
+"num": "11.2.1",
+"section": "11.2 Integrality and Duality",
+"page": 420
+},
+{
+"kind": "Definition",
+"num": "11.3",
+"section": "11.2 Integrality and Duality",
+"page": 421
+},
+{
+"kind": "Theorem",
+"num": "11.2.2",
+"section": "11.2 Integrality and Duality",
+"page": 422
+},
+{
+"kind": "Theorem",
+"num": "11.2.3",
+"section": "11.2 Integrality and Duality",
+"page": 423
+},
+{
+"kind": "Corollary",
+"num": "11.2.4",
+"section": "11.2 Integrality and Duality",
+"page": 423
+},
+{
+"kind": "Definition",
+"num": "11.4",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 424
+},
+{
+"kind": "Proposition",
+"num": "11.3.1",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 424
+},
+{
+"kind": "Definition",
+"num": "11.5",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 424
+},
+{
+"kind": "Definition",
+"num": "11.6",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 425
+},
+{
+"kind": "Definition",
+"num": "11.7",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 425
+},
+{
+"kind": "Definition",
+"num": "11.8",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 426
+},
+{
+"kind": "Proposition",
+"num": "11.3.2",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 426
+},
+{
+"kind": "Proposition",
+"num": "11.3.3",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 427
+},
+{
+"kind": "Proposition",
+"num": "11.3.4",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 427
+},
+{
+"kind": "Theorem",
+"num": "11.3.5",
+"section": "11.3.1 Preliminary Graph Concepts",
+"page": 427
+},
+{
+"kind": "Proposition",
+"num": "11.3.6",
+"section": "11.3.2 Every Basis is a Spanning Tree",
+"page": 429
+},
+{
+"kind": "Theorem",
+"num": "12.2.2",
+"section": "12.2 Acyclic Graphs",
+"page": 453
+},
+{
+"kind": "Definition",
+"num": "12.1",
+"section": "12.3 The Principle of Optimality",
+"page": 454
+},
+{
+"kind": "Definition",
+"num": "12.2",
+"section": "12.3 The Principle of Optimality",
+"page": 455
+},
+{
+"kind": "Theorem",
+"num": "12.3.1",
+"section": "12.3 The Principle of Optimality",
+"page": 455
+},
+{
+"kind": "Corollary",
+"num": "12.3.2",
+"section": "12.3 The Principle of Optimality",
+"page": 455
+},
+{
+"kind": "Theorem",
+"num": "12.5.2",
+"section": "12.5 Shortest Paths in Graphs That Might Have Negative Cycles",
+"page": 464
+},
+{
+"kind": "Theorem",
+"num": "12.5.4",
+"section": "12.5 Shortest Paths in Graphs That Might Have Negative Cycles",
+"page": 466
+},
+{
+"kind": "Theorem",
+"num": "12.6.2",
+"section": "12.6 Dijkstra\u2019s Algorithm for Graphs with Nonnegative Costs",
+"page": 468
+},
+{
+"kind": "Theorem",
+"num": "12.6.3",
+"section": "12.6.1 Running Time of Dijkstra\u2019s Algorithm",
+"page": 471
+},
+{
+"kind": "Theorem",
+"num": "12.6.4",
+"section": "12.6.1 Running Time of Dijkstra\u2019s Algorithm",
+"page": 472
+},
+{
+"kind": "Definition",
+"num": "13.1",
+"section": "12.7 Problems",
+"page": 480
+},
+{
+"kind": "Definition",
+"num": "13.2",
+"section": "13.1 Ford and Fulkerson\u2019s Augmenting Path Algorithm",
+"page": 481
+},
+{
+"kind": "Definition",
+"num": "13.3",
+"section": "13.1 Ford and Fulkerson\u2019s Augmenting Path Algorithm",
+"page": 483
+},
+{
+"kind": "Theorem",
+"num": "13.1.2",
+"section": "13.1 Ford and Fulkerson\u2019s Augmenting Path Algorithm",
+"page": 484
+},
+{
+"kind": "Corollary",
+"num": "13.1.3",
+"section": "13.1 Ford and Fulkerson\u2019s Augmenting Path Algorithm",
+"page": 485
+},
+{
+"kind": "Theorem",
+"num": "13.2.1",
+"section": "13.2 The Edmonds-Karp Modifications to the Ford-",
+"page": 486
+},
+{
+"kind": "Corollary",
+"num": "13.2.2",
+"section": "13.2 The Edmonds-Karp Modifications to the Ford-",
+"page": 486
+},
+{
+"kind": "Corollary",
+"num": "13.2.3",
+"section": "13.2 The Edmonds-Karp Modifications to the Ford-",
+"page": 486
+},
+{
+"kind": "Lemma",
+"num": "13.2.4",
+"section": "13.2 The Edmonds-Karp Modifications to the Ford-",
+"page": 487
+},
+{
+"kind": "Theorem",
+"num": "13.2.5",
+"section": "13.2 The Edmonds-Karp Modifications to the Ford-",
+"page": 489
+},
+{
+"kind": "Lemma",
+"num": "13.2.6",
+"section": "13.2 The Edmonds-Karp Modifications to the Ford-",
+"page": 489
+},
+{
+"kind": "Corollary",
+"num": "13.4.1",
+"section": "13.4 Maximum Flow as a Linear Program",
+"page": 495
+},
+{
+"kind": "Theorem",
+"num": "13.4.2",
+"section": "13.4.1 Max Flow Min Cut",
+"page": 496
+},
+{
+"kind": "Theorem",
+"num": "13.4.3",
+"section": "13.4.2 Bipartite Matching",
+"page": 502
+},
+{
+"kind": "Theorem",
+"num": "13.4.4",
+"section": "13.4.3 K\u00f6enig-Egerv\u00e1ry Theorem",
+"page": 503
+},
+{
+"kind": "Theorem",
+"num": "13.4.5",
+"section": "13.4.4 Dilworth\u2019s Theorem",
+"page": 505
+},
+{
+"kind": "Theorem",
+"num": "13.4.6",
+"section": "13.4.4 Dilworth\u2019s Theorem",
+"page": 507
+},
+{
+"kind": "Definition",
+"num": "14.1",
+"section": "14.1 Introduction",
+"page": 514
+},
+{
+"kind": "Lemma",
+"num": "14.7.1",
+"section": "14.7.4 Gadgets: Transforming 3-SAT to 3-coloring",
+"page": 557
+},
+{
+"kind": "Theorem",
+"num": "15.3.1",
+"section": "15.3.2 Facets",
+"page": 622
+},
+{
+"kind": "Definition",
+"num": "16.1",
+"section": "15.6 Problems",
+"page": 637
+},
+{
+"kind": "Definition",
+"num": "16.2",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 641
+},
+{
+"kind": "Proposition",
+"num": "16.1.1",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 641
+},
+{
+"kind": "Theorem",
+"num": "16.1.2",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 642
+},
+{
+"kind": "Definition",
+"num": "16.3",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 642
+},
+{
+"kind": "Theorem",
+"num": "16.1.3",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 642
+},
+{
+"kind": "Definition",
+"num": "16.4",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 642
+},
+{
+"kind": "Theorem",
+"num": "16.1.4",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 642
+},
+{
+"kind": "Theorem",
+"num": "16.1.5",
+"section": "16.1 Multivariate Calculus Prerequisites",
+"page": 642
+},
+{
+"kind": "Definition",
+"num": "16.5",
+"section": "16.2.1 Global Optimization: A Cursory Look",
+"page": 649
+},
+{
+"kind": "Proposition",
+"num": "16.2.1",
+"section": "16.2.1 Global Optimization: A Cursory Look",
+"page": 649
+},
+{
+"kind": "Proposition",
+"num": "16.2.2",
+"section": "16.2.1 Global Optimization: A Cursory Look",
+"page": 649
+},
+{
+"kind": "Theorem",
+"num": "16.2.3",
+"section": "16.2.1 Global Optimization: A Cursory Look",
+"page": 650
+},
+{
+"kind": "Theorem",
+"num": "17.2.5",
+"section": "17.2.1 Newton\u2019s Method in Higher Dimensions",
+"page": 661
+},
+{
+"kind": "Theorem",
+"num": "18.2.1",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 674
+},
+{
+"kind": "Theorem",
+"num": "18.2.2",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 676
+},
+{
+"kind": "Corollary",
+"num": "18.2.3",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 676
+},
+{
+"kind": "Theorem",
+"num": "18.2.4",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 677
+},
+{
+"kind": "Lemma",
+"num": "18.2.5",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 677
+},
+{
+"kind": "Lemma",
+"num": "18.2.6",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 678
+},
+{
+"kind": "Theorem",
+"num": "18.2.8",
+"section": "18.2 Logarithmic Barrier and the Central Path",
+"page": 687
+},
+{
+"kind": "Definition",
+"num": "19.1",
+"section": "19.2 Point Set Topology",
+"page": 701
+},
+{
+"kind": "Definition",
+"num": "19.2",
+"section": "19.2 Point Set Topology",
+"page": 701
+},
+{
+"kind": "Definition",
+"num": "19.4",
+"section": "19.2 Point Set Topology",
+"page": 704
+},
+{
+"kind": "Definition",
+"num": "19.5",
+"section": "19.2 Point Set Topology",
+"page": 704
+},
+{
+"kind": "Definition",
+"num": "19.6",
+"section": "19.2 Point Set Topology",
+"page": 705
+},
+{
+"kind": "Theorem",
+"num": "19.2.1",
+"section": "19.2 Point Set Topology",
+"page": 705
+},
+{
+"kind": "Theorem",
+"num": "19.2.2",
+"section": "19.2 Point Set Topology",
+"page": 705
+},
+{
+"kind": "Theorem",
+"num": "19.2.3",
+"section": "19.2 Point Set Topology",
+"page": 705
+},
+{
+"kind": "Corollary",
+"num": "19.2.4",
+"section": "19.2 Point Set Topology",
+"page": 705
+}
+]

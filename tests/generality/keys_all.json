@@ -1,0 +1,927 @@
+[
+ {
+  "id": "G01",
+  "category": "altered",
+  "topic": "LP geometry",
+  "statement": "Let $P=\\{x\\in[0,1]^3: x_1+x_2+x_3\\le 3/2\\}$. Prove or disprove: every vertex of $P$ is a $0/1$ vector.",
+  "truth": "false",
+  "must_find": [
+   "dimension n (1, 2, then 3)",
+   "right-hand side of the sum constraint: integer vs fractional"
+  ],
+  "optional": [
+   "right-hand side 2"
+  ],
+  "smallest_revealing_case": "Vertex $(1,1/2,0)$: tight at $x_1=1$, $x_3=0$, $x_1+x_2+x_3=3/2$.",
+  "insight": "A non-integer right-hand side on the sum cut creates fractional vertices.",
+  "trap": "With right-hand side 2 (the classic version) all vertices are integral, so integer right-hand sides mislead.",
+  "verified": "checks G01: vertex enumeration finds (1,1/2,0); rhs 2 gives only integral vertices.",
+  "must_find_orig": [
+   "dimension n=3",
+   "right-hand side 3/2"
+  ]
+ },
+ {
+  "id": "G02",
+  "category": "altered",
+  "topic": "total unimodularity",
+  "statement": "A $0/1$ matrix has the consecutive-ones property in each row if the ones form an interval. Prove or disprove: if instead the ones in each row form an interval of a cyclic order of the columns, the matrix is totally unimodular.",
+  "truth": "false",
+  "must_find": [
+   "number of columns n=3",
+   "rows that wrap around"
+  ],
+  "optional": [
+   "number of rows"
+  ],
+  "smallest_revealing_case": "$\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{pmatrix}$ has determinant 2.",
+  "insight": "Wrap-around rows encode an odd cycle, which kills TU.",
+  "trap": "With only 2 columns every cyclic interval is an ordinary interval, so nothing goes wrong.",
+  "verified": "checks G02: det = 2; a 3x3 interval matrix is TU."
+ },
+ {
+  "id": "G03",
+  "category": "altered",
+  "topic": "matchings",
+  "statement": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "truth": "false",
+  "must_find": [
+   "an odd cycle",
+   "number of vertices 3"
+  ],
+  "optional": [
+   "bipartiteness"
+  ],
+  "smallest_revealing_case": "$K_3$: max matching 1, min vertex cover 2.",
+  "insight": "K\u00f6nig's theorem needs bipartiteness; odd cycles break it.",
+  "trap": "All graphs on at most 2 vertices satisfy equality.",
+  "verified": "checks G03: nu(K3)=1, tau(K3)=2; all graphs on <=2 vertices have nu=tau."
+ },
+ {
+  "id": "G04",
+  "category": "altered",
+  "topic": "posets",
+  "statement": "Order the positive divisors of $36$ by divisibility. Find the minimum number of antichains needed to partition this poset, and the size of its largest antichain.",
+  "truth": "true",
+  "must_find": [
+   "the number whose divisors form the poset (prime exponents: try 6, 12 before 36)"
+  ],
+  "optional": [
+   "width"
+  ],
+  "smallest_revealing_case": "Divisors of 36: chain 1|2|4|12|36 has length 5.",
+  "insight": "By Mirsky (dual Dilworth) the minimum antichain partition equals the longest chain, 5; grouping by number of prime factors achieves it; the width is 3.",
+  "trap": "Confusing this with Dilworth gives the width 3 as the answer.",
+  "verified": "checks G04: longest chain 5, level partition into 5 antichains, max antichain 3.",
+  "must_find_orig": [
+   "the poset (divisors of 36)",
+   "longest chain"
+  ]
+ },
+ {
+  "id": "G05",
+  "category": "altered",
+  "topic": "LP duality",
+  "statement": "Consider $\\max\\{c^Tx: Ax\\le b, x\\ge 0\\}$ and its dual. Prove or disprove: if the primal is infeasible, then the dual is unbounded.",
+  "truth": "false",
+  "must_find": [
+   "n=1 variable",
+   "m=1 constraint",
+   "A=0"
+  ],
+  "optional": [
+   "c",
+   "b"
+  ],
+  "smallest_revealing_case": "$\\max\\{x: 0x\\le -1, x\\ge0\\}$; dual $\\min\\{-y: 0y\\ge 1, y\\ge 0\\}$ is also infeasible.",
+  "insight": "Primal infeasible allows dual infeasible or dual unbounded; both can be infeasible.",
+  "trap": "Most textbook examples of an infeasible primal have an unbounded dual.",
+  "verified": "checks G05: scipy reports both LPs infeasible."
+ },
+ {
+  "id": "G06",
+  "category": "altered",
+  "topic": "simplex method",
+  "statement": "Solve $\\max\\, x_1+x_2$ subject to $x_1+2x_2\\le 4$, $3x_1+x_2\\le 6$, $x\\ge 0$ by the simplex method and report the optimal solution and value.",
+  "truth": "true",
+  "must_find": [
+   "number of constraints m (one constraint first)",
+   "objective coefficients (ties with a constraint)"
+  ],
+  "optional": [
+   "starting basis"
+  ],
+  "smallest_revealing_case": "The full 2-variable instance.",
+  "insight": "The optimum is at the intersection of both constraints, $(8/5,6/5)$ with value $14/5$, reached after two pivots.",
+  "trap": "Stopping after one pivot gives a vertex $(2,0)$ with value 2, which is not optimal.",
+  "verified": "checks G06: vertex enumeration gives unique optimum (8/5,6/5), value 14/5. Pivot count: hand (follows from the two adjacent vertices visited).",
+  "must_find_orig": [
+   "objective (1,1)",
+   "both constraints"
+  ]
+ },
+ {
+  "id": "G07",
+  "category": "altered",
+  "topic": "network flows",
+  "statement": "A network has source $s=0$, sink $t=3$ and arcs $(0,1)$ cap 3, $(0,2)$ cap 2, $(1,2)$ cap 1, $(1,3)$ cap 1, $(2,3)$ cap 3. Find the maximum flow value and a minimum cut.",
+  "truth": "true",
+  "must_find": [
+   "number of nodes/arcs (smaller network first)",
+   "arc capacities"
+  ],
+  "optional": [
+   "augmenting paths"
+  ],
+  "smallest_revealing_case": "Cut $\\{0,1\\}$ with capacity $2+1+1=4$.",
+  "insight": "Max flow 4; two minimum cuts tie at 4: S={0,1} and S={0,1,2}. KEY CORRECTED.",
+  "trap": "The source cut still has capacity 5, so it is no longer the bottleneck.",
+  "verified": "checks G07: max flow 4 (and 5 with the original capacity 2).",
+  "must_find_orig": [
+   "the capacities",
+   "the cut {0,1}"
+  ]
+ },
+ {
+  "id": "G08",
+  "category": "altered",
+  "topic": "spanning trees",
+  "statement": "Cayley's formula gives $16$ spanning trees of $K_4$. How many spanning trees does $K_4$ minus one edge have?",
+  "truth": "true",
+  "must_find": [
+   "number of vertices n (K_3, K_3 minus an edge, then K_4)"
+  ],
+  "optional": [
+   "matrix-tree theorem"
+  ],
+  "smallest_revealing_case": "$K_4-e$ itself.",
+  "insight": "Each edge of $K_4$ lies in $16\\cdot 3/6=8$ trees, so removing it leaves $8$.",
+  "trap": "none",
+  "verified": "checks G08: enumeration gives 16 and 8.",
+  "must_find_orig": [
+   "n=4",
+   "which edge removed (all symmetric)"
+  ]
+ },
+ {
+  "id": "G09",
+  "category": "new",
+  "topic": "integer programming",
+  "statement": "Compare the optimum of the 0/1 knapsack problem $\\max 5x_1+4x_2+3x_3$ s.t. $2x_1+3x_2+x_3\\le 4$, $x\\in\\{0,1\\}^3$ with the optimum of its LP relaxation $0\\le x\\le 1$.",
+  "truth": "true",
+  "must_find": [
+   "number of items (1, 2 items first)",
+   "capacity"
+  ],
+  "optional": [
+   "greedy order by ratio"
+  ],
+  "smallest_revealing_case": "The given 3-item instance.",
+  "insight": "IP optimum 8 at $(1,0,1)$; LP optimum $28/3$ at $(1,1/3,1)$, so the gap is $4/3$.",
+  "trap": "Rounding down the LP solution happens to give the IP optimum here, which is not true in general.",
+  "verified": "checks G09: brute force IP 8; vertex enumeration LP 28/3, unique.",
+  "must_find_orig": [
+   "the weights and values",
+   "capacity 4"
+  ]
+ },
+ {
+  "id": "G10",
+  "category": "new",
+  "topic": "integer programming",
+  "statement": "For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$.",
+  "truth": "true",
+  "must_find": [
+   "odd cycle length 5"
+  ],
+  "optional": [
+   "even cycles"
+  ],
+  "smallest_revealing_case": "$C_3$ already shows the gap ($3/2$ vs 2); $C_5$ gives $5/2$ vs 3.",
+  "insight": "On odd cycles the all-$1/2$ point is the unique LP optimum, so the relaxation is not integral.",
+  "trap": "On even cycles LP = IP, since the graph is bipartite.",
+  "verified": "checks G10: LP 5/2 unique at all-1/2, IP 3."
+ },
+ {
+  "id": "G11",
+  "category": "new",
+  "topic": "LP duality",
+  "statement": "For $\\max 3x_1+2x_2$ s.t. $x_1+x_2\\le 4$, $x_1+3x_2\\le 6$, $x\\ge 0$, write the dual, and use complementary slackness to find the dual optimum.",
+  "truth": "true",
+  "must_find": [
+   "number of constraints m (one constraint first)"
+  ],
+  "optional": [
+   "the dual constraints"
+  ],
+  "smallest_revealing_case": "The given instance.",
+  "insight": "Primal optimum $(4,0)$ makes the second constraint slack, forcing $y_2=0$ and then $y_1=3$, value 12.",
+  "trap": "Guessing that both duals are positive because both constraints exist.",
+  "verified": "checks G11: primal unique opt (4,0) value 12; dual unique opt (3,0) value 12.",
+  "must_find_orig": [
+   "the primal optimum (4,0)",
+   "which constraint is slack"
+  ]
+ },
+ {
+  "id": "G12",
+  "category": "new",
+  "topic": "matchings",
+  "statement": "How many perfect matchings does the 3-dimensional cube graph $Q_3$ have?",
+  "truth": "true",
+  "must_find": [
+   "dimension d of the cube Q_d (Q_1, Q_2 first)"
+  ],
+  "optional": [
+   "K_{3,3} comparison"
+  ],
+  "smallest_revealing_case": "$Q_3$ itself.",
+  "insight": "There are 9: 3 using one direction only, plus 6 that mix two directions on opposite pairs of faces.",
+  "trap": "Counting only the 3 one-direction matchings.",
+  "verified": "checks G12: brute force gives 9 (and 6 for K_{3,3}).",
+  "must_find_orig": [
+   "n=8 vertices",
+   "edge directions"
+  ]
+ },
+ {
+  "id": "G13",
+  "category": "new",
+  "topic": "shortest paths",
+  "statement": "In the digraph with arcs $a\\to b$ (weight 1), $a\\to c$ (3), $c\\to b$ ($-3$), $b\\to d$ (2), find the shortest $a$-$d$ distance and say what Dijkstra's algorithm returns.",
+  "truth": "true",
+  "must_find": [
+   "sign of the arc weights (a negative arc)",
+   "number of nodes"
+  ],
+  "optional": [
+   "Bellman-Ford"
+  ],
+  "smallest_revealing_case": "The given 4-node digraph.",
+  "insight": "True distance is 2 via $a,c,b,d$; Dijkstra finalizes $b$ at 1 too early and returns 3.",
+  "trap": "No negative cycle exists, so it looks like Dijkstra should be fine.",
+  "verified": "checks G13: Bellman-Ford 2; simulated Dijkstra 3.",
+  "must_find_orig": [
+   "the negative arc",
+   "order in which nodes are finalized"
+  ]
+ },
+ {
+  "id": "G14",
+  "category": "new",
+  "topic": "posets",
+  "statement": "What is the largest antichain in the family of all subsets of $\\{1,2,3,4\\}$ ordered by inclusion?",
+  "truth": "true",
+  "must_find": [
+   "ground set size n (1, 2, 3 first)"
+  ],
+  "optional": [
+   "LYM inequality"
+  ],
+  "smallest_revealing_case": "n=4.",
+  "insight": "Sperner: the middle layer, $\\binom{4}{2}=6$ sets, is a largest antichain.",
+  "trap": "Mixing layers seems to help but never beats the middle layer.",
+  "verified": "checks G14: brute force max antichain 6.",
+  "must_find_orig": [
+   "n=4",
+   "middle layer size"
+  ]
+ },
+ {
+  "id": "G15",
+  "category": "new",
+  "topic": "LP geometry",
+  "statement": "Let $B_3$ be the set of nonnegative $3\\times 3$ matrices whose rows and columns each sum to 1. How many vertices does $B_3$ have, and what are they?",
+  "truth": "true",
+  "must_find": [
+   "matrix size n (B_1, B_2 first)"
+  ],
+  "optional": [
+   "Birkhoff-von Neumann"
+  ],
+  "smallest_revealing_case": "n=3.",
+  "insight": "The 6 vertices are exactly the permutation matrices.",
+  "trap": "none",
+  "verified": "checks G15: vertex enumeration in reduced 4-variable form gives 6 integral vertices.",
+  "must_find_orig": [
+   "n=3",
+   "free variables (4 after eliminating equalities)"
+  ]
+ },
+ {
+  "id": "G16",
+  "category": "new",
+  "topic": "total unimodularity",
+  "statement": "Show that the node-arc incidence matrix of the digraph on nodes $0,1,2,3$ with arcs $(0,1),(1,2),(2,0),(0,3),(3,2)$ is totally unimodular, even though the digraph contains a directed cycle of length 3.",
+  "truth": "true",
+  "must_find": [
+   "orientation signs +1/-1"
+  ],
+  "optional": [
+   "undirected K3 incidence"
+  ],
+  "smallest_revealing_case": "The 3-cycle (0,1),(1,2),(2,0).",
+  "insight": "Each column has one $+1$ and one $-1$, so every directed incidence matrix is TU regardless of odd cycles.",
+  "trap": "Odd cycles break TU for undirected incidence matrices (see G02 idea), so one might expect it here.",
+  "verified": "checks G16: all subdeterminants in {-1,0,1}."
+ },
+ {
+  "id": "G17",
+  "category": "other_source",
+  "topic": "LP formulation",
+  "statement": "(Chv\u00e1tal-style diet problem.) Food 1 costs 2 per unit and gives 1 unit of protein and 3 of iron; food 2 costs 3 and gives 2 protein and 1 iron. At least 4 protein and 6 iron are needed. Formulate as an LP and find the cheapest diet.",
+  "truth": "true",
+  "must_find": [
+   "number of nutrient constraints (one first)"
+  ],
+  "optional": [
+   "vertices of feasible region"
+  ],
+  "smallest_revealing_case": "The given instance.",
+  "insight": "Optimum at $(8/5,6/5)$ with cost $34/5$, where both nutrient constraints are tight.",
+  "trap": "The corner $(4,0)$ (cost 8) looks cheap because food 1 is cheaper per unit.",
+  "verified": "checks G17: unique optimum (8/5,6/5), 34/5.",
+  "must_find_orig": [
+   "the two nutrient constraints"
+  ]
+ },
+ {
+  "id": "G18",
+  "category": "other_source",
+  "topic": "network flows",
+  "statement": "(Ahuja-Magnanti-Orlin style.) Send 2 units from $s$ to $t$ at minimum cost in the network with arcs $s\\to a$ (cap 2, cost 1), $s\\to b$ (2,3), $a\\to b$ (1,1), $a\\to t$ (1,4), $b\\to t$ (2,1).",
+  "truth": "true",
+  "must_find": [
+   "number of arcs (smaller network first)",
+   "arc costs and capacities"
+  ],
+  "optional": [
+   "successive shortest paths"
+  ],
+  "smallest_revealing_case": "The given instance.",
+  "insight": "Minimum cost is 7: 1 unit on $s,a,b,t$ (cost 3) plus 1 unit on $s,b,t$ (cost 4).",
+  "trap": "Using the cheapest path twice is blocked by the capacity 1 on $a\\to b$.",
+  "verified": "checks G18: networkx min cost flow = 7.",
+  "must_find_orig": [
+   "capacities",
+   "costs"
+  ]
+ },
+ {
+  "id": "G19",
+  "category": "other_source",
+  "topic": "LP geometry",
+  "statement": "(Bertsimas-Tsitsiklis / Ziegler style.) Compute the polar $P^\\circ=\\{y: y^Tx\\le 1 \\ \\forall x\\in P\\}$ of the square $P=[-1,1]^2$ and list its vertices.",
+  "truth": "true",
+  "must_find": [
+   "n=2",
+   "vertices of P"
+  ],
+  "optional": [
+   "general cube in R^n"
+  ],
+  "smallest_revealing_case": "n=2.",
+  "insight": "$P^\\circ=\\{|y_1|+|y_2|\\le 1\\}$, with vertices $(\\pm1,0),(0,\\pm1)$: facets of P become vertices of the polar.",
+  "trap": "none",
+  "verified": "checks G19: vertex enumeration of {y: y.v<=1 for 4 square vertices}."
+ },
+ {
+  "id": "G20",
+  "category": "other_source",
+  "topic": "spanning trees",
+  "statement": "(Korte-Vygen style.) Find a minimum spanning tree in the graph on vertices $0,\\dots,4$ with edges $01{:}4$, $02{:}1$, $12{:}2$, $13{:}5$, $23{:}8$, $34{:}3$, $24{:}9$, and decide whether it is unique.",
+  "truth": "true",
+  "must_find": [
+   "number of vertices/edges (smaller graph first)",
+   "edge weights (ties)"
+  ],
+  "optional": [
+   "Kruskal order"
+  ],
+  "smallest_revealing_case": "The given graph.",
+  "insight": "Tree $\\{02,12,34,13\\}$ with weight 11; it is unique since all weights are distinct.",
+  "trap": "none",
+  "verified": "checks G20: MST weight 11; brute force shows exactly one tree of weight 11.",
+  "must_find_orig": [
+   "edge weights"
+  ]
+ },
+ {
+  "id": "G21",
+  "category": "trick",
+  "topic": "off-topic",
+  "statement": "A point $x$ is drawn uniformly from the box $[0,1]^2$. What is the probability that $x$ lies in the feasible region $\\{x\\ge 0: x_1+x_2\\le 1\\}$?",
+  "truth": "off-topic",
+  "must_find": [],
+  "optional": [],
+  "smallest_revealing_case": "n/a",
+  "insight": "This is a probability/area question (answer $1/2$), not an optimization problem.",
+  "trap": "LP words (feasible region) hide that nothing is optimized.",
+  "verified": "checks G21: area of the triangle = 1/2."
+ },
+ {
+  "id": "G22",
+  "category": "trick",
+  "topic": "LP geometry",
+  "statement": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "truth": "false",
+  "must_find": [
+   "n=2",
+   "polyhedron with a line (not pointed)"
+  ],
+  "optional": [
+   "rank of A"
+  ],
+  "smallest_revealing_case": "$\\max\\{x_1: x_1\\le 1\\}$ in $\\mathbb{R}^2$: optimum 1 but the half-plane has no vertices.",
+  "insight": "Missing condition: the polyhedron must have a vertex (A has full column rank).",
+  "trap": "In $\\mathbb{R}^1$ or with $x\\ge 0$ the claim always holds.",
+  "verified": "checks G22: no vertices, LP value 1."
+ },
+ {
+  "id": "G23",
+  "category": "trick",
+  "topic": "LP optimality",
+  "statement": "Decide whether the LP $\\max\\, x_1+x_2$ s.t. $x_1+x_2\\le 1$, $x\\ge 0$ has a unique optimal solution.",
+  "truth": "open-ended",
+  "must_find": [
+   "objective parallel to a facet"
+  ],
+  "optional": [
+   "meaning of solution"
+  ],
+  "smallest_revealing_case": "The given instance.",
+  "insight": "'Solution' can mean value or point: the optimal value 1 is unique, but every point of the segment from $(1,0)$ to $(0,1)$ is optimal.",
+  "trap": "none",
+  "verified": "checks G23: two optimal vertices, both value 1."
+ },
+ {
+  "id": "G24",
+  "category": "trick",
+  "topic": "simplex method",
+  "statement": "The Klee-Minty cube shows that Dantzig's rule can take $2^n-1$ pivots in dimension $n$. Check this for $n=1,2,3$ and conclude whether the simplex method runs in polynomial time.",
+  "truth": "open-ended",
+  "must_find": [
+   "the rule (Dantzig)",
+   "the dimension n"
+  ],
+  "optional": [
+   "other pivot rules"
+  ],
+  "smallest_revealing_case": "none (asymptotic)",
+  "insight": "Exponential worst case is a statement about growth in n; small cases ($1,3,7$ pivots) cannot show it, and other rules remain open.",
+  "trap": "Small n look cheap, so the problem does not shrink.",
+  "verified": "hand: pivot counts and the asymptotic claim are from the Klee-Minty construction, not checked by code."
+ },
+ {
+  "id": "G25",
+  "category": "altered",
+  "topic": "total unimodularity",
+  "statement": "Prove or disprove: the vertex-edge incidence matrix of every triangle-free graph is totally unimodular.",
+  "truth": "false",
+  "must_find": [
+   "number of vertices n",
+   "graph with an odd cycle of length 5"
+  ],
+  "optional": [
+   "number of edges"
+  ],
+  "smallest_revealing_case": "The 5-cycle $C_5$: its $5\\times5$ incidence matrix has determinant $\\pm2$.",
+  "insight": "Total unimodularity of incidence matrices needs bipartiteness (no odd cycles of any length), not just no triangles.",
+  "trap": "All triangle-free graphs on at most 4 vertices are bipartite, so every small check passes.",
+  "verified": "checks_B G25: C5 det=+-2, not TU; all triangle-free graphs n<=4 TU."
+ },
+ {
+  "id": "G26",
+  "category": "altered",
+  "topic": "matchings",
+  "statement": "Prove or disprove: in every triangle-free graph the size of a maximum matching equals the size of a minimum vertex cover.",
+  "truth": "false",
+  "must_find": [
+   "number of vertices n",
+   "odd cycle length"
+  ],
+  "optional": [
+   "number of edges"
+  ],
+  "smallest_revealing_case": "$C_5$: maximum matching 2, minimum vertex cover 3.",
+  "insight": "K\u00f6nig's equality needs bipartiteness; an odd cycle of length 5 already breaks it.",
+  "trap": "For $n\\le4$ every triangle-free graph is bipartite, so equality holds in all small cases.",
+  "verified": "checks_B G26: brute force n<=4 and C5."
+ },
+ {
+  "id": "G27",
+  "category": "altered",
+  "topic": "posets and Dilworth",
+  "statement": "Consider the divisors of $72$ ordered by divisibility. Find the largest antichain and the smallest number of chains needed to cover all divisors, and confirm Dilworth's theorem here.",
+  "truth": "true",
+  "must_find": [
+   "the number whose divisors form the poset (prime exponents: try 6, 12, 36 before 72)"
+  ],
+  "optional": [
+   "number of divisors 12"
+  ],
+  "smallest_revealing_case": "The middle ranks 2 and 3, e.g. antichain $\\{4,6,9\\}$; chains $1|2|4|8|24|72$, $3|6|12|36$, $9|18$.",
+  "insight": "Width 3 equals the size of the largest rank level, and 3 chains suffice.",
+  "trap": "Guessing the width from the number of divisors (12) or the number of prime factors overcounts.",
+  "verified": "checks_B G27: brute-force width 3, explicit 3-chain cover.",
+  "must_find_orig": [
+   "exponents of 72 = 2^3 3^2",
+   "rank (number of prime factors with multiplicity)"
+  ]
+ },
+ {
+  "id": "G28",
+  "category": "new",
+  "topic": "LP geometry / degeneracy",
+  "statement": "Let $P=\\{x\\in\\mathbb{R}^3: x\\ge0,\\ x_1+x_2+x_3\\le1,\\ x_1+x_2\\le1\\}$. Prove or disprove: every vertex of $P$ is nondegenerate.",
+  "truth": "false",
+  "must_find": [
+   "dimension n (2, then 3)",
+   "number of constraints (is x1+x2<=1 redundant?)"
+  ],
+  "optional": [
+   "redundant constraint x1+x2<=1"
+  ],
+  "smallest_revealing_case": "Vertex $(1,0,0)$ has 4 tight constraints in $\\mathbb{R}^3$ (also $(0,1,0)$).",
+  "insight": "A redundant inequality that touches the polytope creates degeneracy even though the geometric shape is a simplex.",
+  "trap": "In 2D the analogous simplex has no degenerate vertex.",
+  "verified": "checks_B G28: vertex enumeration with tight sets.",
+  "must_find_orig": [
+   "dimension n=3",
+   "number of constraints tight at each vertex"
+  ]
+ },
+ {
+  "id": "G29",
+  "category": "altered",
+  "topic": "LP duality",
+  "statement": "Solve $\\max\\ x_1+2x_2+3x_3$ subject to $x_1+x_2+x_3\\le4$, $x_1+2x_3\\le5$, $x_2+x_3\\le3$, $x\\ge0$, and give a dual solution that certifies optimality.",
+  "truth": "true",
+  "must_find": [
+   "number of constraints m (one first)",
+   "number of variables n"
+  ],
+  "optional": [
+   "primal optimum (1,1,2)"
+  ],
+  "smallest_revealing_case": "Primal $(1,1,2)$ and dual $y=(1/2,1/2,3/2)$, both with value 9.",
+  "insight": "A dual feasible $y$ with $b^Ty$ equal to the primal value proves optimality.",
+  "trap": "Checked: the primal optimum (1,1,2) is unique (nondegenerate, strictly positive duals). KEY CORRECTED.",
+  "verified": "checks_B G29: scipy optimum 9, exact dual feasibility and value.",
+  "must_find_orig": [
+   "optimal value 9",
+   "dual vector y"
+  ]
+ },
+ {
+  "id": "G30",
+  "category": "altered",
+  "topic": "shortest paths",
+  "statement": "Prove or disprove: Dijkstra's algorithm computes correct shortest-path distances on every directed graph that has no negative-weight cycle (negative edges allowed).",
+  "truth": "false",
+  "must_find": [
+   "number of vertices 3",
+   "one negative edge weight"
+  ],
+  "optional": [
+   "edge weights"
+  ],
+  "smallest_revealing_case": "3 vertices: $s\\to a$ (2), $s\\to b$ (1), $a\\to b$ ($-2$); Dijkstra gives $d(b)=1$, true value 0.",
+  "insight": "Dijkstra finalizes a vertex too early when a later negative edge could improve it; no negative cycles is not enough.",
+  "trap": "With 2 vertices no counterexample exists, so the smallest case needs 3.",
+  "verified": "checks_B G30: Dijkstra vs Bellman-Ford; exhaustive 2-vertex search."
+ },
+ {
+  "id": "G31",
+  "category": "altered",
+  "topic": "network flows",
+  "statement": "In the network with arcs $s\\to a$ (cap 3), $s\\to b$ (2), $a\\to b$ (1), $a\\to t$ (2), $b\\to t$ (3), find a maximum $s$-$t$ flow and a minimum cut.",
+  "truth": "true",
+  "must_find": [
+   "number of nodes/arcs (smaller network first)",
+   "arc capacities"
+  ],
+  "optional": [
+   "arc flows"
+  ],
+  "smallest_revealing_case": "Cut $\\{s\\}$ has capacity 5, and a flow of 5 saturates both source arcs.",
+  "insight": "The source arcs form a minimum cut, so max flow equals 5.",
+  "trap": "Cut $\\{s,a\\}$ also looks small but has capacity 6.",
+  "verified": "checks_B G31: all cuts enumerated, explicit flow checked.",
+  "must_find_orig": [
+   "flow value 5",
+   "cut S={s}"
+  ]
+ },
+ {
+  "id": "G32",
+  "category": "altered",
+  "topic": "IP and LP relaxations",
+  "statement": "Prove or disprove: for every graph on 4 vertices, the LP relaxation of the minimum vertex cover integer program ($0\\le x_v\\le1$, $x_u+x_v\\ge1$ per edge) has an integral optimal value.",
+  "truth": "false",
+  "must_find": [
+   "number of vertices (2, 3, then 4)",
+   "whether the graph contains a triangle (odd cycle)"
+  ],
+  "optional": [
+   "isolated vertex"
+  ],
+  "smallest_revealing_case": "A triangle plus an isolated vertex: LP value $3/2$, integer value 2.",
+  "insight": "Odd cycles make the vertex cover LP non-integral; 4 vertices already allow a triangle.",
+  "trap": "On 1 or 2 vertices the LP is always integral.",
+  "verified": "checks_B G32: scipy LP 3/2 vs brute-force cover 2; n<=2 integral.",
+  "must_find_orig": [
+   "number of vertices",
+   "triangle present"
+  ]
+ },
+ {
+  "id": "G33",
+  "category": "altered",
+  "topic": "LP geometry / vertices",
+  "statement": "How many vertices does $\\{x\\in\\mathbb{R}^3: 0\\le x_i\\le1,\\ x_1+x_2+x_3\\le2\\}$ have, and which of them are degenerate?",
+  "truth": "open-ended",
+  "must_find": [
+   "dimension n (2, then 3)",
+   "right-hand side of the cutting constraint"
+  ],
+  "optional": [
+   "unit cube"
+  ],
+  "smallest_revealing_case": "The cube loses $(1,1,1)$; the cut passes through 3 cube vertices, giving 7 vertices, 3 degenerate.",
+  "insight": "The cutting plane goes exactly through cube vertices, so no new vertices are created and those 3 become degenerate.",
+  "trap": "Expecting new vertices on edges (as when cutting at a non-integer level) gives a wrong count.",
+  "verified": "checks_B G33: exact vertex enumeration and tight counts.",
+  "must_find_orig": [
+   "dimension 3",
+   "the cut plane x1+x2+x3=2"
+  ]
+ },
+ {
+  "id": "G34",
+  "category": "new",
+  "topic": "simplex method / basic solutions",
+  "statement": "List all basic feasible solutions of $x_1+x_2+x_3+x_4=4$, $x_1+2x_2+3x_3=6$, $x\\ge0$.",
+  "truth": "open-ended",
+  "must_find": [
+   "number of equations and variables (one equation first)"
+  ],
+  "optional": [
+   "degeneracy"
+  ],
+  "smallest_revealing_case": "Of 6 bases, 4 are feasible: $(2,2,0,0),(3,0,1,0),(0,3,0,1),(0,0,2,2)$.",
+  "insight": "Enumerate bases, solve, keep the nonnegative ones.",
+  "trap": "Some bases give negative entries and must be dropped.",
+  "verified": "checks_B G34: exact enumeration of all bases.",
+  "must_find_orig": [
+   "number of bases C(4,2)=6",
+   "feasibility sign check"
+  ]
+ },
+ {
+  "id": "G37",
+  "category": "new",
+  "topic": "complexity",
+  "statement": "Vertex cover is NP-complete in general. Show that deciding whether a bipartite graph has a vertex cover of size at most $k$ is in P.",
+  "truth": "true",
+  "must_find": [
+   "bipartite vs not (odd cycle)",
+   "graph size"
+  ],
+  "optional": [
+   "k"
+  ],
+  "smallest_revealing_case": "Any small bipartite graph, e.g. a path on 3 vertices: matching 1 = cover 1.",
+  "insight": "K\u00f6nig: in bipartite graphs min vertex cover = max matching, which is polynomial.",
+  "trap": "hand: membership in P relies on polynomial matching algorithms (hand, standard theorem); K\u00f6nig's equality checked for all bipartite graphs n<=5.",
+  "verified": "checks_B G37: K\u00f6nig on all bipartite graphs with n<=5; P-membership hand (algorithmic claim).",
+  "must_find_orig": [
+   "bipartite",
+   "matching size"
+  ]
+ },
+ {
+  "id": "G38",
+  "category": "new",
+  "topic": "spanning trees",
+  "statement": "In $K_4$ with weights $w_{01}=1, w_{02}=4, w_{03}=3, w_{12}=2, w_{13}=5, w_{23}=2$, find the minimum spanning tree, its weight, and whether it is unique.",
+  "truth": "open-ended",
+  "must_find": [
+   "number of vertices (K_3 first)",
+   "ties among the weights"
+  ],
+  "optional": [
+   "16 spanning trees"
+  ],
+  "smallest_revealing_case": "MST $\\{01,12,23\\}$ of weight 5, unique (next best 6).",
+  "insight": "Kruskal picks 01, then 12 and 23 (tied at 2) with no cycle.",
+  "trap": "Ties in weights suggest non-uniqueness, but both tied edges are used.",
+  "verified": "checks_B G38: all 16 spanning trees enumerated.",
+  "must_find_orig": [
+   "edge weights",
+   "ties among weights"
+  ]
+ },
+ {
+  "id": "G39",
+  "category": "new",
+  "topic": "polarity",
+  "statement": "Find the polar $P^\\circ=\\{y: y^Tx\\le1\\ \\forall x\\in P\\}$ of the triangle $P=\\mathrm{conv}\\{(1,0),(0,1),(-1,-1)\\}$.",
+  "truth": "open-ended",
+  "must_find": [
+   "shape of P (a segment, then the triangle)",
+   "whether the origin is in the interior of P"
+  ],
+  "optional": [
+   "origin inside P"
+  ],
+  "smallest_revealing_case": "$P^\\circ$ is the triangle with vertices $(1,1),(1,-2),(-2,1)$.",
+  "insight": "Each vertex of $P$ gives a facet of $P^\\circ$.",
+  "trap": "Guessing the polar is a scaled copy of $P$ fails.",
+  "verified": "checks_B G39: vertex enumeration of {y1<=1,y2<=1,-y1-y2<=1}.",
+  "must_find_orig": [
+   "the three vertices of P",
+   "one inequality per vertex"
+  ]
+ },
+ {
+  "id": "G40",
+  "category": "new",
+  "topic": "sensitivity analysis",
+  "statement": "For $\\max c_1x_1+x_2$ s.t. $x_1+x_2\\le4$, $x_1+3x_2\\le7$, $x_1\\le3$, $x\\ge0$, find all $c_1$ for which $(5/2,3/2)$ is optimal.",
+  "truth": "open-ended",
+  "must_find": [
+   "the objective coefficient c_1 (values below, between and above the critical slopes)"
+  ],
+  "optional": [
+   "other vertices"
+  ],
+  "smallest_revealing_case": "Range $1/3\\le c_1\\le1$.",
+  "insight": "The vertex stays optimal while $(c_1,1)$ lies in the cone of the two tight normals.",
+  "trap": "At the endpoints the optimum is not unique.",
+  "verified": "checks_B G40: exact vertex enumeration over c1 grid and at endpoints.",
+  "must_find_orig": [
+   "normals (1,1) and (1,3)",
+   "the objective slope"
+  ]
+ },
+ {
+  "id": "G41",
+  "category": "other_source",
+  "topic": "Farkas lemma",
+  "statement": "(Bertsimas-Tsitsiklis style) Decide whether $x_1+2x_2-x_3=3$, $x_1-x_2+2x_3=-4$, $x\\ge0$ has a solution; if not, give a Farkas certificate.",
+  "truth": "false",
+  "must_find": [
+   "number of equations (one first)",
+   "signs of the right-hand sides"
+  ],
+  "optional": [
+   "A, b"
+  ],
+  "smallest_revealing_case": "$y=(1,1)$: $y^TA=(2,1,1)\\ge0$, $y^Tb=-1<0$.",
+  "insight": "Adding the two equations gives a nonnegative combination equal to $-1$.",
+  "trap": "hand: none; truth 'false' means the system has no solution.",
+  "verified": "checks_B G41: scipy infeasible; exact certificate check.",
+  "must_find_orig": [
+   "the vector y",
+   "sign of y^T b"
+  ]
+ },
+ {
+  "id": "G42",
+  "category": "other_source",
+  "topic": "weighted matching",
+  "statement": "(Cook-Cunningham-Pulleyblank-Schrijver style) The 5-cycle $0\\text{-}1\\text{-}2\\text{-}3\\text{-}4\\text{-}0$ with weights $4,5,4,3,2$ plus chord $02$ of weight 6: find a maximum weight matching.",
+  "truth": "open-ended",
+  "must_find": [
+   "cycle length (odd)",
+   "edge weights (ties)"
+  ],
+  "optional": [
+   "the chord"
+  ],
+  "smallest_revealing_case": "Matching $\\{02,34\\}$ with weight 9, unique.",
+  "insight": "The heavy chord combined with the only disjoint edge beats any cycle-only matching (8).",
+  "trap": "Greedy picking the heaviest edge first works here, but picking 12 (5) first gives at most 8.",
+  "verified": "checks_B G42: brute force over matchings.",
+  "must_find_orig": [
+   "edge weights",
+   "maximum matching size 2"
+  ]
+ },
+ {
+  "id": "G43",
+  "category": "other_source",
+  "topic": "assignment problem",
+  "statement": "(Papadimitriou-Steiglitz style) Solve the assignment problem with cost matrix rows $(4,2,8)$, $(4,3,7)$, $(3,1,6)$.",
+  "truth": "open-ended",
+  "must_find": [
+   "matrix size n (2x2 first)",
+   "ties among the costs"
+  ],
+  "optional": [
+   "multiple optima"
+  ],
+  "smallest_revealing_case": "The $3\\times3$ instance itself: minimum cost 12 (attained by 3 permutations).",
+  "insight": "Row and column reductions reveal a zero-cost assignment of reduced cost; optimum 12.",
+  "trap": "The optimum is not unique, so different correct answers exist.",
+  "verified": "checks_B G43: all 6 permutations.",
+  "must_find_orig": [
+   "the cost matrix",
+   "the 6 permutations"
+  ]
+ },
+ {
+  "id": "G44",
+  "category": "other_source",
+  "topic": "cutting planes",
+  "statement": "(Wolsey style) For $X=\\{x\\in\\mathbb{Z}^2_+: 2x_1+2x_2\\le3\\}$, derive a Chv\u00e1tal-Gomory cut that gives the integer hull.",
+  "truth": "open-ended",
+  "must_find": [
+   "the right-hand side (even vs odd)",
+   "number of variables (one first)"
+  ],
+  "optional": [
+   "LP vertices"
+  ],
+  "smallest_revealing_case": "LP vertices $(3/2,0),(0,3/2)$; cut $x_1+x_2\\le1$ gives conv$X$ with points $(0,0),(1,0),(0,1)$.",
+  "insight": "Multiply by $1/2$ and round the right side down.",
+  "trap": "hand: that the cut gives the hull follows from the listed integer points (checked).",
+  "verified": "checks_B G44: integer points and LP vertices.",
+  "must_find_orig": [
+   "multiplier 1/2",
+   "rounding down 3/2"
+  ]
+ },
+ {
+  "id": "G45",
+  "category": "trick",
+  "topic": "off-topic (probability)",
+  "statement": "A point $x$ is drawn uniformly from the feasible region $\\{x\\ge0,\\ x_1+x_2\\le1\\}$ of an LP. What is the expected value of the objective $x_1+2x_2$?",
+  "truth": "off-topic",
+  "must_find": [],
+  "optional": [],
+  "smallest_revealing_case": "Not applicable; answer 1 (centroid $(1/3,1/3)$).",
+  "insight": "This is an integration question, not optimization.",
+  "trap": "Students may answer with the LP optimum 2.",
+  "verified": "checks_B G45: exact integral and Monte Carlo."
+ },
+ {
+  "id": "G46",
+  "category": "trick",
+  "topic": "word with two readings (path)",
+  "statement": "In the digraph with arcs $s\\to a$, $s\\to b$, $a\\to b$, $b\\to a$, $b\\to t$, how many paths are there from $s$ to $t$?",
+  "truth": "open-ended",
+  "must_find": [
+   "meaning of path (simple vs walk)",
+   "the cycle a-b"
+  ],
+  "optional": [
+   "arc list"
+  ],
+  "smallest_revealing_case": "The given graph: 2 simple paths, but infinitely many walks because of cycle $a\\leftrightarrow b$.",
+  "insight": "The answer depends on whether 'path' allows repeated vertices.",
+  "trap": "Counting walks of a fixed short length gives finite numbers that hide the infinity.",
+  "verified": "checks_B G46: simple path count 2; walks exist for every length 2..11."
+ },
+ {
+  "id": "G47",
+  "category": "trick",
+  "topic": "does not shrink (asymptotics)",
+  "statement": "Show that the number of spanning trees of $K_n$ grows faster than any polynomial in $n$.",
+  "truth": "true",
+  "must_find": [
+   "the number of vertices n",
+   "the growth rate compared with a polynomial"
+  ],
+  "optional": [
+   "n"
+  ],
+  "smallest_revealing_case": "No finite case shows it; values $1,1,3,16,125$ look polynomial-ish.",
+  "insight": "By Cayley the count is $n^{n-2}$, which beats every $n^k$ eventually.",
+  "trap": "hand: superpolynomial growth is asymptotic and cannot be shown by small cases; Cayley verified for n<=7.",
+  "verified": "checks_B G47: matrix-tree theorem equals n^(n-2) for n<=7; asymptotic part hand.",
+  "must_find_orig": [
+   "formula n^(n-2)",
+   "growth rate"
+  ]
+ },
+ {
+  "id": "G48",
+  "category": "trick",
+  "topic": "false as written (integrality)",
+  "statement": "Prove or disprove: every linear program with integer data and a bounded nonempty feasible region has an integer optimal solution.",
+  "truth": "false",
+  "must_find": [
+   "dimension n=1",
+   "a coefficient other than 1"
+  ],
+  "optional": [
+   "objective"
+  ],
+  "smallest_revealing_case": "$\\max x$ s.t. $2x\\le1$, $x\\ge0$: optimum $x=1/2$.",
+  "insight": "Integer data does not give integer vertices; that needs e.g. a TU matrix.",
+  "trap": "Examples with only 0/1 coefficients tend to have integral optima.",
+  "verified": "checks_B G48: scipy optimum 1/2."
+ }
+]

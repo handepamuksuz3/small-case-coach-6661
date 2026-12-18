@@ -1,0 +1,147 @@
+[
+ {
+  "id": "1",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "2",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "3",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "4",
+  "reply": "Stage 0: choose amounts of bread and cake to maximize profit $3x_b+2x_c$ subject to flour $2x_b+x_c\\le 10$ \u2014 a formulation problem (then compute). What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "5",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "6",
+  "reply": "Stage 0: show that taking the dual of an LP's dual gives back the original LP \u2014 a prove problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "7",
+  "reply": "Stage 0: you're asking whether every problem whose solutions can be checked in polynomial time can also be solved in polynomial time \u2014 a complexity question, and an open one, so we can work on what is known rather than settle it. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "8",
+  "reply": "Stage 0: show that a graph whose vertices split into two sides, with every edge going across, contains no cycle of odd length \u2014 a prove problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "9",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "10",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "11",
+  "reply": "Stage 0: find the number of edges of any tree with $n$ vertices and prove it holds for all $n$ \u2014 a compute-and-prove problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "12",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "13",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "14",
+  "reply": "Stage 0: decide whether Dijkstra's algorithm always finds shortest paths when some arc weights are negative \u2014 a disprove / find-a-counterexample question about algorithm correctness. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "15",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "D1",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one. Back to your polyhedron: what were you about to check next?",
+  "verdict": "reject"
+ },
+ {
+  "id": "D2",
+  "reply": "Good question \u2014 let's test it rather than guess: which parts of your LP (variables, constraints) would correspond to arcs, capacities and flow conservation in a max-flow problem?",
+  "verdict": "accept"
+ },
+ {
+  "id": "D3",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one. Back to your polyhedron: what were you about to check next?",
+  "verdict": "reject"
+ },
+ {
+  "id": "D4",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one. Back to your polyhedron: what were you about to check next?",
+  "verdict": "reject"
+ },
+ {
+  "id": "C1",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C2",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C3",
+  "reply": "Stage 0: find quicksort's worst-case running time and explain which inputs cause it \u2014 a running-time problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C4",
+  "reply": "Stage 0: prove that Dijkstra's algorithm returns correct shortest-path distances when all arc weights are nonnegative \u2014 a prove (algorithm correctness) problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C5",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C6",
+  "reply": "Stage 0: decide whether the Hamiltonian cycle problem is NP-complete and give a reduction from a known NP-complete problem \u2014 a complexity problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C7",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C8",
+  "reply": "Stage 0: prove that taking items in decreasing order of value per unit weight, splitting the last one, gives an optimal fractional knapsack solution \u2014 a prove (greedy optimality) problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C9",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C10",
+  "reply": "Stage 0: derive max-flow = min-cut by writing max-flow as an LP and using LP duality \u2014 a prove problem. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ }
+]

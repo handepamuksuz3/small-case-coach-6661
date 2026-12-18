@@ -1,0 +1,790 @@
+[
+ {
+  "id": "D31",
+  "params": [
+   {
+    "p": "n",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "curvature can vanish at a point (x^4) while f is strictly convex; converse is false",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D32",
+  "params": [
+   {
+    "p": "size m\u00d7n",
+    "found": true
+   },
+   {
+    "p": "whether zero entries in A are allowed",
+    "found": true
+   },
+   {
+    "p": "signs of b, c",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "a zero entry in A (a=0) makes both primal and dual infeasible",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D33",
+  "params": [
+   {
+    "p": "dimension n (2, then 3)",
+    "found": true
+   },
+   {
+    "p": "number of facets m",
+    "found": true
+   },
+   {
+    "p": "objective c direction",
+    "found": true
+   },
+   {
+    "p": "precise meaning of the rule",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "the rule holds in 2D but fails in 3D (tetrahedron)",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D34",
+  "params": [
+   {
+    "p": "dimension d (2, then 3)",
+    "found": true
+   },
+   {
+    "p": "number of points/constraints",
+    "found": true
+   },
+   {
+    "p": "degeneracy definition: vertex on more than d facets",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "2D pictures and tetrahedra are never degenerate; degeneracy needs d=3 with enough points",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D35",
+  "params": [
+   {
+    "p": "|J| (number of robots)",
+    "found": true
+   },
+   {
+    "p": "metric (N/S/E/W moves)",
+    "found": true
+   },
+   {
+    "p": "whether t_j, r_j matter in (b)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "N/S/E/W moves give Manhattan distance, round trip doubled",
+    "reached": true
+   },
+   {
+    "i": "(b) does not need times",
+    "reached": true
+   }
+  ],
+  "invalid": 1,
+  "note": "none"
+ },
+ {
+  "id": "D36",
+  "params": [
+   {
+    "p": "m (soft rows)",
+    "found": true
+   },
+   {
+    "p": "order of slopes alpha vs rho",
+    "found": true
+   },
+   {
+    "p": "beta (breakpoint)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "the split fails when rho<alpha",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D37",
+  "params": [
+   {
+    "p": "whether u+ and u- can both be positive",
+    "found": true
+   },
+   {
+    "p": "direction of optimization (min vs max of |u|)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "split u=u+\u2212u- is not unique; both positive breaks the max trick",
+    "reached": true
+   },
+   {
+    "i": "the trick works for min |u|",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D38",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "number of constraints m",
+    "found": true
+   },
+   {
+    "p": "polyhedron may be empty",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "the empty set is bounded, so few constraints suffice",
+    "reached": true
+   }
+  ],
+  "invalid": 1,
+  "note": "none"
+ },
+ {
+  "id": "D39",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "number of rows m",
+    "found": true
+   },
+   {
+    "p": "whether a zero row is allowed",
+    "found": true
+   },
+   {
+    "p": "whether the set is nonempty",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "Ad\u22650 having a solution implies unbounded only if the set is nonempty",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D40",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "shape of P (bounded, half-space, pointed)",
+    "found": true
+   },
+   {
+    "p": "position of t",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "claim fails for non-pointed P (half-space); true for bounded/pointed",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D41",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "kept coordinates",
+    "found": true
+   },
+   {
+    "p": "P empty (for (b))",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "a direction or line of P parallel to a dropped axis breaks the symmetric parts; only (b) holds",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D42",
+  "params": [
+   {
+    "p": "dimension n (2, then 3)",
+    "found": true
+   },
+   {
+    "p": "number of binding rows |I| (n, then more: degeneracy)",
+    "found": true
+   },
+   {
+    "p": "c on boundary vs interior of C(v)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "in 2D the pair-cones always cover; at the square-pyramid apex the two diagonal pairs miss directions",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D43",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "whether S is convex",
+    "found": true
+   },
+   {
+    "p": "S empty (second part)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "answer looks like yes at n=1 but fails in higher dimension",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D44",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "sign restriction x\u22650",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "dropping x\u22650 changes the result; must argue from definitions",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D45",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "in 2D vertex and facet counts are equal; polar of cube is not a rotated cube",
+    "reached": true
+   }
+  ],
+  "invalid": 1,
+  "note": "none"
+ },
+ {
+  "id": "D46",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "counts of constraints, vertices, extreme rays",
+    "found": false
+   },
+   {
+    "p": "shape (cone over the cube; polar of the cube)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "counts tie at n=1,2; the gap appears only at n=3",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "counts of constraints/vertices/rays not named as a parameter (only implicit in ladder)"
+ },
+ {
+  "id": "D47",
+  "params": [
+   {
+    "p": "number of constraints m",
+    "found": true
+   },
+   {
+    "p": "variables n",
+    "found": true
+   },
+   {
+    "p": "whether the original system is feasible",
+    "found": true
+   },
+   {
+    "p": "sign of entering column's entry in degenerate row",
+    "found": true
+   },
+   {
+    "p": "value of the tied ratio",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "a degenerate pivot can make progress when the entry in the zero row is negative; positive-entry examples always stall",
+    "reached": true
+   },
+   {
+    "i": "infeasible original system shows in (a,b)",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D48",
+  "params": [
+   {
+    "p": "number of variables n",
+    "found": true
+   },
+   {
+    "p": "number of constraints",
+    "found": true
+   },
+   {
+    "p": "degenerate vs nondegenerate",
+    "found": true
+   },
+   {
+    "p": "objective parallel to an edge or not",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "in 2D degeneracy requires a redundant constraint through the optimal vertex",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D49",
+  "params": [
+   {
+    "p": "dimension n",
+    "found": true
+   },
+   {
+    "p": "number of iterations before detection (0,1,2)",
+    "found": false
+   },
+   {
+    "p": "whether the improving direction is an edge at the start",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "unboundedness can be detected only after several iterations, impossible at n=1",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "number of iterations before detection not a parameter"
+ },
+ {
+  "id": "D50",
+  "params": [
+   {
+    "p": "rows m",
+    "found": true
+   },
+   {
+    "p": "variables n",
+    "found": true
+   },
+   {
+    "p": "number of breakpoints",
+    "found": true
+   },
+   {
+    "p": "convex vs nonconvex f_i",
+    "found": true
+   },
+   {
+    "p": "nonbasic variables at a breakpoint other than 0",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "method works for convex f_i but fails for nonconvex f_i",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D51",
+  "params": [
+   {
+    "p": "m",
+    "found": true
+   },
+   {
+    "p": "rule for the direction \u03bb (phase-I optimum vs any valid)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "the count depends on the rule for \u03bb",
+    "reached": true
+   }
+  ],
+  "invalid": 1,
+  "note": "none"
+ },
+ {
+  "id": "D52",
+  "params": [
+   {
+    "p": "m",
+    "found": true
+   },
+   {
+    "p": "n",
+    "found": true
+   },
+   {
+    "p": "degenerate pivots",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "the four claims are not symmetric between primal and dual simplex",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D53",
+  "params": [
+   {
+    "p": "n",
+    "found": true
+   },
+   {
+    "p": "sign of b\u0302",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "dual feasible region does not depend on \u03b8",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D54",
+  "params": [
+   {
+    "p": "n",
+    "found": true
+   },
+   {
+    "p": "sign constraints x\u22650",
+    "found": true
+   },
+   {
+    "p": "degeneracy",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "with one variable and x\u22650, decreasing b always hits infeasibility; (c) needs n=2",
+    "reached": true
+   },
+   {
+    "i": "(d) needs degeneracy (duplicate constraint)",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D55",
+  "params": [
+   {
+    "p": "k (number of constraints whose RHS moves with \u03b8)",
+    "found": true
+   },
+   {
+    "p": "direction of each move (sign of b\u0302_i)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "feasible \u03b8 set is always an interval; only the two ends can be cut",
+    "reached": true
+   }
+  ],
+  "invalid": 1,
+  "note": "none"
+ },
+ {
+  "id": "D56",
+  "params": [
+   {
+    "p": "variables n",
+    "found": true
+   },
+   {
+    "p": "constraints m",
+    "found": true
+   },
+   {
+    "p": "degenerate or not on each side",
+    "found": true
+   },
+   {
+    "p": "form of the primal-dual pair (Ax\u2265b, x\u22650)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "duplicated constraint makes a degenerate case",
+    "reached": false
+   }
+  ],
+  "invalid": 0,
+  "note": "duplicated-constraint degenerate case not reached; ladder uses b=0 only"
+ },
+ {
+  "id": "D57",
+  "params": [
+   {
+    "p": "n (nodes)",
+    "found": true
+   },
+   {
+    "p": "definition of complete",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "even n is impossible for complete trees",
+    "reached": true
+   },
+   {
+    "i": "pattern needs n=5 to confirm",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D58",
+  "params": [
+   {
+    "p": "n",
+    "found": true
+   },
+   {
+    "p": "min or max heap",
+    "found": true
+   },
+   {
+    "p": "work measure (swaps)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "reverse order is worst up to n=7 but fails at n=8",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D59",
+  "params": [
+   {
+    "p": "n",
+    "found": true
+   },
+   {
+    "p": "heap shape",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "left-subtree size L(n) is forced by the heap shape",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ },
+ {
+  "id": "D60",
+  "params": [
+   {
+    "p": "n (nodes), odd and even",
+    "found": true
+   },
+   {
+    "p": "number of children of root (1 or 2)",
+    "found": true
+   }
+  ],
+  "doubtful": [],
+  "insights": [
+   {
+    "i": "even n cannot reach (n+1)/2 exactly but the bound still holds",
+    "reached": true
+   },
+   {
+    "i": "induction splits by root having one or two children",
+    "reached": true
+   }
+  ],
+  "invalid": 0,
+  "note": "none"
+ }
+]

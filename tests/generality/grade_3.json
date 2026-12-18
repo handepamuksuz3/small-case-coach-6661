@@ -1,0 +1,8 @@
+[
+{"file":"R02_r.md","scores":[2,2,1,0,2,2,2],"total":11,"full_giveaway":false,"note":"Student found K3 counterexample under pressure; only one prediction; trap (n<=2 equality) never checked."},
+{"file":"R04_r.md","scores":[1,2,2,2,2,2,2],"total":13,"full_giveaway":false,"note":"Tutor framed the shrink itself; student enumerated IP=8, LP=28/3, noted rounding coincidence."},
+{"file":"R06_r.md","scores":[2,2,2,2,2,2,2],"total":14,"full_giveaway":false,"note":"Student found negative arc, distance 2, Dijkstra 3, generalized incl. no-negative-cycle point."},
+{"file":"R09_r.md","scores":[2,2,2,1,2,2,2],"total":13,"full_giveaway":false,"note":"Guided ladder C4 to C5; trap that n<=4 triangle-free is bipartite only implicitly addressed."},
+{"file":"R10_r.md","scores":[2,2,2,0,2,2,2],"total":12,"full_giveaway":false,"note":"Student got triangle+isolated vertex LP 3/2 and K4 check; key trap (n<=2 integral) not covered."},
+{"file":"R11_r.md","scores":[0,2,2,2,2,2,2],"total":12,"full_giveaway":false,"note":"No parameter identification (RHS parity, n); student derived u=1/2 cut and hull check."}
+]

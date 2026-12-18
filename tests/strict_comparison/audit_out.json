@@ -1,0 +1,86 @@
+[
+ {
+  "id": "G02",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "must_find 'n=3' is phrased as a value; better 'number of columns n'."
+ },
+ {
+  "id": "G25",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G08",
+  "claims_checked": 3,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "truth 'true' on a counting question is just a label; answer 8 checked."
+ },
+ {
+  "id": "G39",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G21",
+  "claims_checked": 3,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G11",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G34",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G04",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G41",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "trap text 'hand: none; ...' is a leftover placeholder, not a trap."
+ },
+ {
+  "id": "G45",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ },
+ {
+  "id": "G28",
+  "claims_checked": 4,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "trap holds for the plain 2D simplex; a 2D analogue that also has a redundant touching constraint would be degenerate."
+ },
+ {
+  "id": "G15",
+  "claims_checked": 3,
+  "errors": [],
+  "must_find_ok": true,
+  "note": "all claims verified"
+ }
+]

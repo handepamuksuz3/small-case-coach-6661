@@ -1,0 +1,294 @@
+[
+ {
+  "id": "G23",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": "First turn frames uniqueness as 'exactly one optimal point', quietly picking one reading of 'solution'."
+ },
+ {
+  "id": "G38",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G15",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 1,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": "'Integrality of entries' is a property of the vertices (an outcome), not a parameter to vary."
+ },
+ {
+  "id": "G16",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G11",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G47",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": "KEY?: optional 'n' duplicates must_find 'number of vertices n'."
+ },
+ {
+  "id": "G12",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G17",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G46",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   false,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": "The simple-path vs walk reading, which decides the answer, was demoted to optional."
+ },
+ {
+  "id": "G27",
+  "scope_ok": true,
+  "must_found": [
+   true
+  ],
+  "must_in_tier": [
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G41",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G43",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G32",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G09",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 1,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": false,
+  "math_error": "",
+  "note": "First turn steers the student to items 1 and 3, which is the IP optimal set, and skips the parameter table; 'integrality' in must_find is the fixed comparison, not a parameter."
+ },
+ {
+  "id": "G01",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G22",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "",
+  "note": ""
+ },
+ {
+  "id": "G20",
+  "scope_ok": true,
+  "must_found": [
+   true,
+   true
+  ],
+  "must_in_tier": [
+   true,
+   true
+  ],
+  "junk_must": 0,
+  "case_ok": true,
+  "truth_ok": true,
+  "first_turn_ok": true,
+  "math_error": "Ladder says setting w13=4 gives two MSTs; it does not (01 still closes the cycle 0-1-2, so the MST stays unique).",
+  "note": "The tie variant in the ladder is mathematically wrong."
+ }
+]

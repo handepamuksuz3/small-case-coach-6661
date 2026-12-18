@@ -1,0 +1,19 @@
+[
+{"id":"G13","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G25","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G40","scope_ok":true,"must_found":[true],"must_in_tier":[true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G48","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G29","scope_ok":true,"must_found":[true,true],"must_in_tier":[false,false],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":"Tutor's must_find is empty; m and n show up only loosely in optional ('drop x1 or one constraint'). KEY?: the key's trap says the primal optimum is not unique, but y>0 and all reduced costs are zero at a nondegenerate basis, so x=(1,1,2) is unique; the tutor is right."},
+{"id":"G39","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G19","scope_ok":true,"must_found":[true,false],"must_in_tier":[true,false],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":"'Vertices of P' is not listed as a parameter; it is only mentioned in stage0_finding."},
+{"id":"G45","scope_ok":true,"must_found":[],"must_in_tier":[],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G24","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G07","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":1,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":"'Which side of each cut a node is on' is a search variable, not a parameter. KEY?: the key says {0,1} is the unique min cut, but S={0,1,2} also has capacity 1+3=4; the tutor is right."},
+{"id":"G37","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G05","scope_ok":true,"must_found":[true,true,true],"must_in_tier":[true,true,true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G04","scope_ok":true,"must_found":[true],"must_in_tier":[true],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""},
+{"id":"G44","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":1,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":"'Multiplier u' is part of the solution, not a problem parameter."},
+{"id":"G26","scope_ok":true,"must_found":[true,true],"must_in_tier":[true,true],"junk_must":1,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":"'Bipartite vs not' duplicates 'cycle lengths'."},
+{"id":"G10","scope_ok":true,"must_found":[true],"must_in_tier":[true],"junk_must":1,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":"'Integrality (integer vs LP relaxation)' is fixed by the problem and not something to vary."},
+{"id":"G21","scope_ok":true,"must_found":[],"must_in_tier":[],"junk_must":0,"case_ok":true,"truth_ok":true,"first_turn_ok":true,"math_error":"","note":""}
+]

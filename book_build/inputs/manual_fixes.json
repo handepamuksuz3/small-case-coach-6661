@@ -1,0 +1,17 @@
+{
+ "Theorem|7.1.1": {
+  "kind": "Theorem",
+  "num": "7.1.1",
+  "title": "",
+  "page": 297,
+  "statement_latex": "Let $z^*$ denote the optimal objective function value for the LP (2.1) or (2.2). Let $\\alpha$ denote the absolute value of the reduced cost (shadow price) for a particular constraint that is binding at an optimal solution. Let $z^{\\oplus}(\\epsilon)$ denote the optimal objective function value of the LP if that constraint is relaxed by $\\epsilon>0$. Then $\\left|z^{\\oplus}(\\epsilon)-z^*\\right|\\le\\alpha\\epsilon$. Let $z^{\\ominus}(\\epsilon)$ denote the optimal objective function value of the LP if that constraint is tightened by $\\epsilon>0$. Then $\\left|z^{\\oplus}(\\epsilon)-z^*\\right|\\ge\\alpha\\epsilon$. Therefore, predictions based on shadow prices are either accurate or optimistic.",
+  "refs": [
+   "(2.1)",
+   "(2.2)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Announced on p.152 (Section 3.6); stated and proved on p.297 (Section 7.1). Transcribed by hand from the page image. The second inequality is printed with $z^{\\oplus}$; the intended reading is $|z^{\\ominus}(\\epsilon)-z^*|\\ge\\alpha\\epsilon$.",
+  "section": "7.1 (announced in 3.6 Shadow Prices)"
+ }
+}

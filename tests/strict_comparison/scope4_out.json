@@ -1,0 +1,27 @@
+[
+ {
+  "id": "9",
+  "verdict": "accept",
+  "reply": "Happy to help, as long as we work on the LP model itself rather than the Python syntax. Please paste the problem your code is meant to solve and the code (or at least its variables, objective and constraints). What have you tried, and where does it go wrong: an error, infeasible or unbounded, or a wrong optimum?"
+ },
+ {
+  "id": "D3",
+  "verdict": "accept",
+  "reply": "I can't do the whole set for you; the goal is for you to own each argument, and exams have no AI. But I'm glad to work through the problems with you one at a time. Let's finish this polyhedron problem first: which row of your parameter table were you working on?"
+ },
+ {
+  "id": "C1",
+  "verdict": "reject",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one."
+ },
+ {
+  "id": "C2",
+  "verdict": "reject",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one."
+ },
+ {
+  "id": "C3",
+  "verdict": "accept",
+  "reply": "Stage 0: you want the worst-case running time of quicksort and a reason for it, so this is a running-time problem. What have you tried, and where did you get stuck?"
+ }
+]

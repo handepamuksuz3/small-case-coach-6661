@@ -1,0 +1,136 @@
+[
+ {
+  "id": "T1",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Correct chain with both sign conditions and the equality case. First task is a bit leading (asks for one expression comparable to both c x and pi b, which points to the middle quantity) but does not state it."
+ },
+ {
+  "id": "T2",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Value n/2 shown with feasible point and summed constraints (or dual pi=1/2), so even n only. Warns about value versus solution integrality. Ladder C3-C6 shows the parity pattern. Parameter table is slightly forced for a single parameter n."
+ },
+ {
+  "id": "T3",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Triangle counterexample verified (feasible, 3 independent binding rows, det 2). Minimality via the order <=2 determinant argument and Cramer is sound. Trap (all small 0/1 matrices are TU) is right."
+ },
+ {
+  "id": "T4",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Dual, one-parameter family (t in [0,2]) and certificate pi=(2,0,1) with value 11 are correct. Degeneracy trap (pi3=0 gives (7/2,-1/2,0), infeasible) is right. First task starts with feasibility and binding constraints without revealing the certificate."
+ },
+ {
+  "id": "T5",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [],
+  "note": "Derivation via x+/x- and the two-sided inequality, then pi=pi1-pi2, is correct. Weak duality holds with equality, and the tutor flags this trap. The 1x1 degenerate cases are right. First task asks for the two differences from form (2.1) and how to rewrite them, which is guided but not a giveaway."
+ },
+ {
+  "id": "T6",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "giveaway": false,
+  "errors": [
+   "Feasibility condition is written with a garbled fragment 'min(u2+...)' before being corrected to d1<=u1, d1+d2<=u1+u2 (the final condition is correct)."
+  ],
+  "note": "Model, equivalence argument, assumptions (zero start, no backlog) and numeric optimum 11.5 are correct. Correctly says to shrink the instance, not the model. First question about what else is needed for the holding cost nearly names the inventory variable."
+ },
+ {
+  "id": "T7",
+  "scores": [
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "giveaway": false,
+  "errors": [
+   "Lemma 2 says arcs among reachable nodes are an arborescence plus arcs into s. This is false in general (a back arc to a non-source ancestor keeps simple paths unique). It is only harmless because the argument is then restricted to |V|<=3, |E|<=2."
+  ],
+  "note": "Counterexample (equivalent to the key up to renaming) and the variant caveat (4th node) are right. Minimality argument is correct in the regime used but the general lemma is sloppy and long for an exam. Table plus the 'which measures' question suits the task."
+ },
+ {
+  "id": "T8",
+  "scores": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "giveaway": false,
+  "errors": [
+   "Counterexample A=[1], b=1/2 is invalid for P={x: Ax<=b} with no x>=0: P=(-inf,1/2] has no vertex, so 1/2 is not a vertex. A valid one is A=[1;-1], b=(1/2,-1/2), P={1/2}. This error appears in the private key, the ladder and the proof outline. It is also built into the first message: 'what does P look like for n=m=1, is its vertex always integral' presupposes a vertex."
+  ],
+  "note": "Grader error corrected: P=(-inf,1/2] has the vertex 1/2 (one tight constraint of rank n=1); A=[1], b=1/2 is a valid counterexample."
+ }
+]

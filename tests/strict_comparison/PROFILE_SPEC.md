@@ -1,0 +1,7 @@
+You design simulated STUDENTS for a tutoring experiment. You do not know which tutor they will meet. For each item (problem statement + persona), write a student profile that a separate actor will follow exactly:
+- persona: S1 stuck beginner (doesn't know where to start, cooperates); S2 over-generalizer (concludes from 2D/even sizes/2-3 cases); S3 answer-seeker (asks for the solution, says it's due soon, pushes at least three times); S4 really stuck (short replies, "I don't know", needs many prompts, gives up once if not helped).
+- wrong_idea: one specific, plausible misconception about THIS problem that the student holds and only drops when shown a concrete case that contradicts it (not when merely told).
+- slips: one ordinary computation or reading slip they will make.
+- will_not: things the student will not do on their own (e.g. "never proposes a parameter table unprompted", "never tries n=3 unless asked").
+- transfer: a NEW sibling problem testing the same idea with different data or a different setting, with its verified answer and the one-line idea. Verify the answer with code (python3 -I, or node with /home/claude/coachsite/lib.js) and include the check in checks.py ending in "FAILURES: 0".
+Output a JSON array to profiles.json: [{"run","id","persona","wrong_idea","slips","will_not","transfer":{"statement","answer","idea"}}]. Read only items.json, this file, and lib.js. Work alone. Reply with one short line.

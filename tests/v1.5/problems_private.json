@@ -1,0 +1,101 @@
+[
+ {
+  "id": "T1",
+  "task": "prove",
+  "statement": "Let $x$ be feasible for $\\min c^Tx$ s.t. $Ax\\ge b$, $x\\ge 0$, and let $\\pi$ be feasible for $\\max \\pi^Tb$ s.t. $\\pi^TA\\le c^T$, $\\pi\\ge 0$. Prove that $c^Tx \\ge \\pi^Tb$.",
+  "best_method": "direct proof",
+  "small_cases_useful": false,
+  "book": [
+   "Theorem 2.1.1 (Weak Duality)"
+  ],
+  "key": "Chain $c^Tx \\ge (\\pi^TA)x = \\pi^T(Ax) \\ge \\pi^Tb$, using $x\\ge0$ with $\\pi^TA\\le c^T$ for the first inequality and $\\pi\\ge0$ with $Ax\\ge b$ for the second. Both sign conditions are needed; small cases add nothing.",
+  "rigor_pitfalls": "Using an inequality without the sign condition that justifies it (multiplying $\\pi^TA\\le c^T$ by $x$ needs $x\\ge0$)."
+ },
+ {
+  "id": "T2",
+  "task": "prove (with a pattern to discover)",
+  "statement": "For which $n\\ge3$ does the LP relaxation of maximum matching on the cycle $C_n$ ($\\max\\sum_e x_e$, $\\sum_{e\\ni v}x_e\\le1$, $x\\ge0$) have an integral optimal value? Prove your answer.",
+  "best_method": "small cases then direct proof",
+  "small_cases_useful": true,
+  "book": [
+   "Ch. 11 #26 (matching LP)",
+   "Theorem 11.2.2 / TU of bipartite incidence matrices"
+  ],
+  "key": "LP optimum is $n/2$ for every $n$ (all $x_e=1/2$ feasible; summing vertex constraints gives $2\\sum x_e\\le n$). Integer optimum is $\\lfloor n/2\\rfloor$. So the LP value is integral exactly for even $n$; odd $n$ gives a gap of 1/2. Small cases $C_3,C_4,C_5$ reveal the parity pattern; the proof is the sum argument plus an explicit matching.",
+  "rigor_pitfalls": "Stopping at the pattern without proving the upper bound $n/2$ for all $n$; claiming TU for odd cycles."
+ },
+ {
+  "id": "T3",
+  "task": "disprove",
+  "statement": "Claim: if $A\\in\\{0,1\\}^{m\\times n}$ and $b\\in\\mathbb{Z}^m$, then every vertex of $\\{x: Ax\\le b, x\\ge0\\}$ is integral. Prove or disprove.",
+  "best_method": "small-case search for a minimal counterexample, then rigorous verification",
+  "small_cases_useful": true,
+  "book": [
+   "Definition of TU / Theorem on TU and integral polyhedra (Ch. 11)"
+  ],
+  "key": "False. $A$ = edge-vertex incidence of the triangle (rows $(1,1,0),(0,1,1),(1,0,1)$), $b=(1,1,1)$: $(1/2,1/2,1/2)$ is a vertex (three linearly independent tight constraints). 0/1 entries do not imply TU; $\\det A = 2$. No counterexample with $n\\le2$ exists, so $n=3$ is needed.",
+  "rigor_pitfalls": "Not verifying that the point is a vertex (linear independence of tight rows) and feasible."
+ },
+ {
+  "id": "T4",
+  "task": "apply a theorem",
+  "statement": "Use complementary slackness to decide whether $x=(3,1)$ is optimal for $\\max 3x_1+2x_2$ s.t. $x_1+x_2\\le4$, $x_1+3x_2\\le6$, $x_1\\le3$, $x\\ge0$.",
+  "best_method": "direct application with computation",
+  "small_cases_useful": false,
+  "book": [
+   "Corollary 2.1.2 (Complementary Slackness)"
+  ],
+  "key": "All three constraints are tight at $x=(3,1)$ ($3+1=4$, $3+3=6$, $3=3$): a degenerate vertex. A dual solution $y=(2,0,1)$ satisfies $y\\ge0$ and $A^Ty\\ge c$ with equality where $x_j>0$ ($2+0+1=3$, $2+0+0=2$), and $b^Ty=8+0+3=11=c^Tx$. So $x$ is optimal, certified by $y$.",
+  "rigor_pitfalls": "Degeneracy: three tight constraints, so the dual is not determined by the tight set alone; must exhibit a feasible dual and check all conditions."
+ },
+ {
+  "id": "T5",
+  "task": "derive",
+  "statement": "Derive the dual of $\\min c^Tx$ s.t. $Ax=b$ ($x$ free), and prove weak duality for this pair.",
+  "best_method": "direct derivation",
+  "small_cases_useful": false,
+  "book": [
+   "Ch. 2 duality rules / alternative forms \u00a72.1.1",
+   "Theorem 2.1.1"
+  ],
+  "key": "Dual: $\\max \\pi^Tb$ s.t. $\\pi^TA=c^T$, $\\pi$ free. Weak duality: $c^Tx=\\pi^TAx=\\pi^Tb$, so any feasible pair has equal objective (equality, since both constraint sets are equalities).",
+  "rigor_pitfalls": "Signs and free variables: equality constraints give free duals and free primal variables give equality dual constraints."
+ },
+ {
+  "id": "T6",
+  "task": "formulate",
+  "statement": "A firm makes one product over 2 months. Demand is $d_t$, production capacity $u_t$, unit production cost $p_t$, and holding cost $h$ per unit carried from month 1 to 2. Formulate an LP that minimizes total cost and meets demand.",
+  "best_method": "construction (shrink the instance, not the model)",
+  "small_cases_useful": false,
+  "book": [
+   "Ch. 3 formulation methods (multiperiod/inventory)"
+  ],
+  "key": "Variables $x_t\\ge0$ production, $s_1\\ge0$ inventory. Min $p_1x_1+p_2x_2+hs_1$ s.t. $x_1=d_1+s_1$, $x_2+s_1=d_2$, $x_t\\le u_t$. Check with numbers.",
+  "rigor_pitfalls": "Simplifying the model with specific data values; forgetting nonnegativity of inventory."
+ },
+ {
+  "id": "T7",
+  "task": "analyze an algorithm",
+  "statement": "Give a smallest directed graph with a negative arc but no negative cycle on which Dijkstra's algorithm returns a wrong shortest-path distance, and prove it is smallest.",
+  "best_method": "small-case search plus a proof of minimality",
+  "small_cases_useful": true,
+  "book": [
+   "Ch. 12 Dijkstra / shortest paths"
+  ],
+  "key": "3 nodes suffice: arcs $s\\to a$ (2), $s\\to b$ (1), $a\\to b$ ($-2$). Dijkstra makes $b$ permanent at 1, true distance 0. With 2 nodes there is only one path between each pair, so no error is possible.",
+  "rigor_pitfalls": "Not proving minimality; ignoring the no-negative-cycle condition."
+ },
+ {
+  "id": "T8",
+  "task": "find and fix a flawed proof",
+  "statement": "A student writes: 'Since $A$ is totally unimodular, every vertex of $P=\\{x: Ax\\le b\\}$ is integral, because each vertex is $B^{-1}b_B$ and $\\det B=\\pm1$.' Find every gap and fix the argument.",
+  "best_method": "direct (proof checking)",
+  "small_cases_useful": false,
+  "book": [
+   "TU definition and integrality theorem (Ch. 11)",
+   "Cramer's rule"
+  ],
+  "key": "Gaps: needs $b$ integral; needs $B$ to be a nonsingular square submatrix of tight rows (vertex = unique solution of $n$ linearly independent tight constraints); $\\det B=\\pm1$ follows from TU and nonsingularity; then Cramer's rule gives integrality. Counterexample to the unstated hypothesis: $A=[1]$, $b=1/2$.",
+  "rigor_pitfalls": "Accepting 'det = \u00b11' without nonsingularity; missing integral $b$."
+ }
+]

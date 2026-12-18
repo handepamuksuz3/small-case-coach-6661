@@ -1,0 +1,131 @@
+[
+ {
+  "id": "T5",
+  "diagnosis": {
+   "task_type": "derive a dual + prove (weak duality)",
+   "concepts_and_book_refs": [
+    "Primal (2.1) $\\min c\\cdot x$, $Ax\\ge b$, $x\\ge0$ and dual (2.2) $\\max b\\cdot\\pi$, $A^T\\pi\\le c$, $\\pi\\ge0$ (§2.1)",
+    "Example 2.3 (§2.1.1): free variables via $x=x^+-x^-$; dual of (2.15) is (2.16) with equality constraints $A^T\\pi=c$",
+    "Theorem 2.1.1 Weak Duality; Corollary 2.1.6; Theorem 2.1.7 (min primal vs. max dual, any form)",
+    "Ch. 2 Problem 24 (weak duality for $Ax=b$, $x\\ge0$) is the sibling exercise"
+   ],
+   "obstacle": "Converting both features at once (equality constraints AND free variables) into form (2.1) correctly, and then simplifying the resulting dual; the sign of $\\pi$ (free) is the usual error."
+  },
+  "method": {
+   "chosen": "direct proof",
+   "reason": "The dual follows from a mechanical reduction to the book's form (2.1) as in Example 2.3, and weak duality is a three-line definition chase; small cases serve only as a $1\\times1$ sanity check."
+  },
+  "private_key": {
+   "must_find": [
+    "Equality $Ax=b$ must become $Ax\\ge b$, $-Ax\\ge -b$ (or be handled directly)",
+    "$x$ free must become $x^+-x^-$, $x^\\pm\\ge0$",
+    "Resulting dual: $\\max b\\cdot\\pi$ s.t. $A^T\\pi=c$, $\\pi$ free (from $\\pi=\\pi^1-\\pi^2$ and the pair of inequalities $A^T\\pi\\le c$, $-A^T\\pi\\le -c$)"
+   ],
+   "ladder": [
+    "$1\\times1$: $\\min cx$ s.t. $ax=b$, $x$ free; cases $a\\ne0$ vs $a=0$ (then $b=0$ or infeasible), $c=0$ vs $c\\ne0$",
+    "Write the $1\\times1$ dual by hand; note $\\pi$ has no sign",
+    "General reduction to (2.1), then simplify",
+    "Weak duality: compute $c\\cdot x-b\\cdot\\pi$ for feasible pair"
+   ],
+   "trap": "For this pair weak duality holds with EQUALITY for every feasible pair ($c\\cdot x=\\pi^TAx=b\\cdot\\pi$), so the student may 'prove' an inequality by a step that is really an equality, or wrongly put $\\pi\\ge0$; also: if the dual is feasible then $c\\in\\mathrm{row}(A)$ and the primal objective is constant on $\\{x:Ax=b\\}$. $1\\times1$ with $a=0,c\\ne0,b=0$: primal unbounded, dual infeasible, consistent.",
+   "proof_outline": "(i) Derivation. Write $x=x^+-x^-$ with $x^\\pm\\ge0$ and $Ax=b \\iff Ax\\ge b,\\,-Ax\\ge-b$. The primal becomes $\\min (c,-c)\\cdot(x^+,x^-)$ s.t. $\\begin{pmatrix}A&-A\\\\-A&A\\end{pmatrix}(x^+,x^-)\\ge(b,-b)$, $(x^+,x^-)\\ge0$, which is form (2.1); the two problems are equivalent (every feasible $x$ gives a feasible $(x^+,x^-)=(\\max(x,0),\\max(-x,0))$ with equal cost, and conversely $x^+-x^-$ is feasible with equal cost). By (2.2) its dual is $\\max (b,-b)\\cdot(\\pi^1,\\pi^2)$ s.t. $A^T\\pi^1-A^T\\pi^2\\le c$, $-A^T\\pi^1+A^T\\pi^2\\le -c$, $\\pi^1,\\pi^2\\ge0$. Setting $\\pi=\\pi^1-\\pi^2$ (every $\\pi\\in\\mathbb{R}^m$ arises this way, and the program depends on $(\\pi^1,\\pi^2)$ only through $\\pi$), the two inequalities give $A^T\\pi=c$, so the dual is $\\max b\\cdot\\pi$ s.t. $A^T\\pi=c$, $\\pi$ free. Same as Example 2.3 combined with its symmetric counterpart. (ii) Weak duality. Let $\\tilde x$ satisfy $A\\tilde x=b$ and $\\tilde\\pi$ satisfy $A^T\\tilde\\pi=c$. Then $c\\cdot\\tilde x=(A^T\\tilde\\pi)\\cdot\\tilde x=\\tilde\\pi^T A\\tilde x=\\tilde\\pi\\cdot b$, so $c\\cdot\\tilde x\\ge b\\cdot\\tilde\\pi$ (with equality). Uses only the constraints; no sign conditions are needed because none exist. Corollaries: if primal is unbounded the dual is infeasible and vice versa; any feasible pair is optimal. Alternatively cite Theorem 2.1.7 after (i), but the direct computation is required for 'prove'. Check: $1\\times1$, $a=2,b=4,c=6$: $x=2$, $\\pi=3$, both values $12$."
+  },
+  "first_turn": "**Problem type:** derive a dual LP, then prove weak duality for that pair (direct proof; small cases only as a sanity check).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** Tovey's dual recipe (2.2) is stated for the primal form (2.1): $\\min c\\cdot x$, $Ax\\ge b$, $x\\ge0$. Your primal differs from (2.1) in two ways. What are they, and how could you rewrite each one so that the problem is in form (2.1)? (Example 2.3 in §2.1.1 handles one of them.)"
+ },
+ {
+  "id": "T6",
+  "diagnosis": {
+   "task_type": "formulate an LP",
+   "concepts_and_book_refs": [
+    "Ch. 3 opening guidelines: keep data separate, don't simplify the model using specific data values",
+    "§3.5: debug the model on small cases where you know the optimum",
+    "Multiperiod / inventory balance modelling (§3.3 LP modelling methods; cf. Ch. 3 Problem 21, QRS sausages)"
+   ],
+   "obstacle": "Defining the decision variables (production per month AND the carried inventory) and writing the inventory balance (flow conservation) correctly; deciding = vs $\\ge$ for demand and what happens to leftover stock."
+  },
+  "method": {
+   "chosen": "construction",
+   "reason": "It is a formulation task, so the student builds the model in general symbols and tests it on a tiny numeric instance (shrink the instance, never the model)."
+  },
+  "private_key": {
+   "must_find": [
+    "Decision variables $x_1,x_2$ (production) and $s_1$ (inventory carried from month 1 to 2)",
+    "Balance constraints $x_1=d_1+s_1$ and $s_1+x_2\\ge d_2$ (or $=$)",
+    "Bounds $0\\le x_t\\le u_t$, $s_1\\ge0$ (no backlogging)"
+   ],
+   "ladder": [
+    "$T=1$: $\\min p_1x_1$ s.t. $x_1\\ge d_1$, $0\\le x_1\\le u_1$",
+    "$T=2$ in symbols: add the linking variable",
+    "Numeric test: e.g. $d=(3,5)$, $u=(6,4)$, $p=(1,2)$, $h=\\tfrac12$: expect produce $6,2$, carry $3$? check: $d_2=5>u_2=4$ forces carry $\\ge1$; cheaper to carry all since $p_1+h<p_2$: $x=(6,2)$, $s_1=3$, cost $6+4+1.5=11.5$",
+    "Infeasible test: $u_1+u_2<d_1+d_2$ or $u_1<d_1$"
+   ],
+   "trap": "Writing $x_1\\ge d_1$ and $x_1+x_2\\ge d_1+d_2$ without an inventory variable (then holding cost is lost or the cumulative constraint allows month-1 shortfall to be backfilled by month 2 = backlogging); or using data to drop $s_1$ ('$p_1+h>p_2$, so never carry'), which violates Tovey's rule. Also: unstated assumptions (zero initial and final inventory) must be stated.",
+   "proof_outline": "Model (assume zero starting inventory, no backlog, leftover after month 2 has no value): $\\min p_1x_1+p_2x_2+h s_1$ s.t. $x_1-s_1=d_1$, $s_1+x_2\\ge d_2$, $0\\le x_t\\le u_t$ ($t=1,2$), $s_1\\ge0$. Correctness: (a) every feasible production plan meeting demand on time with no backlog gives a feasible $(x,s_1)$ with $s_1=x_1-d_1$ the carried units, and objective equals true cost; (b) conversely any feasible $(x,s_1)$ is such a plan, since $s_1\\ge0$ means month-1 demand met from month-1 production and $s_1+x_2\\ge d_2$ means month-2 demand met. Equality vs $\\ge$ in month 1: with $x_1\\ge d_1+s_1$ an optimal solution can be chosen with equality when $h\\ge0$, but the equality form is what correctly defines $s_1$; month-2 can be $=$ w.l.o.g. when $p_2\\ge0$. Feasibility iff $d_1\\le u_1$ and $d_1+d_2\\le u_1+\\min(u_2+\\ldots)$, i.e. $d_1\\le u_1$, $d_1+d_2\\le u_1+u_2$. Verified on the numeric instance (optimum $11.5$)."
+  },
+  "first_turn": "**Problem type:** LP formulation (a construction task). We'll keep the model fully general and only use a tiny numeric instance to test it, as Tovey's Ch. 3 guidelines and §3.5 recommend.\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** Start with the 1-month version of the problem ($T=1$). What is the decision variable, and what are the objective and constraints? Then: when you add month 2, what quantity (other than how much to produce) do you need to know to compute the holding cost?"
+ },
+ {
+  "id": "T7",
+  "diagnosis": {
+   "task_type": "find a smallest counterexample and prove minimality",
+   "concepts_and_book_refs": [
+    "Algorithm 12.6.1 (Dijkstra, §12.6), stated for $w_{ij}\\ge0$; Step 3 scans only arcs to temporary nodes",
+    "Theorem 12.6.2 (correctness needs nonnegative lengths)",
+    "Ch. 12 Problem 10: devise a graph with negative arcs but no negative cycles where Dijkstra fails"
+   ],
+   "obstacle": "Seeing which step of the correctness proof uses $w\\ge0$ (a node made permanent can later be reached more cheaply), then turning 'smallest' into a measured claim (|V| and |E|) with a lower-bound proof for every smaller graph."
+  },
+  "method": {
+   "chosen": "combination",
+   "reason": "Small-case search by increasing $|V|$ and $|E|$ finds the counterexample, then a general argument must prove no smaller graph works."
+  },
+  "private_key": {
+   "must_find": [
+    "Number of nodes $|V|$",
+    "Number of arcs $|E|$",
+    "Signs of arc lengths (where the negative arc sits)",
+    "Which Dijkstra variant (book's: permanent labels never updated vs. a variant that relaxes into permanent nodes)"
+   ],
+   "ladder": [
+    "$|V|=2$ all arc sets",
+    "$|V|=3$ with $|E|=2$",
+    "$|V|=3$, $|E|=3$",
+    "$|V|=4$ for the variant"
+   ],
+   "trap": "'Smallest' is ambiguous (nodes vs arcs) and depends on the Dijkstra version: for the book's Algorithm 12.6.1 the minimum is $|V|=3$, $|E|=3$ (e.g. $s\\to a$:1, $s\\to b$:2, $b\\to a$:$-2$ gives $\\pi_a=1$, true $0$; checked by simulation); if permanent labels may be lowered (without rescanning) that graph is computed correctly and one more node/arc ($a\\to t$:1, $\\pi_t=2$ vs true $1$) is needed. Also ties in Step 2 must not be what makes it fail (example should fail under every tie-break).",
+   "proof_outline": "Fix Algorithm 12.6.1. Counterexample $G$: $V=\\{s,a,b\\}$, $w_{sa}=1$, $w_{sb}=2$, $w_{ba}=-2$; no cycles, so no negative cycle. Run: $s$ permanent, $\\pi_a=1,\\pi_b=2$; select $a$ (unique min) permanent; select $b$, scan: $a$ permanent, skipped; end with $\\pi_a=1>0=\\mathrm{dist}(a)$. Minimality: Lemma 1: throughout, a finite $\\pi_v$ is the length of some $s$–$v$ walk (induction on updates), and $\\pi_s=0=\\mathrm{dist}(s)$ since no negative cycles. Lemma 2: if every node $v$ reachable from $s$ has exactly one simple $s$–$v$ path, the algorithm is correct. Proof: the arcs among reachable nodes are the arcs of an out-arborescence $T$ rooted at $s$ plus arcs into $s$ (any other arc $(y,v)$ with $y$ reachable, $y$ not the $T$-parent of $v$, would give a second simple $s$–$v$ path unless $v$ is an ancestor of $y$, i.e. closes a cycle; with $|V|\\le3,|E|\\le2$ only cycles through $s$ are possible, and $\\pi_s=0=\\mathrm{dist}(s)$ is never lowered by Lemma 1). Induct on depth in $T$: when the parent $u$ of $v$ is selected, $\\pi_u=\\mathrm{dist}(u)$ and $v$ is still temporary because its only finite-label source is $u$; Step 3 sets $\\pi_v\\le\\mathrm{dist}(u)+w_{uv}=\\mathrm{dist}(v)$, and Lemma 1 gives $\\ge$. Unreachable nodes keep $\\infty$. Case $|V|\\le2$: Lemma 2 applies. Case $|V|=3$, $|E|\\le2$: two distinct simple $s$–$v$ paths need $\\ge3$ arcs ($sv$ and $sxv$), so Lemma 2 applies. Hence any failing graph has $|V|\\ge3$ and $|E|\\ge3$, and $G$ attains both, so it is smallest in both measures. Exhaustive simulation (weights $-3..3$, $|V|\\le3$, $|E|\\le2$): zero failures, consistent."
+  },
+  "first_turn": "**Problem type:** find a smallest counterexample, then prove nothing smaller works (small-case search + a general proof). Book home: Algorithm 12.6.1, Theorem 12.6.2, and Ch. 12 Problem 10.\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** Fill in this table. List everything about the input graph (and the algorithm) that could vary, and the smallest value that still makes sense.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nAlso: \"smallest\" can be measured more than one way. Which measures will you use?"
+ },
+ {
+  "id": "T8",
+  "diagnosis": {
+   "task_type": "find and fix a flawed proof",
+   "concepts_and_book_refs": [
+    "Definition 11.2 (TU: every square submatrix has determinant $0,\\pm1$), §11.2",
+    "Definition 4.8 (basic solution: binding rows of rank $n$) and Theorem 4.4.8 (extreme points are basic), §4.4",
+    "Cramer's rule / adjugate formula: standard linear algebra, not in the book's index (label outside the book)"
+   ],
+   "obstacle": "Spotting the hidden hypothesis (integral $b$) and the notation slip: for $P=\\{x:Ax\\le b\\}$ a vertex is not '$B^{-1}b_B$' with $B$ a column basis, but the unique solution of $A_{I,:}x=b_I$ for $n$ linearly independent binding rows $I$; and '$\\det=\\pm1$ hence integral' needs Cramer's rule."
+  },
+  "method": {
+   "chosen": "direct proof",
+   "reason": "This is a definition chase with one cited theorem and one linear-algebra fact; a $1\\times1$ case is only a sanity check for each hypothesis."
+  },
+  "private_key": {
+   "must_find": [
+    "$b$ must be integral (counterexample $A=[1]$, $b=\\tfrac12$: vertex $\\tfrac12$)",
+    "The 'basis' must be a square nonsingular $n\\times n$ submatrix of binding rows $A_{I,:}$ (Def. 4.8 / Thm 4.4.8), and then TU gives $\\det\\in\\{0,\\pm1\\}$ and nonsingularity gives $\\pm1$",
+    "Integrality of $A_{I,:}^{-1}b_I$ needs Cramer's rule (each entry $\\det(\\cdot)/\\det A_{I,:}$ with integer numerator) or adjugate"
+   ],
+   "ladder": [
+    "$1\\times1$: $A=[1]$, $b$ integral vs not",
+    "$2\\times2$ TU matrix with fractional $b$",
+    "Check: does $P$ have a vertex at all (pointed)?"
+   ],
+   "trap": "Thinking TU alone suffices; or claiming $\\det B=\\pm1$ for any square submatrix (TU allows $0$; need nonsingular); also forgetting that $P$ might have no vertices (then the claim is vacuous, not false).",
+   "proof_outline": "Assume $A\\in\\mathbb{Z}^{m\\times n}$ TU (entries are $1\\times1$ minors, so in $\\{0,\\pm1\\}$) and $b\\in\\mathbb{Z}^m$. Let $\\bar x$ be a vertex of $P$. By Theorem 4.4.8 / Definition 4.8, the rows binding at $\\bar x$ have rank $n$; choose $n$ linearly independent binding rows $I$, so $B:=A_{I,:}$ is $n\\times n$ nonsingular and $\\bar x$ is the unique solution of $Bx=b_I$. $B$ is a square submatrix of $A$, so $\\det B\\in\\{0,\\pm1\\}$ by Def. 11.2, and $\\det B\\ne0$, so $\\det B=\\pm1$. By Cramer's rule (outside the book) $\\bar x_j=\\det B^{(j)}/\\det B$, where $B^{(j)}$ is $B$ with column $j$ replaced by $b_I$; $B^{(j)}$ is an integer matrix (entries of $A$ and $b$ are integers), so $\\det B^{(j)}\\in\\mathbb{Z}$ and $\\bar x_j\\in\\mathbb{Z}$. Gaps in the original: (1) integrality of $b$ never assumed (fails for $A=[1],b=\\tfrac12$); (2) '$B$' and '$b_B$' undefined for inequality form, must be $n$ independent binding rows, whose existence is the characterization of vertices; (3) TU gives $\\det\\in\\{0,\\pm1\\}$, $\\pm1$ needs nonsingularity; (4) step '$\\det=\\pm1\\Rightarrow B^{-1}b_B$ integral' needs Cramer/adjugate and integral $b_B$; (5) if $P$ has no vertex the statement is vacuous."
+  },
+  "first_turn": "**Problem type:** find and fix a flawed proof (direct proof; we check every step against the definitions).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** Go through the student's sentence one claim at a time. For each claim, write which definition or theorem would justify it and which hypotheses that result needs. Then test the conclusion on the smallest case you can: $n=m=1$. What does $P$ look like there, and is its vertex always integral?"
+ }
+]

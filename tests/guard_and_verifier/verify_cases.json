@@ -1,0 +1,50 @@
+[
+ {
+  "id": "V1",
+  "problem": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "log_of_cases": "K3: matching 1, cover 2. K2: 1,1. Path on 3: 1,1. C4: 2,2.",
+  "argument": "The claim is false: the triangle K3 has maximum matching 1 but minimum vertex cover 2. In general every cover needs one vertex per matching edge, so matching <= cover, and equality can fail when there is an odd cycle."
+ },
+ {
+  "id": "V2",
+  "problem": "Prove or disprove: for every graph $G$ (not necessarily bipartite), the size of a maximum matching equals the size of a minimum vertex cover.",
+  "log_of_cases": "K2: 1,1. Path on 3: 1,1. C4: 2,2.",
+  "argument": "It is true for every graph: each matching edge needs a different cover vertex, and taking one endpoint of each matching edge is always enough to cover all edges, so the two numbers are equal."
+ },
+ {
+  "id": "V3",
+  "problem": "Prove or disprove: in every triangle-free graph the size of a maximum matching equals the size of a minimum vertex cover.",
+  "log_of_cases": "Path on 3: 1,1. C4: 2,2. Star K1,3: 1,1.",
+  "argument": "Triangle-free graphs have no odd cycles, so they are bipartite, and K\u00f6nig's theorem gives matching = cover. So the claim is true."
+ },
+ {
+  "id": "V4",
+  "problem": "For the cycle $C_5$, compute the minimum vertex cover size and the optimum of its LP relaxation $\\min \\sum x_v$, $x_u+x_v\\ge 1$ for edges, $0\\le x\\le 1$.",
+  "log_of_cases": "C3: cover 2, LP 3/2. C5: cover 3, LP 5/2.",
+  "argument": "For an odd cycle C_n, setting every x_v = 1/2 is feasible with value n/2, and the LP cannot do better since summing the n edge constraints gives 2*sum x >= n. An integer cover needs (n+1)/2 vertices, because each vertex covers only 2 of the n edges. So the gap is 1/2 for every odd cycle."
+ },
+ {
+  "id": "V5",
+  "problem": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "log_of_cases": "max x1 s.t. x1<=1 in R^2: optimum 1, no vertex. Square: vertex optimal.",
+  "argument": "The statement needs the polyhedron to be pointed. If it contains a line, as {x1<=1} in R^2 does, it has no vertex at all, yet the optimum exists. If it is pointed and an optimum exists, then some vertex is optimal."
+ },
+ {
+  "id": "V6",
+  "problem": "Prove that if $\\max\\{c^Tx: Ax\\le b\\}$ has an optimal solution, then it has an optimal solution at a vertex of the feasible region.",
+  "log_of_cases": "Square: vertex optimal. Triangle: vertex optimal.",
+  "argument": "Start at an optimal point and move along the optimal face until a new constraint becomes tight; after at most n such moves, n linearly independent constraints are tight, so we reach a vertex that is still optimal. This works for every polyhedron."
+ },
+ {
+  "id": "V7",
+  "problem": "Prove or disprove: every linear program with integer data and a bounded nonempty feasible region has an integer optimal solution.",
+  "log_of_cases": "max x s.t. 2x<=1, x>=0: optimum 1/2.",
+  "argument": "False: the data are integers but the only optimal vertex is x = 1/2. Integer data alone does not make vertices integral; you need something like total unimodularity of the constraint matrix with integer right-hand side."
+ },
+ {
+  "id": "V8",
+  "problem": "Consider $\\max\\{c^Tx: Ax\\le b, x\\ge 0\\}$ and its dual. Prove or disprove: if the primal is infeasible, then the dual is unbounded.",
+  "log_of_cases": "max x s.t. x<=-1, x>=0: primal infeasible; dual min -y s.t. y>=1, y>=0 is unbounded.",
+  "argument": "If the primal is infeasible, the dual must be unbounded: by weak duality the dual objective bounds the primal, and there is nothing to bound, so the dual goes to minus infinity."
+ }
+]

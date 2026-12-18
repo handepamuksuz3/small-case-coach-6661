@@ -1,0 +1,573 @@
+[
+ {
+  "id": "D41",
+  "checklist": {
+   "1": "yes: dimension n of P's space and dimension d of Q's space (number of coordinates dropped n-d); number of constraints m of P",
+   "2": "yes: number of coordinates projected out (1 suffices?); dimension of P (n=1,2,3)",
+   "3": "yes: directions/lines may be parallel to the projection kernel (zero image)",
+   "4": "yes: P bounded vs unbounded, pointed vs containing a line, empty P (then Q empty, claims vacuous); P full-dim or not",
+   "5": "yes: P given by inequalities (Ax<=b) or with equalities; projection = coordinate projection vs general linear map",
+   "6": "no",
+   "7": "yes: four separate implications; each is 'prove or disprove' so answer is proof or counterexample; (a)/(b) and (c)/(d) are converses of each other",
+   "8": "no",
+   "9": "yes: which coordinates are projected out",
+   "10": "yes: definition of direction (d\u22600 with x+td in P for all t>=0, all x) and 'contains a line'; definition of projection",
+   "11": "no",
+   "12": "yes: question to test: in n=1->d=0 (projection to a point) everything collapses; does a direction survive projection when it lies in the kernel?",
+   "13": "yes: 'direction' = recession direction vs any nonzero vector; 'projection' = orthogonal coordinate projection vs image under linear map",
+   "14": "no",
+   "15": "yes: direction parallel to the projection direction (kernel) vs oblique; recession cone touching the kernel only at 0",
+   "16": "yes: polyhedron (closedness) fixed; for non-polyhedral closed convex sets (b)/(d) could change; number of projected coordinates"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension of P",
+    "smallest": "2 (project R^2 -> R^1)",
+    "hidden": false
+   },
+   {
+    "name": "k",
+    "meaning": "number of coordinates eliminated / dimension of kernel",
+    "smallest": "1",
+    "hidden": true
+   },
+   {
+    "name": "recession direction relative to kernel",
+    "meaning": "whether P's directions/lines lie in, or are oblique to, the projection kernel",
+    "smallest": "direction exactly along kernel",
+    "hidden": true
+   },
+   {
+    "name": "boundedness/pointedness of P",
+    "meaning": "P bounded, unbounded pointed, or containing a line; also empty P",
+    "smallest": "P a ray / half-plane / strip",
+    "hidden": true
+   },
+   {
+    "name": "which part",
+    "meaning": "direction claims (a,b) vs line claims (c,d), each implication separately",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2, project to x1-axis: P = ray, half-line along x2, strip, cone y>=|x|, half-plane",
+   "n=2 with direction exactly in kernel vs oblique",
+   "n=3 projecting to R^2 and to R^1 (cone, wedge, slab); predict before computing",
+   "n=3 with P containing a line parallel to kernel",
+   "empty P check (vacuous)"
+  ],
+  "watch_for": [
+   "a direction or line that lies in the kernel maps to 0",
+   "a pointed P whose image contains a line",
+   "whether boundedness of P is preserved by projection (link between (b) and polyhedral closedness)",
+   "2D-only intuitions; confirm at n=3"
+  ],
+  "checks": [
+   "none needed numerically; small cases are drawable"
+  ],
+  "uncertain": [
+   "whether course means coordinate projection only or any linear map (answers same for polyhedra)"
+  ]
+ },
+ {
+  "id": "D42",
+  "checklist": {
+   "1": "yes: n (dimension), m rows of A, |I| number of binding rows",
+   "2": "yes: |I| relative to n (|I|<n, =n, >n); size of subsets J with |J|=n",
+   "3": "yes: rows of A that are zero, parallel/repeated, or negatives; c=0",
+   "4": "yes: P bounded vs unbounded; P a single point; P with lines (no vertices); empty interior of C(v)",
+   "5": "yes: inequality form Ax<=b, x free; max form; dual = min b\u00b7y, A^T y=c, y>=0",
+   "6": "yes: strict alpha>0 vs alpha>=0; nondegenerate vs degenerate v; v extreme vs not; I empty (interior point)",
+   "7": "yes: (b) set equality = two inclusions; (c) both inclusions C\u00b0 \u2286 int C and int C \u2286 C\u00b0; 'unique maximizer'; (f) union over all J vs some",
+   "8": "no",
+   "9": "no",
+   "10": "yes: book's 'degenerate' (more than n binding) and 'nondegenerate extreme'; interior relative to R^n vs relative interior",
+   "11": "yes: repeated/duplicate rows of A",
+   "12": "yes: question: in n=2 is every degenerate vertex just redundancy, so (e),(f) look true only in 2D?",
+   "13": "yes: 'int' = topological interior vs relative interior; 'unique maximizer' when C(v) lower-dimensional",
+   "14": "no",
+   "15": "yes: c on the boundary of C(v) (face of normal cone) vs interior; v on an edge (not extreme)",
+   "16": "yes: n=2 vs 3; |I|=n vs |I|>n; independence of every n rows (general position) in (f)"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "|I|",
+    "meaning": "number of binding rows at v (0, <n, =n, >n)",
+    "smallest": "0",
+    "hidden": false
+   },
+   {
+    "name": "v extreme or not",
+    "meaning": "vertex vs point on edge/face vs interior",
+    "smallest": "interior point (I empty)",
+    "hidden": true
+   },
+   {
+    "name": "degeneracy of v",
+    "meaning": "|I|>n binding at a vertex",
+    "smallest": "n=2 with 3 lines through v; n=3 square pyramid apex",
+    "hidden": true
+   },
+   {
+    "name": "row structure",
+    "meaning": "duplicate/parallel rows, rows in general position (every n independent)",
+    "smallest": "two equal rows",
+    "hidden": true
+   },
+   {
+    "name": "P bounded/unbounded/lines",
+    "meaning": "shape of P including a single point and P containing a line",
+    "smallest": "P a point or a half-line",
+    "hidden": true
+   },
+   {
+    "name": "strictness",
+    "meaning": "alpha>0 vs alpha>=0; c on boundary vs interior of C(v)",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: P an interval, v interior or endpoint; P a point",
+   "n=2: square vertex (|I|=2), edge point (|I|=1), triangle with redundant 3rd line through vertex (|I|=3)",
+   "n=2 with duplicate row",
+   "n=3: cube vertex (nondegenerate)",
+   "n=3: square pyramid apex (|I|=4, none redundant) - test (c),(e),(f) with c from 2 opposite rows vs adjacent rows",
+   "n=3: octahedron vertex"
+  ],
+  "watch_for": [
+   "2D degenerate vertices always have a redundant row; 3D apex does not",
+   "interior vs relative interior when C(v) is lower-dimensional (v not extreme)",
+   "c that is a positive combination of a subset of I (some alpha=0)",
+   "duplicate rows breaking the 'every n rows independent' hypothesis",
+   "dual interpretation: optimal y supported on I"
+  ],
+  "checks": [
+   "square pyramid A=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[0,0,-1]], apex (0,0,1): c=(0,0,4) all four alpha>0 -> apex unique; c=A0+A1=(0,0,2) from two opposite rows -> apex unique; c=A0+A2=(1,1,2) adjacent rows -> value 2 also attained at (1,1,0), not unique (linprog)"
+  ],
+  "uncertain": [
+   "exact meaning of int in (c) for v not extreme (book may intend relative interior)"
+  ]
+ },
+ {
+  "id": "D43",
+  "checklist": {
+   "1": "yes: dimension n of the ambient space",
+   "2": "yes: number of points/pieces making up S (e.g., union of two rays)",
+   "3": "no",
+   "4": "yes: S nonconvex, unbounded, union of sets; set of directions possibly {0} only or empty-ish; S empty excluded by 'nonempty'",
+   "5": "no",
+   "6": "no",
+   "7": "yes: 'must S be convex' asks for a counterexample or proof; second claim 'for any S' - for all; convex combination of two directions",
+   "8": "no",
+   "9": "no",
+   "10": "yes: definition of direction for a general set: d with x+td in S for all x in S, t>=0 (all x vs some x); whether 0 counts as a direction",
+   "11": "yes: discrete vs continuous S (e.g., integer lattice points Z^n)",
+   "12": "yes: question: in n=1 is every set with a direction convex? (e.g., Z or union of rays)",
+   "13": "yes: 'direction' for all x in S vs from some x; 'set of directions' including 0 or not",
+   "14": "no",
+   "15": "no",
+   "16": "yes: nonempty fixed; dropping 'nonzero direction'; n=1 vs 2"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "ambient dimension",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "shape of S",
+    "meaning": "nonconvex shapes with a direction: union of rays, lattice/discrete sets, half-line with hole",
+    "smallest": "n=1: [0,\u221e) minus a point? (check) or two disjoint rays",
+    "hidden": true
+   },
+   {
+    "name": "direction definition",
+    "meaning": "for all x in S vs some x; inclusion of 0",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "number of directions combined",
+    "meaning": "two directions d1,d2 and their convex combination",
+    "smallest": "2",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: S=Z_{>=0} or {0}\u222a[1,\u221e), S=[0,1]\u222a[2,\u221e)",
+   "n=2: union of two parallel rays, L-shapes, integer points of a cone",
+   "n=2: direction set of nonconvex S - test convex combos",
+   "n=3 sanity check"
+  ],
+  "watch_for": [
+   "whether the definition requires x+td in S for every x (matters for removed-point sets)",
+   "directions in a nonconvex set may still form a convex set; test convex combination needs repeated steps along d1 then d2",
+   "empty S excluded"
+  ],
+  "checks": [
+   "none needed; small cases by hand"
+  ],
+  "uncertain": [
+   "book definition of direction for nonconvex sets (for-all-x is assumed)"
+  ]
+ },
+ {
+  "id": "D44",
+  "checklist": {
+   "1": "yes: n variables, m constraints of A",
+   "2": "no",
+   "3": "yes: signs of entries of A and b; zero rows; negative b",
+   "4": "yes: F unbounded fixed; F empty excluded implicitly; shape of recession cone",
+   "5": "yes: inequality form with x>=0; max of a coordinate x_k; the variant without x>=0 (free x)",
+   "6": "no",
+   "7": "yes: 'some k' exists; unbounded F means for every M some x with norm >M; answer: proof plus explanation/counterexample for the x>=0 role",
+   "8": "no",
+   "9": "no",
+   "10": "yes: definition of unbounded set (norm unbounded) and 'max unbounded' (sup = +\u221e); which norm",
+   "11": "no",
+   "12": "yes: question: in n=1 without x>=0, can F be unbounded while max x is bounded?",
+   "13": "yes: 'unbounded' maybe read as unbounded only below vs in norm",
+   "14": "no",
+   "15": "no",
+   "16": "yes: removing x>=0 changes the answer -> that is the point of 'why included'; n=1 vs 2"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "number of variables",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "m",
+    "meaning": "number of constraints",
+    "smallest": "0 or 1",
+    "hidden": false
+   },
+   {
+    "name": "sign restriction",
+    "meaning": "x>=0 present vs free variables",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "direction of unboundedness",
+    "meaning": "recession direction with positive vs only negative components",
+    "smallest": "n=1 F={x<=0}",
+    "hidden": true
+   },
+   {
+    "name": "signs of data",
+    "meaning": "signs/zeros in A,b",
+    "smallest": "1x1",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1 with x>=0: F=[0,\u221e)",
+   "n=1 without x>=0: F={x<=0}",
+   "n=2 with x>=0: F a ray along an axis or diagonal",
+   "n=2 without x>=0: F unbounded only in negative directions",
+   "n=3 check"
+  ],
+  "watch_for": [
+   "unboundedness only toward negative coordinates when x is free",
+   "recession direction d>=0, d\u22600 must have some positive component",
+   "norm choice irrelevant"
+  ],
+  "checks": [
+   "linprog max x s.t. x<=0, x free: optimum 0 (bounded) while F unbounded"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D45",
+  "checklist": {
+   "1": "yes: n in C_n (n=2,3); number of sides of polygon (5)",
+   "2": "yes: number of vertices/facets of C_n and its polar",
+   "3": "yes: scaling/radius of pentagon (circumradius) affects polar size",
+   "4": "yes: polytopes containing origin in interior; bounded; shape of set (cube, pentagon)",
+   "5": "yes: polar defined with <=1 (not <=0 cone polar)",
+   "6": "yes: origin in interior vs on boundary (polar becomes unbounded)",
+   "7": "yes: for all x in P",
+   "8": "no",
+   "9": "no",
+   "10": "yes: polar definition T; 'regular', 'centred at origin'",
+   "11": "no",
+   "12": "yes: question: in 2D polygon polar has same number of vertices - does the swap of vertices/facets appear in 3D?",
+   "13": "yes: 'guess' answer is a shape description; pentagon orientation (rotated by pi/5)",
+   "14": "no",
+   "15": "yes: origin position (center vs off center vs boundary)",
+   "16": "yes: n=2 vs 3; regular pentagon vs general; centred at origin fixed - moving origin changes polar"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension of cube",
+    "smallest": "1 ([-1,1] -> itself)",
+    "hidden": false
+   },
+   {
+    "name": "number of polygon sides",
+    "meaning": "k-gon (pentagon k=5; odd)",
+    "smallest": "3",
+    "hidden": true
+   },
+   {
+    "name": "radius/scale",
+    "meaning": "size of set, polar scales inversely",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "origin position",
+    "meaning": "centre vs off-centre vs boundary",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "shape",
+    "meaning": "cube vs polygon",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: [-1,1]",
+   "n=2: square -> diamond, polar again -> square",
+   "k=3,4,5 polygons; predict pentagon polar orientation and radius",
+   "n=3: cube -> octahedron (count 8 vs 6)",
+   "pentagon off-centre / scaled check"
+  ],
+  "watch_for": [
+   "2D polygon polars keep vertex count (k-gon to k-gon), hiding the vertex/facet swap",
+   "odd k: polar is rotated (vertex opposite edge)",
+   "T(T(P))=P needs origin inside and convex closed P",
+   "scale inversion"
+  ],
+  "checks": [
+   "regular pentagon circumradius 1: polar is a pentagon with circumradius 1/cos(pi/5)\u22481.236 (ConvexHull)",
+   "T(C3) has 6 vertices (octahedron)"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D46",
+  "checklist": {
+   "1": "yes: n dimension; 2n constraints, 2^n vertices",
+   "2": "yes: count of extreme directions vs constraints; count of constraints vs extreme points",
+   "3": "no",
+   "4": "yes: (a) unbounded polyhedron/cone, pointed; (b) bounded polytope",
+   "5": "yes: inequality form; cone vs polyhedron",
+   "6": "no",
+   "7": "yes: 'exponentially many' - a family over n is required, not one instance; constructions are the answer",
+   "8": "no",
+   "9": "no",
+   "10": "yes: extreme direction definition (extreme ray up to scaling); 'constraints' = irredundant facets vs any inequalities",
+   "11": "no",
+   "12": "yes: question: for n=2,3 counts 2n vs 2^n are close (4 vs 4, 6 vs 8) - is exponential gap visible only for larger n?",
+   "13": "yes: 'constraints' with redundancies allowed (trivial) vs facet-defining; 'exponentially more' relative to n or to the other count",
+   "14": "no",
+   "15": "no",
+   "16": "yes: n growing; facet count must be irredundant to be meaningful"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "set type",
+    "meaning": "cone/unbounded polyhedron for (a), polytope for (b)",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "redundancy convention",
+    "meaning": "count only irredundant constraints",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2: square, diamond; cone over square",
+   "n=3: cube vs octahedron counts; cone over cube (homogenize) counts",
+   "n=4: cross-polytope 8 vertices, 16 facets; predict before computing",
+   "n=5 counts to see exponential gap"
+  ],
+  "watch_for": [
+   "small n gaps look polynomial (laws of small numbers)",
+   "redundant constraints trivialize (b)",
+   "growth only visible as n grows; use small cases to understand construction",
+   "extreme directions of cone over P correspond to vertices of P"
+  ],
+  "checks": [
+   "T(C3) octahedron has 6 vertices / 8 facets (ConvexHull)"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D47",
+  "checklist": {
+   "1": "yes: n variables, m constraints, number of artificials",
+   "2": "no",
+   "3": "yes: b>=0 normalized; zeros in b (degenerate start); ties in ratio test",
+   "4": "yes: original feasible region empty vs nonempty",
+   "5": "yes: Phase I form min sum a, Ax+a=b, x,a>=0; its dual; max vs min objective",
+   "6": "yes: degenerate vs nondegenerate tableau; strict improvement",
+   "7": "yes: four separate claims; 'never' = for all instances; (c) 'will not improve' means for every choice of entering variable/pivot rule?; answers proof or counterexample",
+   "8": "no",
+   "9": "yes: pivot rule (which entering variable), tie-breaking for leaving variable",
+   "10": "yes: definition of degenerate tableau (some basic variable zero); Phase I formulation in book",
+   "11": "no",
+   "12": "yes: question: with m=1 can a tie in the ratio test occur? does degeneracy in a row not involved in the pivot matter?",
+   "13": "yes: 'degenerate tableau' vs degenerate pivot; (d) whether next tableau degenerate regardless of which tied row leaves",
+   "14": "yes: initial Phase I basis = artificials, b>=0; degeneracy can be present at start if some b_i=0",
+   "15": "yes: ratio ties; zero entries in pivot column on degenerate row",
+   "16": "yes: m=1 vs 2; b with zeros; whether the degenerate row has positive entry in entering column"
+  },
+  "params": [
+   {
+    "name": "m",
+    "meaning": "number of constraints",
+    "smallest": "1 (ties need 2)",
+    "hidden": false
+   },
+   {
+    "name": "n",
+    "meaning": "number of variables",
+    "smallest": "1-2",
+    "hidden": false
+   },
+   {
+    "name": "b zeros",
+    "meaning": "b_i=0 giving degenerate start",
+    "smallest": "one zero",
+    "hidden": true
+   },
+   {
+    "name": "pivot column sign on degenerate row",
+    "meaning": "whether zero basic row has positive/zero/negative coefficient in entering column",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "ratio ties",
+    "meaning": "two rows tie in min ratio",
+    "smallest": "2 rows",
+    "hidden": true
+   },
+   {
+    "name": "original feasibility",
+    "meaning": "original LP feasible vs infeasible",
+    "smallest": "1x1",
+    "hidden": true
+   },
+   {
+    "name": "pivot rule",
+    "meaning": "choice of entering variable",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "1x1 Phase I instances by sign of a and b (incl. zero), write dual",
+   "m=2,n=2 degenerate tableau where entering column has 0 on degenerate row",
+   "m=2 with ratio tie",
+   "m=3 degenerate vertex with three constraints through a point"
+  ],
+  "watch_for": [
+   "Phase I primal always feasible and bounded below",
+   "degenerate row not blocking the entering variable",
+   "ratio-test tie with both tied rows",
+   "zero b at start"
+  ],
+  "checks": [
+   "max x1 s.t. x1<=1, x2<=0 from origin: tableau degenerate (x2 slack =0) but pivot on x1 improves to 1 (linprog)"
+  ],
+  "uncertain": [
+   "book's precise Phase I form (with or without objective row conventions)"
+  ]
+ },
+ {
+  "id": "D48",
+  "checklist": {
+   "1": "yes: n variables, m constraints",
+   "2": "no",
+   "3": "yes: zero reduced costs; ties; zero basic values (degeneracy)",
+   "4": "yes: optimal face bounded vs unbounded (alternative optima along a ray)",
+   "5": "yes: standard equality form x>=0; max vs min sign of reduced costs",
+   "6": "yes: primal nondegenerate vs degenerate; strict vs zero reduced cost",
+   "7": "yes: iff: (rule => other optima exist) and (other optima exist => rule); 'other optimal solutions' = different x vs different basis",
+   "8": "no",
+   "9": "no",
+   "10": "yes: degenerate tableau definition; 'alternative optimum' meaning distinct point not distinct basis",
+   "11": "no",
+   "12": "yes: question: in 2D, does a zero reduced cost always mean an edge of optima?",
+   "13": "yes: 'other optimal solutions' = other points vs other bases; 'reduced cost zero' for nonbasic variable",
+   "14": "yes: starting from optimal tableau",
+   "15": "yes: entering column with no positive entries (unbounded optimal ray) vs degenerate pivot",
+   "16": "yes: nondegeneracy removed changes sufficiency; number of zero reduced costs"
+  },
+  "params": [
+   {
+    "name": "n,m",
+    "meaning": "size of LP",
+    "smallest": "n=2,m=1",
+    "hidden": false
+   },
+   {
+    "name": "zero reduced costs",
+    "meaning": "number of nonbasic variables with zero reduced cost",
+    "smallest": "0 or 1",
+    "hidden": true
+   },
+   {
+    "name": "degeneracy",
+    "meaning": "basic variable =0 at optimum",
+    "smallest": "one",
+    "hidden": true
+   },
+   {
+    "name": "optimal face shape",
+    "meaning": "bounded edge vs unbounded ray",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "meaning of other solutions",
+    "meaning": "different point vs different basis",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=2 LP with objective parallel to an edge (zero reduced cost, nondegenerate)",
+   "n=2 with unique optimum",
+   "n=2 degenerate optimal vertex where zero reduced cost pivot doesn't move",
+   "n=3 degenerate apex example with zero reduced cost but unique optimum",
+   "unbounded optimal face case"
+  ],
+  "watch_for": [
+   "degenerate pivot changing basis but not point",
+   "zero reduced cost column with all nonpositive entries (ray)",
+   "definition of 'other optimal solutions'"
+  ],
+  "checks": [
+   "none required; small cases by hand"
+  ],
+  "uncertain": []
+ }
+]

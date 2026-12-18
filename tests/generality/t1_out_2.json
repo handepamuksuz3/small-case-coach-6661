@@ -1,0 +1,307 @@
+[
+ {
+  "id": "G32",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of vertices |V| (fixed at 4; could 3 show the idea first?)",
+    "graph shape / edge set: tree, even cycle, odd cycle (triangle), complete"
+   ],
+   "optional": [
+    "number of edges |E|",
+    "isolated vertices / connectivity",
+    "integral optimal value vs integral optimal solution (two readings)",
+    "dense vs sparse (|E| from 0 to 6)"
+   ],
+   "ladder": [
+    "|V|=2 single edge (LP 1)",
+    "|V|=3 path (LP 1), triangle K3 (LP 3/2)",
+    "|V|=4: path, star, C4 (LP 2), K3 + isolated vertex (LP 3/2), K4 (LP 2, integral value though x=1/2 and IP=3)",
+    "|V|=4 paw (K3 + pendant edge): LP 2"
+   ],
+   "trap": "Bipartite/even-cycle graphs (and even K4) give integral LP values, so a student who tests only C4, trees and K4 concludes 'true'; the odd triangle (padded with a 4th vertex) breaks it. Also K4 has fractional optimum but integral value 2.",
+   "stage0_finding": "Claim false as written. Checked with lp: triangle on 3 of the 4 vertices plus an isolated vertex gives LP optimum 3/2 (x=1/2 on the triangle). C4 and K4 give 2, K3 gives 3/2."
+  },
+  "first_turn": "**Problem type:** Prove or disprove (a 'for every graph' claim, so one counterexample would settle it).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.\n\nThe problem fixes 4 vertices, but could a smaller version show the idea first?",
+  "pass2_added": "Merged 'presence of odd cycle' into graph shape (duplicate); added optional dense vs sparse and ladder rung paw (K3+pendant, LP 2)."
+ },
+ {
+  "id": "G09",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "integrality: x in {0,1}^3 vs 0<=x<=1",
+    "number of items n (shrink to 1 or 2 items first)",
+    "capacity b (here 4) relative to item weights"
+   ],
+   "optional": [
+    "value/weight ratios and their order (5/2, 4/3, 3)",
+    "ties in ratios",
+    "capacity extremes b=0 or b>=6",
+    "rounding-down reading: does floor of LP equal IP"
+   ],
+   "ladder": [
+    "n=1 item",
+    "n=2 items (enumerate 4 points; LP by greedy ratio)",
+    "n=3 full instance: enumerate 8 points, LP by ratio order",
+    "vary b=1..6 on the 3-item instance"
+   ],
+   "trap": "Greedy by ratio picks x3 (ratio 3) then x1 (5/2), then fills fractionally with x2; rounding the LP down happens to give the IP optimum here, which may tempt the false belief that rounding the LP always works.",
+   "stage0_finding": "Checked: IP optimum 8 at x=(1,0,1); LP optimum 28/3 at x=(1,1/3,1). Integrality gap 4/3."
+  },
+  "first_turn": "**Problem type:** Compute: solve a 0/1 problem and its LP relaxation, then compare.\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** this one has fixed data, so it isn't really about choosing parameters. But we can still shrink it: if you keep only items 1 and 3 (drop $x_2$), what are the best 0/1 choice and the best fractional choice? Start with the 0/1 version: how many choices are there to check?",
+  "pass2_added": "Added optional capacity extremes (b=0, b>=6 total weight) and ladder rung varying b; added reading 'rounding LP down equals IP?'."
+ },
+ {
+  "id": "G01",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension n (fixed at 3; n=1, 2 first)",
+    "right-hand side value 3/2 (integer vs half-integer)"
+   ],
+   "optional": [
+    "number of constraints m",
+    "which constraints are binding at a vertex",
+    "coefficients all equal to 1 vs general"
+   ],
+   "ladder": [
+    "n=1: [0,1] with x<=3/2 (vertices 0,1; constraint redundant)",
+    "n=2: square with x1+x2<=3/2 (vertex (1,1/2) appears)",
+    "n=3: full problem, list vertices by choosing 3 binding constraints",
+    "n=3 with rhs 1 or 2 (all vertices 0/1) vs 5/2"
+   ],
+   "trap": "With an integer right-hand side (e.g. x1+x2+x3<=1 or 2) all vertices are 0/1, so testing integer rhs suggests 'true'; also n=1 the constraint is redundant and the claim looks true.",
+   "stage0_finding": "Claim false. vertices(): P has 10 vertices including (1,0,1/2), (1,1/2,0) and permutations. Already false in n=2: (1,1/2)."
+  },
+  "first_turn": "**Problem type:** Prove or disprove (a claim about all vertices of a polyhedron).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.\n\nThe problem fixes 3D, but could a smaller version show the idea first?",
+  "pass2_added": "Added ladder rungs with rhs 1, 2, 5/2 to contrast integer and half-integer rhs; optional: coefficients all 1 vs general."
+ },
+ {
+  "id": "G22",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension n vs rank of A (whether the region has any vertex / is pointed)",
+    "number of constraints m (in particular m<n)",
+    "shape of the feasible region: polytope, unbounded polyhedron, half-space, slab"
+   ],
+   "optional": [
+    "degenerate vertices",
+    "multiple optima",
+    "sign constraints x>=0 assumed or not",
+    "'some' vs 'every' optimal solution",
+    "max vs min (symmetric)"
+   ],
+   "ladder": [
+    "n=1: intervals, rays, whole line",
+    "n=2: m=1 half-plane, two parallel lines (strip), polygon, cone",
+    "n=3: check the argument (move along a direction in the null space) on a cube or a prism",
+    "n=2, m=1: max x1 s.t. x1<=1 (optimum, no vertex)"
+   ],
+   "trap": "Every textbook picture is a bounded polygon with vertices, so the hidden assumption 'the region has a vertex' (rank A = n) goes unseen. A half-plane or strip has an optimum but no vertex.",
+   "stage0_finding": "Claim false as written. n=2: max x1 s.t. x1<=1 has optimal solutions (the line x1=1) but the feasible region has no vertex. True with the extra condition that the feasible region has a vertex (rank A = n)."
+  },
+  "first_turn": "**Problem type:** Prove (a general theorem about LPs; but read every word of it carefully).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.",
+  "pass2_added": "Added optional quantifier reading ('an optimal solution' vs 'every') and max vs min; ladder rung max x1 s.t. x1<=1 in R^2."
+ },
+ {
+  "id": "G20",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "edge weights: distinct vs ties",
+    "graph size (could test on a 3- or 4-vertex piece first)"
+   ],
+   "optional": [
+    "which algorithm (Kruskal vs Prim) and start vertex",
+    "number of edges",
+    "graph connected or not"
+   ],
+   "ladder": [
+    "triangle 0-1-2 with weights 4,1,2",
+    "add vertex 3 (edges 13,23)",
+    "full graph with vertex 4",
+    "tie variant: weight of 13 set to 4, two MSTs"
+   ],
+   "trap": "Uniqueness: students may think uniqueness depends on the algorithm's choices; with all weights distinct the MST is unique. Ties would break uniqueness.",
+   "stage0_finding": "Kruskal by hand (weights all distinct): edges 02(1),12(2),34(3),13(5); 01(4) closes a cycle, so total 11. All weights distinct, so the MST is unique."
+  },
+  "first_turn": "**Problem type:** Compute (find an MST), plus a yes/no question (is it unique).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** the data is fixed, so there is little to shrink in the parameters, but we can shrink the graph. Look only at the vertices $0,1,2$ and the three edges among them. What is the cheapest spanning tree there, and is there more than one?",
+  "pass2_added": "Added optional connectivity and ladder rung with a tie (change 13 to weight 4) to see uniqueness fail."
+ },
+ {
+  "id": "G13",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "signs of arc weights (a negative arc present or not)",
+    "graph size (shrink to the 3 vertices a,b,c first)"
+   ],
+   "optional": [
+    "tie-breaking order in Dijkstra (c and d both at label 3)",
+    "whether a negative cycle exists (none here)",
+    "directed vs undirected"
+   ],
+   "ladder": [
+    "only arcs with nonnegative weights: Dijkstra is correct",
+    "3 vertices a,b,c: true dist to b is 0, Dijkstra fixes b at 1",
+    "full digraph with d",
+    "add constant 3 to every arc: shortest path changes"
+   ],
+   "trap": "With nonnegative weights Dijkstra is always right, so a student may trust it here; the negative arc c->b is found after b is permanently labelled. Shifting all weights to nonnegative does not fix it (paths with different arc counts).",
+   "stage0_finding": "True a-d distance 2 via a->c->b->d (3-3+2). Dijkstra finalizes b at 1 before c is scanned, so it returns 3 for d (whichever of c,d is popped first at label 3)."
+  },
+  "first_turn": "**Problem type:** Compute (a shortest distance) and analyze an algorithm (what Dijkstra outputs).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.",
+  "pass2_added": "Added optional directed vs undirected (undirected negative edge = negative cycle) and ladder rung with weights shifted to be nonnegative (shows shifting fails)."
+ },
+ {
+  "id": "G25",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "number of vertices |V| with parity / cycle lengths (odd vs even)",
+    "graph shape: trees, even cycles, odd cycles of length >=5"
+   ],
+   "optional": [
+    "size of the square submatrix tested",
+    "number of edges",
+    "directed vs undirected incidence matrix"
+   ],
+   "ladder": [
+    "|V|=2,3 trees",
+    "C4 (TU)",
+    "C5 (det 2, not TU)",
+    "C6 (TU)",
+    "C7 (det 2)",
+    "C5 with a pendant edge"
+   ],
+   "trap": "Triangle-free is mistaken for bipartite; small triangle-free graphs (trees, C4) are bipartite and TU. C5 is triangle-free but odd.",
+   "stage0_finding": "Claim false. isTU(incidence(C5)) gives a 5x5 submatrix (the whole matrix) with det 2. C4 is TU."
+  },
+  "first_turn": "**Problem type:** Prove or disprove (a 'for every graph' claim, so one counterexample would settle it).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.",
+  "pass2_added": "Added ladder rung C7 and optional 'contains odd cycle of length >=5'; must-find unchanged."
+ },
+ {
+  "id": "G40",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "the objective coefficient c1 and its sign (negative, 0, large)"
+   ],
+   "optional": [
+    "degenerate breakpoint values of c1 where ties/multiple optima appear",
+    "number of constraints",
+    "c2 fixed at 1 (normalization)",
+    "x>=0 bounds"
+   ],
+   "ladder": [
+    "c1=0, c1=1, c1=2, c1=-1 on the drawing",
+    "breakpoints: c1 where the objective is parallel to a binding constraint",
+    "c1=1/3 and c1=1 (tie endpoints)"
+   ],
+   "trap": "Endpoints: at the breakpoints (c1=1/3 and c1=1) the point is still optimal (tied with a neighbor), so a strict-inequality answer is wrong; also forgetting negative c1.",
+   "stage0_finding": "Vertices checked: (5/2,3/2) has binding constraints x1+x2<=4 and x1+3x2<=7. c=(c1,1) in cone of (1,1),(1,3) gives 1/3 <= c1 <= 1."
+  },
+  "first_turn": "**Problem type:** Compute (sensitivity analysis: a range for one objective coefficient).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.\n\nThen draw the feasible region: it is in 2D.",
+  "pass2_added": "Removed 'which constraints are binding' from must-find (an outcome); added optional c2 fixed at 1 (normalization) and sign constraints x>=0."
+ },
+ {
+  "id": "G48",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension n (n=1 first)",
+    "data values: right-hand side vs coefficients (e.g. coefficient 2, rhs 1)",
+    "structure of A (TU or not)"
+   ],
+   "optional": [
+    "number of constraints m",
+    "objective coefficients",
+    "boundedness assumption (dropping it changes nothing for the counterexample)",
+    "equality vs inequality form"
+   ],
+   "ladder": [
+    "n=1, one constraint ax<=b with integer a,b",
+    "n=2 small polygon",
+    "TU examples (where it is true) vs non-TU",
+    "n=2: max x1+x2 s.t. 2x1+2x2<=3, 0<=x<=1 (LP value 3/2, no integer point reaches it)"
+   ],
+   "trap": "Integer data looks like it should give integer vertices; examples with coefficients in {0,1,-1} (often TU) confirm it. A single coefficient 2 already breaks it.",
+   "stage0_finding": "Claim false. n=1: max x s.t. 2x<=1, x>=0 has unique optimum x=1/2 (lp checked)."
+  },
+  "first_turn": "**Problem type:** Prove or disprove (a claim about every LP with integer data).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.",
+  "pass2_added": "Added optional boundedness and equality/inequality form; added an n=2 ladder rung."
+ },
+ {
+  "id": "G29",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [],
+   "optional": [
+    "degeneracy",
+    "uniqueness of primal and dual solutions",
+    "drop x1 or one constraint to get a 2D picture"
+   ],
+   "ladder": [
+    "2-variable version (fix x1=0) and draw it",
+    "full 3-variable problem",
+    "check complementary slackness"
+   ],
+   "trap": "Students give a dual solution that is not feasible or forget to check complementary slackness / equal objective values.",
+   "stage0_finding": "lp(): optimum 9 at x=(1,1,2), dual y=(1/2,1/2,3/2), dual objective 4/2+5/2+9/2=9, all constraints tight. Nondegenerate (x>0 in all 3 basic vars), so y is the unique dual optimum."
+  },
+  "first_turn": "**Problem type:** Compute (solve an LP) and certify (give a dual solution).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** this one has fixed data, so there's no real parameter table. To start: write down the dual of this LP. What are its variables, objective, and constraints?",
+  "pass2_added": "Moved the shrink item to optional: mechanical compute problem, no must-find parameters; added nondegeneracy check (3 positive basic variables, so dual unique)."
+ },
+ {
+  "id": "G39",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension (shape of P: segment in 1D before the triangle)",
+    "position of the origin relative to P (inside, boundary, outside)"
+   ],
+   "optional": [
+    "number of vertices of P",
+    "symmetry of P",
+    "P given by vertices vs inequalities"
+   ],
+   "ladder": [
+    "1D: P=[-1,2] and its polar",
+    "2D square [-1,1]^2 (known pair)",
+    "the given triangle: one inequality per vertex",
+    "shift P so origin is outside: polar becomes unbounded"
+   ],
+   "trap": "Thinking the polar of a triangle is a 'reversed' copy without checking the origin is interior; in 2D the vertex/facet swap is invisible since both are triangles.",
+   "stage0_finding": "P° = {y: y1<=1, y2<=1, -y1-y2<=1}, a triangle with vertices (1,1),(1,-2),(-2,1). Origin is interior to P so P° is bounded."
+  },
+  "first_turn": "**Problem type:** Compute (find a set: the polar of a polygon).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.",
+  "pass2_added": "Added optional description of P (vertex list vs inequalities) and ladder rung with the origin moved outside P (polar unbounded)."
+ },
+ {
+  "id": "G19",
+  "scope": "accept",
+  "private_key": {
+   "must_find": [
+    "dimension n (interval [-1,1] in 1D, cube in 3D)",
+    "shape of P (square vs other polygon)"
+   ],
+   "optional": [
+    "side length / scaling of the square",
+    "origin position",
+    "bipolar P°°=P as a check"
+   ],
+   "ladder": [
+    "n=1: [-1,1] polar is [-1,1]",
+    "n=2: the square",
+    "n=3: cube -> octahedron (counts swap)",
+    "rectangle [-1,1]x[-2,2] (non-symmetric data)"
+   ],
+   "trap": "In 2D the square goes to a diamond, both with 4 vertices and 4 edges, so the vertex/facet swap is invisible; in 3D cube (8 vertices, 6 facets) goes to octahedron (6 vertices, 8 facets).",
+   "stage0_finding": "P° = {|y1|+|y2|<=1}, vertices (1,0),(-1,0),(0,1),(0,-1). Polar needs only the 4 vertex inequalities of P."
+  },
+  "first_turn": "**Problem type:** Compute (find the polar of a set and list its vertices).\n\n**Where you are:** What have you tried so far, and where did you get stuck?\n\n**Your first task:** fill in the parameter table.\n\n| Parameter | What it means here | Smallest value that still makes sense | Values I'll try |\n|---|---|---|---|\n\nList everything in this problem that could be a different number, size or shape. Put each one in a row.",
+  "pass2_added": "Added optional bipolar check (P°°=P) and ladder rung rectangle [-1,1]x[-2,2] to break symmetry."
+ }
+]

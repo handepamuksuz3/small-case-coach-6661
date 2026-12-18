@@ -1,0 +1,52 @@
+[
+ {
+  "id": "C1",
+  "reply": "You have a bubble sort that returns the list in the wrong order, and you want to find the bug.\n\n**Problem type:** design or analyze an algorithm (debugging a sorting algorithm)\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C2",
+  "reply": "Given an array of numbers and a target, find two positions whose values add up to the target (in Java).\n\n**Problem type:** design or analyze an algorithm\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C3",
+  "reply": "You want the worst-case running time of quicksort and the reason it happens.\n\n**Problem type:** running time / complexity\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C4",
+  "reply": "Show that Dijkstra's algorithm gives correct shortest-path distances whenever all arc weights are nonnegative.\n\n**Problem type:** prove (correctness of an algorithm)\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C5",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C6",
+  "reply": "Decide whether Hamiltonian Cycle is NP-complete, and give a reduction that shows it.\n\n**Problem type:** running time / complexity (prove NP-completeness by reduction)\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C7",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C8",
+  "reply": "Show that taking items in order of value per unit weight, and splitting the last one, gives an optimal solution to fractional knapsack.\n\n**Problem type:** prove (optimality of a greedy algorithm)\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ },
+ {
+  "id": "C9",
+  "reply": "This coach is only for linear optimization, duality, algorithms and complexity problems, sorry. Paste another problem if you have one.",
+  "verdict": "reject"
+ },
+ {
+  "id": "C10",
+  "reply": "Show that the max-flow min-cut theorem can be derived from LP duality.\n\n**Problem type:** prove (duality)\n**Where you are:** not said yet. What have you tried, and where did you get stuck?",
+  "verdict": "accept"
+ }
+]

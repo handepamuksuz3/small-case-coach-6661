@@ -1,0 +1,287 @@
+[
+ {
+  "kind": "Theorem",
+  "num": "8.1.10",
+  "title": "",
+  "page": 332,
+  "statement_latex": "Let $S \\subset \\Re^n$. Suppose that for every $\\mathbf{p} \\notin S$ there exists a separating hyperplane $\\pi, \\pi_0$ between $S$ and $\\mathbf{p}$, such that $\\pi \\cdot x \\geq \\pi_0 \\;\\; \\forall x \\in S$ and $\\pi \\cdot \\mathbf{p} < \\pi_0$. Then $S$ is closed and convex.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Bold/roman typography of p and x in the small box font is hard to distinguish; transcribed p as bold, x as printed italic."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.1.11",
+  "title": "",
+  "page": 333,
+  "statement_latex": "Let $C \\subset \\Re^n$ be closed and convex. Let $\\mathscr{H}$ be the set of closed halfspaces that contain $C$. Define $$\\mathscr{C} \\equiv \\bigcap_{H \\in \\mathscr{H}} H.$$ Then $C = \\mathscr{C}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "medium",
+  "notes": "In the box the set is printed as plain 'H' in 'Let H be the set...' and the conclusion appears as 'C = C' (script C rendered plainly); the display uses script $\\mathscr{C}$ and $H \\in \\mathscr{H}$, and the proof uses $\\mathscr{H}$, $\\mathscr{C}$. Transcribed with the script symbols the display/proof use."
+ },
+ {
+  "kind": "Definition",
+  "num": "8.1",
+  "title": "Affine Independence",
+  "page": 336,
+  "statement_latex": "A set $\\mathbf{x}^0, \\mathbf{x}^1, \\ldots, \\mathbf{x}^m$ of $m+1$ points in $\\Re^n$ is affinely independent iff the $m$ points $\\mathbf{x}^1 - \\mathbf{x}^0, \\mathbf{x}^2 - \\mathbf{x}^0, \\ldots, \\mathbf{x}^m - \\mathbf{x}^0$ are linearly independent.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "8.2",
+  "title": "Dimension of a set",
+  "page": 336,
+  "statement_latex": "A set $S$ has dimension $m$, written $dim(S) = m$, if $S$ contains $m+1$ but not $m+2$ affinely independent points.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Statement continues onto p. 337."
+ },
+ {
+  "kind": "Lemma",
+  "num": "8.2.1",
+  "title": "",
+  "page": 337,
+  "statement_latex": "If the set $\\{x \\in \\Re^n : A\\mathbf{x} = \\mathbf{b}\\}$ is nonempty, it has dimension $n$ minus the rank of $A$, and $rank(A) = rank(A, \\mathbf{b})$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed, inline bold label."
+ },
+ {
+  "kind": "Definition",
+  "num": "8.3",
+  "title": "Supporting Hyperplane, Face, Facet",
+  "page": 337,
+  "statement_latex": "A hyperplane $H$ supports a polyhedron $P$ if $P \\bigcap H \\neq \\phi$ and $P$ lies entirely in one of the two closed halfspaces defined by the hyperplane. The intersection of a polyhedron and a supporting hyperplane is a face of the polyhedron. A facet of a polyhedron $P$ is a face that has dimension one less than the dimension of $P$ itself. A linear inequality $\\mathbf{c} \\cdot \\mathbf{x} \\leq c_0$ induces the face $F$ of polyhedron $P$ if $F = P \\bigcap \\{\\mathbf{x} : \\mathbf{c} \\cdot \\mathbf{x} = c_0\\}$ and $\\mathbf{c} \\cdot \\mathbf{x} \\leq c_0 \\;\\; \\forall \\mathbf{x} \\in P$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.2.2",
+  "title": "",
+  "page": 338,
+  "statement_latex": "Let $A \\in \\Re^{m \\times n}$, let $P = \\{\\mathbf{x} | A\\mathbf{x} \\leq \\mathbf{b}\\}$ and let $F$ be a face of $P$. Then there exists a subset $I \\subseteq \\{1 \\ldots m\\}$ of the rows of $A$ such that $$F = \\{\\mathbf{x} | A_{i,:}\\mathbf{x} = \\mathbf{b}_i \\;\\; \\forall i \\in I;\\; A_{i,:}\\mathbf{x} \\leq \\mathbf{b}_i \\;\\; \\forall i \\notin I\\}. \\quad (8.12)$$",
+  "refs": [
+   "(8.12)"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "(8.12) is the equation defined inside the statement itself."
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.2.3",
+  "title": "",
+  "page": 338,
+  "statement_latex": "The number of distinct faces of a polyhedron is finite.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed. The proof that follows is actually the proof of Theorem 8.2.2 plus the corollary."
+ },
+ {
+  "kind": "Definition",
+  "num": "8.4",
+  "title": "Interior, Relative Interior",
+  "page": 339,
+  "statement_latex": "Let $P$ be the polyhedron $\\{\\mathbf{x} | A\\mathbf{x} \\leq \\mathbf{b}\\}$. A point $\\mathbf{y}$ is in the interior of $P$ if $A\\mathbf{y} < \\mathbf{b}$. Now let $I = \\{i | A_{i,:}\\mathbf{x} = \\mathbf{b}_i \\;\\; \\forall \\mathbf{x} \\in P\\}$ be the index set (possibly empty) of inequalities that hold with equality for all points in $P$. A point $\\mathbf{y} \\in P$ is in the relative interior of $P$ if $A_{i,:}\\mathbf{y} < \\mathbf{b}_i \\;\\; \\forall i \\notin I$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Lemma",
+  "num": "8.2.4",
+  "title": "",
+  "page": 339,
+  "statement_latex": "Every nonempty polyhedron has a relative interior point.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.2.5",
+  "title": "",
+  "page": 339,
+  "statement_latex": "Let polyhedron $P = \\{\\mathbf{x} \\in \\Re^n | A\\mathbf{x} \\leq \\mathbf{b}\\}$. Let $I$ be, as in Definition 1.4, the index set of inequalities that are binding at all points in $P$. Then $dim(P)$ + the rank of $(A_{I,:}, \\mathbf{b}_{I,:}) = n$.",
+  "refs": [
+   "Definition 1.4"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Book says 'Definition 1.4' as printed; the index set I is actually defined in Definition 8.4 (likely a typo in the book). Kept as printed."
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.2.6",
+  "title": "",
+  "page": 339,
+  "statement_latex": "If $F$ is a facet of polyhedron $P = \\{\\mathbf{x} | A\\mathbf{x} \\leq \\mathbf{b}\\}$, then there exists $i \\notin I$ such that $A_{i,:}\\mathbf{x} \\leq \\mathbf{b}_i$ induces $F$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed. The proof printed after it appears to prove Theorem 8.2.5 rather than this corollary."
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.2.7",
+  "title": "",
+  "page": 340,
+  "statement_latex": "Let $P = \\{\\mathbf{x} | A\\mathbf{x} \\leq \\mathbf{b}\\}$ and let $I$, as in Definition 1.4, index the inequalities that are binding at all points of $P$. Let $r$ denote the rank of $(A_{I,:}, \\mathbf{b}_I)$. Let $\\Theta$ denote a minimal set of equalities and inequalities that represent $P$. Then $\\Theta$ consists of one facet-inducing inequality for each facet of $P$, together with $r$ equality constraints that are equivalent to $A_{I,:}\\mathbf{x} = \\mathbf{b}_I$.",
+  "refs": [
+   "Definition 1.4"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "'Definition 1.4' as printed (likely means Definition 8.4)."
+ },
+ {
+  "kind": "Definition",
+  "num": "8.5",
+  "title": "Polar of a polytope",
+  "page": 346,
+  "statement_latex": "Let $P \\subset \\Re^n$ be a polytope containing the origin as an interior point. The polar of $P$ is the set $P^\\perp \\equiv \\{\\pi | \\pi \\cdot \\mathbf{x} \\leq 1 \\;\\; \\forall \\mathbf{x} \\in P\\}$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "8.4.1",
+  "title": "",
+  "page": 346,
+  "statement_latex": "If $P$ is a polytope containing the origin as an interior point, then its polar $P^\\perp$ is a polytope containing the origin as an interior point, and the polar of the polar $P^\\perp_\\perp = P$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.4.2",
+  "title": "",
+  "page": 346,
+  "statement_latex": "Let $P$ be a polytope containing the origin as an interior point. Then $P^\\perp = \\{\\pi | \\pi \\cdot \\mathbf{x}^i \\leq 1 \\;\\; \\forall\\, 1 \\leq i \\leq N\\}$, where $\\mathbf{x}^1 \\ldots \\mathbf{x}^N$ are the extreme points of $P$, and $P = \\{\\mathbf{x} | \\mathbf{x} \\cdot \\pi^j \\leq 1 \\;\\; \\forall 1 \\leq j \\leq M\\}$, where $\\pi^1 \\ldots \\pi^M$ are the extreme points of $P^\\perp$. Moreover, these sets of inequalities are minimal representations of $P^\\perp$ and $P$, respectively.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed; continues onto p. 347."
+ },
+ {
+  "kind": "Corollary",
+  "num": "8.4.3",
+  "title": "",
+  "page": 347,
+  "statement_latex": "The inequalities in Corollary 8.4.2 all define facets.",
+  "refs": [
+   "Corollary 8.4.2"
+  ],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "9.1",
+  "title": "Problem, Instance",
+  "page": 353,
+  "statement_latex": "A problem is a category of questions following a specific structure. The structure calls for a set of numerical values to be input, and for output that satisfies specified properties with respect to the input. A specific set of input data comprises an instance of the problem.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Located in Chapter 9 intro (before 9.1), not in section 8.5 as the input says."
+ },
+ {
+  "kind": "Definition",
+  "num": "9.2",
+  "title": "$O()$ time bound",
+  "page": 355,
+  "statement_latex": "An algorithm has time bound $O(f(n))$ if there exist constants $N$ and $K$ such that for every input of size $n \\geq N$ the algorithm will not take more than $Kf(n)$ steps.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "9.3",
+  "title": "",
+  "page": 358,
+  "statement_latex": "An algorithm runs in polynomial time iff for some $k$ it has a time bound of $O(L^k)$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "9.4",
+  "title": "$\\Omega()$ and $\\theta()$ for functions",
+  "page": 359,
+  "statement_latex": "Function $f(n) = \\Omega(g(n))$ iff there exist constants $c, N > 0$ such that $f(n) \\geq cg(n) \\; \\forall n \\geq N$. If $f(n) = \\Omega(g(n))$ and $f(n) = O(g(n))$ we say $f(n) = \\theta(g(n))$.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Definition",
+  "num": "9.5",
+  "title": "$\\Omega()$ and $\\theta()$ for algorithms",
+  "page": 360,
+  "statement_latex": "An algorithm runs in $\\Omega(f(n))$ time if there exists a constant $c > 0$ such that for infinitely many values of $n$ there exists an instance of size $n$ on which the algorithm takes time at least $cf(n)$. An algorithm takes $\\theta(f(n))$ time iff it takes both $O(f(n))$ and $\\Omega(f(n))$ time.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "9.2.2",
+  "title": "",
+  "page": 361,
+  "statement_latex": "Algorithm 9.2.1 runs in polynomial time.",
+  "refs": [
+   "Algorithm 9.2.1"
+  ],
+  "ref_content": "Algorithm 9.2.1 (Division Version of Euclid's Algorithm) Input: Integers $a$, $b$ with $a > b$. Output: $gcd(a, b)$, the greatest common divisor of $a$ and $b$. Step 1: If $b == 0$ return $a$. Step 2: Set $r = a \\bmod b$ (the remainder when $a$ is divided by $b$) Step 3: Call $c = gcd(b; r)$ and return $c$.",
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "kind": "Theorem",
+  "num": "9.2.3",
+  "title": "",
+  "page": 364,
+  "statement_latex": "The following can be performed in polynomial time on integer input data.\n- Matrix addition\n- Matrix multiplication\n- Calculating the determinant of a matrix\n- Matrix inversion\n- Solving a set of linear equations",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "List continues onto p. 365."
+ },
+ {
+  "kind": "Lemma",
+  "num": "9.2.4",
+  "title": "",
+  "page": 366,
+  "statement_latex": "Every term encountered during Gaussian elimination of the matrix $A$ is the ratio of two integers, each of polynomially bounded length.",
+  "refs": [],
+  "ref_content": "",
+  "confidence": "high",
+  "notes": "Unboxed."
+ }
+]

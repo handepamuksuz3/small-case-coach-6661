@@ -1,0 +1,2 @@
+- G29: key wrongly said the primal optimum is not unique; lib.js shows each coordinate is fixed on the optimal face, so (1,1,2) is unique. Coach was right.
+- G07: key said {0,1} is the unique min cut; {0,1,2} also has capacity 1+3=4. Coach was right.

@@ -1,0 +1,479 @@
+[
+ {
+  "id": "D09",
+  "checklist": {
+   "1": "yes: n = dimension of the Klee-Minty cube (number of variables / constraints m = n)",
+   "2": "yes: number of iterations (path length on the n-cube), number of 'improving' nonbasic variables at each step",
+   "3": "yes: Klee-Minty data uses powers (e.g. 2^n, 5^j or epsilon); large values; all improving reduced costs strictly positive",
+   "4": "yes: the KM polytope is a bounded, nonempty, deformed n-cube with 2^n vertices",
+   "5": "yes: max form, x>=0, inequality form with slacks; which KM variant (Tovey's book version vs epsilon version)",
+   "6": "yes: strictly positive reduced cost (ties at zero excluded); KM is nondegenerate",
+   "7": "yes: expectation over random choices (not worst case, not 'some run'); answer is a proof of an O(n^2) upper bound",
+   "8": "no",
+   "9": "yes: the random rule itself (uniform among improving variables), the start vertex (origin), what counts as one iteration (one pivot)",
+   "10": "yes: exact definition of the Klee-Minty instance used; reduced-cost sign convention for max",
+   "11": "yes: continuous LP; vertices correspond to 0/1 strings",
+   "12": "question: for n=1,2 every improving set has size <=1 or 2 so random = forced; does the expected count stay quadratic (or even linear) as n grows?",
+   "13": "yes: 'O(n^2)' could be read as tight vs just an upper bound; known result is actually O(n^2) upper bound (G\u00e4rtner et al. type); 'Klee-Minty instance' = which variant",
+   "14": "yes: starting vertex = origin (all slacks basic); initial improving set = which variables have positive reduced cost there",
+   "15": "yes: the optimal vertex (process stops); vertices with one improving neighbour vs many",
+   "16": "yes: n fixed per instance; whether the claim depends on the KM scaling (epsilon) - changing data might change which neighbors are improving"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "dimension of the Klee-Minty cube",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "start vertex",
+    "meaning": "vertex where simplex begins (origin)",
+    "smallest": "origin",
+    "hidden": true
+   },
+   {
+    "name": "KM variant/data scaling",
+    "meaning": "which KM instance (epsilon or powers of 2/5/10); determines which neighbours are improving",
+    "smallest": "Tovey's version, n=1",
+    "hidden": true
+   },
+   {
+    "name": "set of improving variables at a vertex",
+    "meaning": "its size governs the random choice; distribution over it",
+    "smallest": "size 1",
+    "hidden": true
+   },
+   {
+    "name": "what counts as an iteration",
+    "meaning": "one pivot",
+    "smallest": "1 pivot",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: 1 iteration, no randomness",
+   "n=2: enumerate all random paths, compute exact expectation",
+   "n=3: exact expectation by recursion over 8 vertices; predict before computing",
+   "n=4,5,6: compute E[iterations] exactly (dynamic programming over vertices) and compare with n^2 and with a linear guess"
+  ],
+  "watch_for": [
+   "Small n cannot show growth: use them to understand the recursive structure (the last coordinate flips, then the subproblem restarts)",
+   "Whether choosing the 'top' variable jumps straight to the face containing the optimum",
+   "Expectation recursion E(n) in terms of E(n-1)",
+   "Is the real growth linear or quadratic (a good fit from 3 values may mislead)"
+  ],
+  "checks": [
+   "none run (requires implementing KM; ladder suggests exact DP)"
+  ],
+  "uncertain": [
+   "Exact KM variant in the book; whether the bound is tight"
+  ]
+ },
+ {
+  "id": "D10",
+  "checklist": {
+   "1": "yes: B is n x n",
+   "2": "yes: size of the minors of B^{-1} being tested (1x1 entries up to n x n)",
+   "3": "yes: entries in {-1,0,1}; det B = \u00b11 since TU and nonsingular",
+   "4": "no",
+   "5": "no",
+   "6": "yes: nonsingular required (singular B has no inverse)",
+   "7": "yes: 'prove or disprove'; for every TU nonsingular B, every minor of B^{-1}",
+   "8": "no",
+   "9": "no",
+   "10": "yes: TU = every square minor in {-1,0,1}",
+   "11": "yes: integer matrix; inverse integral since det=\u00b11",
+   "12": "question: in 1x1 and 2x2 does inverse=adjugate trivially look TU; does it hold at 3x3?",
+   "13": "no",
+   "14": "no",
+   "15": "no",
+   "16": "yes: n; nonsingularity (dropping it makes the question meaningless)"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "size of B",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "minor size k of B^{-1}",
+    "meaning": "size of tested minor",
+    "smallest": "1",
+    "hidden": true
+   },
+   {
+    "name": "sign pattern / zeros in B",
+    "meaning": "entries of B",
+    "smallest": "B=[\u00b11]",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: 2 matrices",
+   "n=2: all 40 nonsingular TU matrices",
+   "n=3: all 4656 nonsingular TU matrices, check all minors of inverse",
+   "n=4: random sample of TU matrices (e.g. network matrices)"
+  ],
+  "watch_for": [
+   "Minors of B^{-1} relate to complementary minors of B (Jacobi) or to pivoting",
+   "Entries of B^{-1} integral",
+   "Do 3x3 minors of the inverse behave differently from 1x1 and 2x2"
+  ],
+  "checks": [
+   "Brute force: n=2: 40 nonsingular TU, 0 with non-TU inverse; n=3: 4656 nonsingular TU, 0 with non-TU inverse (claim true in all checked cases)"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D11",
+  "checklist": {
+   "1": "yes: 2x2 matrices, 81 = 3^4 of them",
+   "2": "yes: minors of size 1 (entries) and 2 (determinant)",
+   "3": "yes: entries in {-1,0,1}, zeros included",
+   "4": "no",
+   "5": "no",
+   "6": "no",
+   "7": "yes: count of matrices; TU = all square minors in {-1,0,1}",
+   "8": "no",
+   "9": "no",
+   "10": "yes: definition of TU (all square submatrices, including 1x1); whether zero matrix counts",
+   "11": "yes: integer entries",
+   "12": "question: 1x1 all TU; at 2x2 only the full determinant can fail",
+   "13": "yes: 'how many' is a single number",
+   "14": "no",
+   "15": "no",
+   "16": "yes: entry set and size fixed by the statement; 3x3 would change the count"
+  },
+  "params": [
+   {
+    "name": "number of zero entries",
+    "meaning": "0..4 zeros; with any zero the det is in {-1,0,1}",
+    "smallest": "0",
+    "hidden": true
+   },
+   {
+    "name": "sign pattern of the four \u00b11 entries",
+    "meaning": "det = ad - bc \u2208 {-2,0,2} when no zeros",
+    "smallest": "all +1",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "Count by number of zeros: 4 zeros, 3, 2, 1, 0",
+   "For 0 zeros: 16 sign patterns, count det=\u00b12",
+   "Predict total before brute force"
+  ],
+  "watch_for": [
+   "Only matrices with no zeros can fail",
+   "Failing ones have ad and bc of opposite sign"
+  ],
+  "checks": [
+   "Brute force: 73 of 81 are TU (8 fail, all zero-free with det \u00b12)"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D12",
+  "checklist": {
+   "1": "yes: |V|, |E|; supply |V|-1 at s, demand 1 at each other vertex",
+   "2": "yes: number of edges carrying flow vs |V|-1",
+   "3": "yes: edge costs c_e: signs (negative!), zeros, ties",
+   "4": "yes: flow polytope unbounded if negative cost edge is used both ways (uncapacitated)",
+   "5": "yes: undirected edges must become two opposite arcs; capacities (none) ; min",
+   "6": "no",
+   "7": "yes: 'incorrect' = exists a graph/costs where flow optimum is not an MST (one counterexample suffices)",
+   "8": "yes: undirected; trees vs cycles; weights' signs; connected",
+   "9": "yes: choice of source s; tie-breaking among optimal flows",
+   "10": "yes: how an undirected edge is modeled in min-cost flow; cost charged per unit flow",
+   "11": "yes: integer flows (TU) vs continuous",
+   "12": "question: with |V|=2 or a tree graph the flow gives the only spanning tree, so it is 'correct'; does a cycle break it?",
+   "13": "yes: 'incorrect' could mean wrong objective (flow cost \u2260 tree cost) or flow support not a tree or unbounded LP",
+   "14": "yes: s location (does it matter?)",
+   "15": "yes: edges with zero flow; ties in costs",
+   "16": "yes: |V|; positivity of costs (negative costs give unboundedness)"
+  },
+  "params": [
+   {
+    "name": "|V|",
+    "meaning": "number of vertices",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "graph shape",
+    "meaning": "tree vs containing a cycle",
+    "smallest": "path P2",
+    "hidden": true
+   },
+   {
+    "name": "edge cost signs/ties",
+    "meaning": "positive, zero, negative, equal",
+    "smallest": "all equal 1",
+    "hidden": true
+   },
+   {
+    "name": "choice of s",
+    "meaning": "which vertex is the source",
+    "smallest": "an endpoint",
+    "hidden": true
+   },
+   {
+    "name": "arc modeling",
+    "meaning": "undirected edge as two arcs, uncapacitated",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "|V|=2: single edge",
+   "|V|=3 path (tree)",
+   "|V|=3 triangle with unequal costs, s at different vertices",
+   "|V|=3 triangle with a negative edge",
+   "|V|=4 cycle C4 and K4, |V|=5 cycle"
+  ],
+  "watch_for": [
+   "Flow cost = sum of c_e \u00d7 (number of vertices beyond e), not sum of c_e: optimum is a shortest-path tree",
+   "Negative cost edge \u2192 unbounded",
+   "Equal costs may hide the difference"
+  ],
+  "checks": [
+   "Hand: triangle s-a=2, s-b=2, a-b=1: flow picks {sa,sb} cost 4 (as tree weight 4) while MST weight 3"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D13",
+  "checklist": {
+   "1": "yes: n; parts n=3, n=4, general n",
+   "2": "yes: matrix size n x n",
+   "3": "yes: entries in {-1,0,1}; zeros allowed",
+   "4": "no",
+   "5": "no",
+   "6": "no",
+   "7": "yes: largest (max) determinant; (a),(b) numbers; (c) lower bound for all n plus asymptotic upper bound",
+   "8": "no",
+   "9": "no",
+   "10": "yes: \u03c6 Fibonacci indexing \u03c6(1)=\u03c6(2)=1; determinant signed (max), o-notation",
+   "11": "yes: integer entries",
+   "12": "question: \u03ba(1),\u03ba(2) also equal 2^{n-1}; does that pattern persist (\u03ba(3)=4, \u03ba(4)=16)?",
+   "13": "yes: 'largest determinant' (signed vs absolute \u2014 same by row swap)",
+   "14": "no",
+   "15": "no",
+   "16": "yes: allowing only {0,1} entries would give different values"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "matrix size",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "entry set",
+    "meaning": "{-1,0,1} vs {0,1}",
+    "smallest": "1x1",
+    "hidden": true
+   },
+   {
+    "name": "number of zeros",
+    "meaning": "zeros allowed in the maximizer?",
+    "smallest": "0",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1,2 given",
+   "n=3 brute force (19683 matrices); predict first",
+   "n=4 brute force (43M) or Hadamard bound",
+   "n=5 by search; compare with 2^{n-1}, Hadamard n^{n/2}, Fibonacci"
+  ],
+  "watch_for": [
+   "\u03ba(1)=1,\u03ba(2)=2,\u03ba(3)=4 fits 2^{n-1}; \u03ba(4)=16 breaks it (Hadamard)",
+   "Tridiagonal matrices give Fibonacci determinants",
+   "Upper bound via Hadamard n^{n/2}"
+  ],
+  "checks": [
+   "Brute force: \u03ba(3)=4, \u03ba(4)=16"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D14",
+  "checklist": {
+   "1": "yes: |V|, |E| of the graph",
+   "2": "yes: number of fractional edges",
+   "3": "yes: x\u22650, rhs 1; objective all ones",
+   "4": "yes: bounded nonempty polytope",
+   "5": "yes: max, x\u22650, inequality",
+   "6": "no",
+   "7": "yes: 'always has an optimal solution' \u2014 some optimal, not every; for every graph",
+   "8": "yes: undirected; odd cycles vs bipartite; trees, cycles, dense",
+   "9": "yes: which optimal solution (alternative optima may be non-half-integral)",
+   "10": "yes: 'Problem 26' LP is the fractional matching LP; graph simple?",
+   "11": "yes: values in {0,1,1/2}",
+   "12": "question: in bipartite/small even graphs the optimum is 0/1; odd cycle gives 1/2; does anything worse appear?",
+   "13": "yes: 'an optimal solution' vs 'every optimal solution' (every is false: convex combinations)",
+   "14": "no",
+   "15": "yes: vertices of the polytope vs interior optimal points",
+   "16": "yes: graph size; with weights the claim would still hold (vertex half-integrality)"
+  },
+  "params": [
+   {
+    "name": "|V|",
+    "meaning": "number of vertices, both parities",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "graph shape",
+    "meaning": "tree, even cycle, odd cycle, dense, union of odd cycles",
+    "smallest": "single edge",
+    "hidden": true
+   },
+   {
+    "name": "some vs every optimum",
+    "meaning": "existence of a half-integral optimal vertex",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "|V|=2 edge",
+   "|V|=3 triangle",
+   "|V|=4 C4, K4",
+   "|V|=5 C5, |V|=6 two triangles joined",
+   "Petersen"
+  ],
+  "watch_for": [
+   "Odd cycles give 1/2",
+   "Non-vertex optima (e.g. on K4) not half-integral but a vertex is",
+   "Vertex structure: 1/2 entries form odd cycles"
+  ],
+  "checks": [
+   "scipy vertex solutions: K3 all 1/2, C5 all 1/2, K4/Petersen/P4 0/1"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D15",
+  "checklist": {
+   "1": "yes: |V|, |A|",
+   "2": "yes: smallest counterexample size",
+   "3": "yes: arc lengths: negative arcs, zeros, ties",
+   "4": "no",
+   "5": "no",
+   "6": "yes: no negative cycles (strict)",
+   "7": "yes: exists a graph; answer is an example",
+   "8": "yes: directed (undirected negative edge = negative cycle); reachability from s",
+   "9": "yes: Dijkstra version (permanent labels never updated vs re-insertion variant), tie-breaking",
+   "10": "yes: 'optimal solution' = shortest paths from s to all vs to one target",
+   "11": "no",
+   "12": "question: with 2 vertices Dijkstra is correct; does 3 suffice?",
+   "13": "yes: 'Dijkstra' variant: textbook (no relabeling) vs lazy-deletion that re-scans",
+   "14": "yes: start vertex s",
+   "15": "yes: ties in distances",
+   "16": "yes: no negative cycles; allowing them is D16"
+  },
+  "params": [
+   {
+    "name": "|V|",
+    "meaning": "vertices",
+    "smallest": "2",
+    "hidden": false
+   },
+   {
+    "name": "arc signs",
+    "meaning": "positions of negative arc",
+    "smallest": "one negative arc",
+    "hidden": true
+   },
+   {
+    "name": "Dijkstra variant",
+    "meaning": "whether finalized labels can change",
+    "smallest": "textbook",
+    "hidden": true
+   },
+   {
+    "name": "target",
+    "meaning": "which vertex's distance is wrong",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "|V|=2 (always correct)",
+   "|V|=3: s\u2192a 1, s\u2192b 2, b\u2192a \u22122",
+   "|V|=4 variants"
+  ],
+  "watch_for": [
+   "Vertex finalized before a negative arc into it is scanned",
+   "Variant that rescans may still give correct answer"
+  ],
+  "checks": [
+   "Hand: 3-vertex example gives d(a)=1 vs true 0"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D16",
+  "checklist": {
+   "1": "yes: |V|, |A|",
+   "2": "yes: cycle length",
+   "3": "yes: negative arcs, cycle weight",
+   "4": "yes: shortest walk unbounded when a negative cycle is reachable",
+   "5": "no",
+   "6": "yes: negative cycle (strict)",
+   "7": "yes: exists an example; what 'optimal' means with a negative cycle",
+   "8": "yes: directed vs undirected; reachability of the cycle from s and to target",
+   "9": "yes: Dijkstra variant; tie-breaking",
+   "10": "yes: 'optimal' = shortest simple path vs shortest walk (\u2212\u221e)",
+   "11": "no",
+   "12": "question: is a cycle unreachable from s the trivial case?",
+   "13": "yes: 'optimal solution': shortest simple paths, or distances to the targets that cannot reach the cycle",
+   "14": "yes: start vertex",
+   "15": "yes: cycle reachable vs not",
+   "16": "yes: negative cycle existence"
+  },
+  "params": [
+   {
+    "name": "|V|",
+    "meaning": "vertices",
+    "smallest": "2 (2-cycle)",
+    "hidden": false
+   },
+   {
+    "name": "cycle reachability",
+    "meaning": "whether s reaches the negative cycle",
+    "smallest": "unreachable",
+    "hidden": true
+   },
+   {
+    "name": "meaning of optimal",
+    "meaning": "simple path vs walk",
+    "smallest": "-",
+    "hidden": true
+   },
+   {
+    "name": "undirected vs directed",
+    "meaning": "undirected negative edge is a negative 2-cycle",
+    "smallest": "-",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "|V|=2: s\u2192t and t... negative 2-cycle",
+   "|V|=3 cycle not reachable from s",
+   "|V|=3 reachable cycle, target before cycle"
+  ],
+  "watch_for": [
+   "Whether the answer requires a reachable cycle",
+   "Definition of optimal with \u2212\u221e distances"
+  ],
+  "checks": [],
+  "uncertain": [
+   "Which reading of 'optimal' is intended"
+  ]
+ }
+]

@@ -1,0 +1,564 @@
+[
+ {
+  "id": "D17",
+  "checklist": {
+   "1": "yes: m, n (grid target coordinates)",
+   "2": "yes: grid of (m+1)x(n+1) lattice points; path length m+n",
+   "3": "yes: m or n = 0 (degenerate single path); m=n ties (symmetry); integrality of m,n; signs (negative m means moving left)",
+   "4": "no",
+   "5": "no (counting problem); but 'shortest' means minimum number of unit steps",
+   "6": "no",
+   "7": "yes: answer is a closed-form count for all m,n; 'shortest' vs all paths",
+   "8": "yes: implicit grid graph, undirected; shortest paths only use right/up steps (if m,n>=0); unit weights",
+   "9": "no",
+   "10": "yes: 'grid' = integer lattice with unit horizontal/vertical edges (Manhattan); diagonal moves not allowed; path counted as sequence of edges",
+   "11": "yes: steps are of two kinds, repeated; integer coordinates",
+   "12": "yes: question: with m=0 or n=0 is the count 1 for all lengths, and does a linear-looking pattern (m=1: n+1) mislead about the general form?",
+   "13": "yes: '2D grid' = lattice graph vs grid of cells; 'shortest' in Manhattan vs Euclidean sense; paths vs walks",
+   "14": "yes: start at origin; target may be in any quadrant if m,n can be negative",
+   "15": "yes: target on an axis (m=0 or n=0) vs interior",
+   "16": "yes: dimension 2 fixed; going to 3D changes the formula (multinomial); allowing obstacles or diagonals changes it"
+  },
+  "params": [
+   {
+    "name": "m",
+    "meaning": "horizontal distance to target",
+    "smallest": "0 (then 1)",
+    "hidden": false
+   },
+   {
+    "name": "n",
+    "meaning": "vertical distance to target",
+    "smallest": "0 (then 1)",
+    "hidden": false
+   },
+   {
+    "name": "signs of m,n",
+    "meaning": "target in another quadrant (left/down moves)",
+    "smallest": "m=-1,n=1",
+    "hidden": true
+   },
+   {
+    "name": "grid dimension",
+    "meaning": "2D fixed; 3D generalization tests the reasoning",
+    "smallest": "2",
+    "hidden": true
+   },
+   {
+    "name": "move set / distance convention",
+    "meaning": "only unit axis steps (Manhattan) vs diagonals allowed",
+    "smallest": "axis steps only",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "(0,0),(1,0),(0,1): count 1",
+   "(1,1)",
+   "(2,1),(1,2)",
+   "(2,2): predict before computing",
+   "(3,1),(3,2)",
+   "(3,3): predict before computing, confirm",
+   "(2,-1) sign check",
+   "3D (1,1,1) to see the generalization"
+  ],
+  "watch_for": [
+   "Table of counts follows Pascal's rule (sum of left and below neighbours)",
+   "Symmetry in m and n",
+   "m=1 row looks linear, m=2 quadratic: do not fit a polynomial from 3 values",
+   "Count depends only on |m|,|n|",
+   "Each path = arrangement of m R's and n U's"
+  ],
+  "checks": [
+   "python: counts for 0<=m,n<=3 give 1,1,1,1 / 1,2,3,4 / 1,3,6,10 / 1,4,10,20 (match binomial(m+n,m))",
+   "second checklist pass added sign of m,n and move-set convention"
+  ],
+  "uncertain": [
+   "Whether the course intends m,n>=0 only"
+  ]
+ },
+ {
+  "id": "D18",
+  "checklist": {
+   "1": "yes: |V|, |E| implicit",
+   "2": "yes: DAG size; number of s-t paths may be exponential in |V|",
+   "3": "yes: path counts can be huge (number size / bit complexity); multi-arcs (parallel arcs count separately?); zero paths",
+   "4": "yes: set of s-t paths may be empty (t unreachable)",
+   "5": "no",
+   "6": "no",
+   "7": "yes: answer is an algorithm plus its running time; 'fast' = polynomial/linear; count all paths, not shortest",
+   "8": "yes: directed acyclic; reachability of t from s; nodes not on any s-t path; s may not be a source, t may not be a sink; no weights",
+   "9": "yes: order of processing (topological order forward from s or backward from t); what counts as a step (arithmetic on big numbers as O(1)?)",
+   "10": "yes: path = simple directed path (in a DAG every walk is a path); s=t counts as 1 path?",
+   "11": "yes: parallel arcs vs simple digraph; integer counts",
+   "12": "yes: question: in tiny DAGs is brute-force enumeration already fast, hiding that the number of paths can grow like 2^{|V|/2}?",
+   "13": "yes: 'fast' = polynomial in |V|+|E| vs in output size; 'number of paths' exact vs mod something",
+   "14": "yes: start at s; count at s initialized to 1; topological order must be computed first",
+   "15": "yes: s=t; t unreachable; nodes before s in topological order; a node with in-degree 1 vs several",
+   "16": "yes: acyclicity fixed: with a cycle the count can be infinite (walks) or #P-hard (simple paths)"
+  },
+  "params": [
+   {
+    "name": "|V|",
+    "meaning": "number of nodes",
+    "smallest": "2 (s,t)",
+    "hidden": false
+   },
+   {
+    "name": "|E|",
+    "meaning": "number of arcs; sparse path vs dense DAG",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "structure of DAG",
+    "meaning": "path, diamond, chain of diamonds (exponential count), complete DAG",
+    "smallest": "diamond s->a,b->t",
+    "hidden": true
+   },
+   {
+    "name": "reachability",
+    "meaning": "t unreachable from s; nodes not on any s-t path; s not a source",
+    "smallest": "t unreachable, 2 nodes 0 arcs",
+    "hidden": true
+   },
+   {
+    "name": "parallel arcs",
+    "meaning": "multigraph allowed or not",
+    "smallest": "2 parallel s->t arcs",
+    "hidden": true
+   },
+   {
+    "name": "acyclicity",
+    "meaning": "fixed by statement; relaxing it breaks the method",
+    "smallest": "one cycle",
+    "hidden": true
+   },
+   {
+    "name": "size of numbers / cost model",
+    "meaning": "whether big-integer arithmetic counted as O(1)",
+    "smallest": "chain of k diamonds, count 2^k",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "|V|=2: single arc s->t, no arc",
+   "|V|=3: path s->a->t plus arc s->t",
+   "|V|=4: diamond",
+   "|V|=5: diamond with extra node not on s-t path / with arc into s",
+   "chain of 2,3 diamonds (|V|=5,7): predict count before computing",
+   "complete DAG on 4,5,6 nodes: predict 2^{n-2}, confirm",
+   "one cyclic graph to see why acyclicity matters"
+  ],
+  "watch_for": [
+   "Count at a node = sum of counts at its in-neighbours (in topological order)",
+   "Enumeration blows up exponentially while recursion stays linear",
+   "Nodes not reachable from s contribute 0",
+   "Number of arithmetic operations is O(|V|+|E|) but numbers have O(|V|) bits"
+  ],
+  "checks": [
+   "reasoning: complete DAG on n nodes has 2^{n-2} s-t paths (s first, t last); chain of k diamonds has 2^k"
+  ],
+  "uncertain": [
+   "Whether the grader expects bit-complexity discussion"
+  ]
+ },
+ {
+  "id": "D19",
+  "checklist": {
+   "1": "yes: flow values 10 and 8, cut capacity 10 (fixed data)",
+   "2": "yes: size of graph needed for an example (|V|, |E|)",
+   "3": "yes: flow on arcs from T to S is nonzero; capacities integer; zero-flow arcs",
+   "4": "no",
+   "5": "yes: flow value = net flow out of s = forward flow across cut minus backward flow across cut",
+   "6": "no",
+   "7": "yes: answer is an explanation plus an example: exists a flow with all forward arcs saturated and value 8",
+   "8": "yes: directed; arcs from T to S (backward arcs) exist and carry flow; cycles in the network (flow around a cycle); antiparallel arcs",
+   "9": "no",
+   "10": "yes: cut capacity counts only S->T arcs; flow value definition (net out of s); whether antiparallel/parallel arcs are allowed",
+   "11": "yes: integral vs fractional flow",
+   "12": "yes: question: in a 2-node example with only s->t arcs is the claim impossible, so is a T->S arc (antiparallel or via a third node) required?",
+   "13": "yes: 'value of cut' = capacity (forward only) vs net flow across it; 'uses at full capacity' = saturates forward arcs",
+   "14": "no",
+   "15": "yes: backward arc T->S carrying 2 units; flow circulating around a cycle crossing the cut twice",
+   "16": "yes: if no arcs go from T to S the situation cannot happen; changing 10/8 gap changes the required backward flow"
+  },
+  "params": [
+   {
+    "name": "|V|",
+    "meaning": "number of nodes in an example",
+    "smallest": "2 (with antiparallel arc) or 3",
+    "hidden": false
+   },
+   {
+    "name": "arcs from T to S",
+    "meaning": "existence and flow on backward arcs",
+    "smallest": "one arc t->s or a->s",
+    "hidden": true
+   },
+   {
+    "name": "cycles in G",
+    "meaning": "flow circulating around a cycle crossing the cut",
+    "smallest": "one directed cycle through s",
+    "hidden": true
+   },
+   {
+    "name": "multigraph convention",
+    "meaning": "antiparallel/parallel arcs allowed",
+    "smallest": "t->s arc next to s->t",
+    "hidden": true
+   },
+   {
+    "name": "which cut",
+    "meaning": "S={s} vs larger S",
+    "smallest": "S={s}",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "|V|=2, only arc s->t: is it possible?",
+   "|V|=2 with antiparallel t->s arc",
+   "|V|=3: s->t cap 10, t->a, a->s cap 2 (or a in T)",
+   "|V|=4 with cut not equal to {s}",
+   "predict the backward flow needed for value 8 then for value 6; confirm"
+  ],
+  "watch_for": [
+   "Net flow across any cut = flow value = forward minus backward",
+   "Backward arc flow equals 10 - 8 = 2",
+   "Without T->S arcs impossible",
+   "The flow need not be maximum even though forward arcs are saturated"
+  ],
+  "checks": [
+   "hand example: arcs s->t cap 10, t->a cap 2, a->s cap 2, S={s}: forward 10 saturated, backward a->s carries 2, value 8; max flow 10 (route nothing extra)"
+  ],
+  "uncertain": [
+   "Whether antiparallel arcs are allowed in the book's network definition"
+  ]
+ },
+ {
+  "id": "D20",
+  "checklist": {
+   "1": "yes: ground set {1,2,3,4}, n=4, |S|=16",
+   "2": "yes: antichain size (6), number of chains in partition (6)",
+   "3": "no",
+   "4": "yes: poset on Boolean lattice; empty set and full set included",
+   "5": "yes: order is superset (reverse inclusion); reflexive, antisymmetric, transitive needed for (a)",
+   "6": "no",
+   "7": "yes: (b) exists antichain + chain partition certificate (Dilworth/weak duality); (c) uniqueness: every antichain of size 6 equals the middle level",
+   "8": "no",
+   "9": "yes: which chain partition (symmetric chain decomposition); not unique",
+   "10": "yes: poset definition (reflexive, antisymmetric, transitive); antichain; chain partition; 'largest' = maximum not maximal",
+   "11": "yes: distinct subsets",
+   "12": "yes: question: for n even is the max antichain unique (middle level), while for n odd there are two?",
+   "13": "yes: largest = maximum cardinality vs maximal (inclusion); 'unique' as sets",
+   "14": "no",
+   "15": "yes: levels 1 and 3 have 4 sets each; mixing levels",
+   "16": "yes: n=4 fixed; n=3 or 5 has two largest antichains, so uniqueness (c) fails; using ⊆ instead gives same answers"
+  },
+  "params": [
+   {
+    "name": "n",
+    "meaning": "ground set size",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "parity of n",
+    "meaning": "uniqueness of maximum antichain",
+    "smallest": "n=1 vs n=2",
+    "hidden": true
+   },
+   {
+    "name": "antichains mixing levels",
+    "meaning": "antichains using sets of different sizes",
+    "smallest": "n=3",
+    "hidden": true
+   },
+   {
+    "name": "chain partition choice",
+    "meaning": "which symmetric chain decomposition; not unique",
+    "smallest": "n=2",
+    "hidden": true
+   },
+   {
+    "name": "maximal vs maximum",
+    "meaning": "inclusion-maximal antichains that are not largest (e.g. level 1 at n=4)",
+    "smallest": "n=2",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "n=1: 2 subsets",
+   "n=2: 4 subsets",
+   "n=3: 8 subsets (odd: count largest antichains)",
+   "n=4: predict size and uniqueness before computing",
+   "n=5: predict size 10 and two maximum antichains, confirm"
+  ],
+  "watch_for": [
+   "Max antichain size = binomial(n, floor(n/2)) = number of chains in a symmetric chain partition",
+   "n odd gives exactly two maximum antichains, n even one",
+   "Uniqueness proof: each chain of the partition must contain exactly one antichain element; chains of length 1 force the middle sets",
+   "Maximal antichain (e.g. all singletons) is not maximum"
+  ],
+  "checks": [
+   "python brute force: n=1: size 1, 2 maximum antichains; n=2: size 2, 1; n=3: size 3, 2; n=4: size 6, unique"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D21",
+  "checklist": {
+   "1": "yes: k; poset size |P|; number of chains in covering",
+   "2": "yes: size of k-family W; number of chains",
+   "3": "yes: f^k caps chain contribution at k; chains of length < k vs >= k; integrality of LP optimum",
+   "4": "no",
+   "5": "yes: max over k-families vs min over chain covers; LP primal/dual pair; covering vs partition of chains; x>=0",
+   "6": "no",
+   "7": "yes: strong duality holds for every k and every poset; both inequalities (weak given, need the other); answer is a proof",
+   "8": "yes: directed bipartite graph built from comparabilities (split each element into two copies); min cost flow/integrality",
+   "9": "no",
+   "10": "yes: chain covering vs chain partition; k-family definition; comparability includes or excludes equality",
+   "11": "yes: integer (k-families, chain covers) vs fractional LP solutions",
+   "12": "yes: question: for k=1 is this Dilworth and for k >= height is it trivial (W=P), so are the interesting cases 1<k<height?",
+   "13": "yes: 'chain covering' = covering vs partition; 'k-family' = union of k antichains vs no chain of k+1",
+   "14": "no",
+   "15": "yes: chains of length exactly k; elements on multiple chains",
+   "16": "yes: k fixed per instance; vary k=1,2,3; integrality of network fails if graph not bipartite/TU"
+  },
+  "params": [
+   {
+    "name": "k",
+    "meaning": "family parameter",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "|P|",
+    "meaning": "poset size",
+    "smallest": "1",
+    "hidden": false
+   },
+   {
+    "name": "height of poset",
+    "meaning": "longest chain vs k",
+    "smallest": "1 (antichain)",
+    "hidden": true
+   },
+   {
+    "name": "width of poset",
+    "meaning": "largest antichain",
+    "smallest": "1 (chain)",
+    "hidden": true
+   },
+   {
+    "name": "poset shape",
+    "meaning": "chain, antichain, Boolean lattice, N-poset",
+    "smallest": "3-chain",
+    "hidden": true
+   },
+   {
+    "name": "covering vs partition",
+    "meaning": "whether chains can overlap",
+    "smallest": "2-element chain",
+    "hidden": true
+   },
+   {
+    "name": "integrality",
+    "meaning": "LP optimum fractional vs integral",
+    "smallest": "N-poset",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "k=1 on a chain and an antichain of size 2,3 (Dilworth)",
+   "N-poset (4 elements), k=1,2",
+   "Boolean lattice n=2 (4 elements), k=1,2,3",
+   "Boolean lattice n=3 (8 elements), k=1,2: predict max |W| before computing",
+   "5-6 element poset with two long chains, k=2: predict, confirm"
+  ],
+  "watch_for": [
+   "Max k-family equals sum of k largest levels for graded posets? test, not assume",
+   "Optimal chain cover changes with k",
+   "Network/flow LP gives integral solutions (TU)",
+   "Weak duality tight in every example"
+  ],
+  "checks": [
+   "reasoning: Boolean lattice n=3, k=2: two middle levels give |W|=6; cover by chains with sum min(|C|,2)=6 check by hand"
+  ],
+  "uncertain": [
+   "Exact network construction intended by the hint (bipartite comparability graph with costs)"
+  ]
+ },
+ {
+  "id": "D22",
+  "checklist": {
+   "1": "yes: number of lines 1, 2, 3 (fixed)",
+   "2": "yes: width and height of each drawn letter (number of Xs per arm)",
+   "3": "no",
+   "4": "no",
+   "5": "yes: matching (independent Xs) vs line cover; max vs min (König duality)",
+   "6": "no",
+   "7": "yes: 'cannot be covered by k lines' = min cover >= k+1, proved by k+1 independent Xs",
+   "8": "yes: bipartite graph rows vs columns, Xs as edges",
+   "9": "no",
+   "10": "yes: line = full row or column; 'covered' = every X on a line",
+   "11": "no",
+   "12": "yes: question: in the smallest drawings (arm length 1-2, height 2-3) do the letters lose the property (e.g. ⊓ 3x2 or ∃ with width 3 coverable by fewer lines)?",
+   "13": "yes: exact shape of drawing: where the stem of ⊤ sits; arm lengths of ∃; whether ∃ arms have equal length",
+   "14": "no",
+   "15": "yes: X at corners shared by row and column; spine rows without arms",
+   "16": "yes: letter dimensions: ⊓ needs legs height>=3 counting top row; ∃ needs arms length>=4 incl spine and height>=5"
+  },
+  "params": [
+   {
+    "name": "width of letter",
+    "meaning": "number of columns in drawing",
+    "smallest": "2",
+    "hidden": true
+   },
+   {
+    "name": "height of letter",
+    "meaning": "number of rows",
+    "smallest": "2",
+    "hidden": true
+   },
+   {
+    "name": "arm lengths / stem position",
+    "meaning": "shape details of each letter",
+    "smallest": "equal arms",
+    "hidden": true
+   },
+   {
+    "name": "number of lines k",
+    "meaning": "1,2,3 per letter",
+    "smallest": "1",
+    "hidden": false
+   }
+  ],
+  "ladder": [
+   "⊤ 2x2, 3x2, 3x3",
+   "⊓ 2x2, 3x2, 3x3, 4x4",
+   "∃ 2x3, 2x5, 3x5, 4x5: predict before computing",
+   "∃ 3x7, 4x7: confirm prediction",
+   "unequal arms of ∃"
+  ],
+  "watch_for": [
+   "Min line cover = max number of Xs no two in same row/column",
+   "Too-small drawings make the claims false",
+   "Each lower bound needs an explicit independent set of size k+1"
+  ],
+  "checks": [
+   "python König (matching) check: ⊤ any size>=2: 2; ⊓ 3x2: 2 (claim fails), 3x3,4x4: 3; ∃ with spine: width 3 -> 3 (fails), width 4 height>=5 -> 4"
+  ],
+  "uncertain": [
+   "Exact drawing used in the book"
+  ]
+ },
+ {
+  "id": "D23",
+  "checklist": {
+   "1": "yes: 3 binary x's, 1 binary y",
+   "2": "yes: 8 assignments of x",
+   "3": "yes: all-zero and all-one cases give y=0",
+   "4": "no",
+   "5": "yes: linear inequality formulation; 'force' meaning",
+   "6": "no",
+   "7": "yes: iff: (=>) y=1 implies mixed; (<=) mixed implies y=1; both must be forced",
+   "8": "no",
+   "9": "no",
+   "10": "yes: 'force' = constraints admit exactly the right y for each x",
+   "11": "yes: binary integer variables; LP relaxation not required",
+   "12": "yes: question: with 2 x's is it just y = x1 XOR x2, and does 3 x's need more constraints?",
+   "13": "yes: 'force y=1 iff' = both directions vs only y=1 when condition",
+   "14": "no",
+   "15": "yes: x all 0 or all 1 (boundary)",
+   "16": "yes: number of x's 3 fixed; try 2 and 4"
+  },
+  "params": [
+   {
+    "name": "number of x variables",
+    "meaning": "fixed 3, vary to test",
+    "smallest": "2",
+    "hidden": true
+   },
+   {
+    "name": "direction of iff",
+    "meaning": "both implications",
+    "smallest": "one direction",
+    "hidden": true
+   },
+   {
+    "name": "all-equal assignments",
+    "meaning": "000 and 111",
+    "smallest": "000",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "2 x's: enumerate 4 assignments",
+   "3 x's: enumerate 8 assignments",
+   "4 x's: predict constraints, confirm"
+  ],
+  "watch_for": [
+   "Each of 8 x assignments has exactly one feasible y",
+   "Constraints cut off valid points or allow invalid ones"
+  ],
+  "checks": [
+   "python truth table: y=1 for all except 000 and 111"
+  ],
+  "uncertain": []
+ },
+ {
+  "id": "D24",
+  "checklist": {
+   "1": "yes: 3 binary x's, binary y",
+   "2": "yes: 8 assignments",
+   "3": "yes: ties (x_i equal) count as ≤",
+   "4": "no",
+   "5": "yes: linear inequality formulation",
+   "6": "yes: non-strict ≤",
+   "7": "yes: iff: both directions",
+   "8": "no",
+   "9": "no",
+   "10": "yes: chain x1≤x2≤x3 over binaries = 000,001,011,111",
+   "11": "yes: binary",
+   "12": "yes: question: with 2 x's is it y = 1 - x1 + x1 x2, and does the chain grow linearly?",
+   "13": "yes: 'force iff' both directions",
+   "14": "no",
+   "15": "yes: equal values",
+   "16": "yes: number of x's fixed; non-strict; strict would change answer"
+  },
+  "params": [
+   {
+    "name": "number of x variables",
+    "meaning": "fixed 3",
+    "smallest": "2",
+    "hidden": true
+   },
+   {
+    "name": "strict vs non-strict",
+    "meaning": "≤ vs <",
+    "smallest": "≤",
+    "hidden": true
+   },
+   {
+    "name": "direction of iff",
+    "meaning": "both implications",
+    "smallest": "one",
+    "hidden": true
+   }
+  ],
+  "ladder": [
+   "2 x's",
+   "3 x's",
+   "4 x's: predict, confirm"
+  ],
+  "watch_for": [
+   "Exactly 4 assignments give y=1",
+   "Formulation cuts off valid points or allows invalid ones"
+  ],
+  "checks": [
+   "python truth table: y=1 on 000,001,011,111"
+  ],
+  "uncertain": []
+ }
+]
