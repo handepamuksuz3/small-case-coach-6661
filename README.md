@@ -1,10 +1,5 @@
 # Small-Case Coach (IE 6661 final project)
 
-- **Live coach:** https://claude.ai/artifact/N8NPz3DHmHyTtRuFZXQ2e7
-- **Demo:** https://claude.ai/artifact/Hks8NHcuFadMd2cX6FTMSW
-- **Report:** https://claude.ai/artifact/2L398mm8h5YJB37qNxmDrc
-- **One-page overview:** https://claude.ai/artifact/CAjMqDwGcaRXMT8RkLAjfE
-
 ## Contents
 - `Small-Case Coach system prompt.md`: the coach, v1.5.2. Paste it into any AI chat, then paste a problem.
 - `lib.js`: the tested exact-fraction helper library used by the live page. Tested against SciPy on 300 random LPs and against exact Python on 200 random polyhedra, with 0 failures.
